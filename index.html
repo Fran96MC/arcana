@@ -1422,179 +1422,770 @@ trick({
 });
 
 /* =========================================================
-   FORZAJES
+   DECISOR X — app de decisiones al azar con forzaje total
+   (12 herramientas; fijado, teclado invisible, marcar con el dedo,
+    buzón y mando a distancia desde otro móvil)
    ========================================================= */
+const DX_TOOLS = [
+  ['ruleta', 'Ruleta', '🎡', 'Gira y decide'],
+  ['lista', 'Elegir de una lista', '👆', 'Nombres, turnos, tareas'],
+  ['dados', 'Dados', '🎲', 'De 1 a 3 dados'],
+  ['moneda', 'Cara o cruz', '🪙', 'Lanza una moneda'],
+  ['numero', 'Número aleatorio', '🔢', 'En el rango que quieras'],
+  ['carta', 'Carta al azar', '🃏', 'Baraja de 52 cartas'],
+  ['bola', 'Bola mágica', '🔮', 'Pregunta y agita'],
+  ['ppt', 'Piedra, papel o tijera', '✊', 'Juega contra el móvil'],
+  ['bombo', 'Bombo', '🎱', 'Bolas del 1 al 90'],
+  ['sino', 'Sí o no', '👍', 'Para dudas rápidas'],
+  ['letra', 'Letra al azar', '🔤', 'Para «Stop» y otros juegos'],
+  ['color', 'Color al azar', '🎨', 'Elige un color'],
+];
+const DX_ANSWERS = ['Sí, sin ninguna duda', 'Todo indica que sí', 'Puedes contar con ello', 'Lo veo claro: sí', 'Muy probablemente', 'Las señales dicen que sí', 'Sí',
+  'Ahora mejor no te lo digo', 'Vuelve a preguntar', 'Concéntrate y pregunta otra vez', 'Todavía no se puede saber',
+  'No cuentes con ello', 'Mi respuesta es no', 'Lo veo muy difícil', 'Las señales dicen que no', 'Ni lo sueñes'];
+const DX_COLORS = [['Rojo', '#e53935'], ['Naranja', '#fb8c00'], ['Amarillo', '#fdd835'], ['Verde', '#43a047'], ['Azul', '#1e88e5'], ['Morado', '#8e24aa'],
+  ['Rosa', '#ec407a'], ['Marrón', '#6d4c41'], ['Negro', '#212121'], ['Blanco', '#f5f5f5'], ['Gris', '#9e9e9e'], ['Turquesa', '#00acc1']];
+const DX_LETTERS = [...'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'];
+const DX_HARD = new Set([...'KÑQWXYZ']);
+const DX_PPT = [['Piedra', '✊'], ['Papel', '✋'], ['Tijera', '✌️']];
+const DX_DEF_F = { ruleta: '3', lista: '3', dados: '6', moneda: 'cara', numero: '37', carta: '7 de corazones', bola: '1', ppt: 'piedra', bombo: '27', sino: 'sí', letra: 'M', color: 'azul' };
+const DX_BUZON = new Set(['numero', 'carta', 'bombo', 'color', 'letra']);
+const dxNorm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+const dxCap = s => s.charAt(0).toUpperCase() + s.slice(1);
 
-/* ---------------- Sorteo con ruleta (bolsa de forzaje digital) ---------------- */
+/* Convierte lo que hay que forzar (texto, número del teclado invisible o del mando) en el resultado de cada herramienta */
+function dxParse(tool, raw, items = []) {
+  let s = String(raw ?? '').trim(); if (!s) return null;
+  if (s[0] === '\u0001') { const i = items.indexOf(s.slice(1)); return (tool === 'ruleta' || tool === 'lista') && i >= 0 ? i : null; }
+  const low = dxNorm(s), num = /^\d+$/.test(s) ? +s : null;
+  const byName = names => { const i = names.findIndex(n => dxNorm(n) === low); return i >= 0 ? i : names.findIndex(n => low && dxNorm(n).startsWith(low)); };
+  switch (tool) {
+    case 'ruleta': case 'lista': {
+      if (!items.length) return null;
+      if (num != null) return num === 0 ? items.length - 1 : num <= items.length ? num - 1 : null;
+      const i = items.findIndex(x => dxNorm(x) === low); if (i >= 0) return i;
+      const j = items.findIndex(x => dxNorm(x).includes(low)); return j >= 0 ? j : null;
+    }
+    case 'dados': {
+      if (/suma|total|=/.test(low)) { const m = low.match(/\d+/); return m ? { sum: +m[0] } : null; }
+      const d = (s.match(/[1-6]/g) || []).map(Number); return d.length ? d : null;
+    }
+    case 'moneda': return num === 1 || /^cara/.test(low) ? 'cara' : num === 2 || /^cruz/.test(low) ? 'cruz' : null;
+    case 'numero': case 'bombo': { const m = s.match(/\d+/); return m ? +m[0] : null; }
+    case 'carta': {
+      const c = parseCard(s); if (c) return c;
+      if (num != null && s.length >= 2) { const r = +s.slice(0, -1), su = +s.slice(-1); if (r >= 1 && r <= 13 && su >= 1 && su <= 4) return { r: r - 1, s: su - 1 }; }
+      return null;
+    }
+    case 'bola': {
+      if (num != null) return num >= 1 && num <= DX_ANSWERS.length ? DX_ANSWERS[num - 1] : null;
+      if (low === 'si') return DX_ANSWERS[0]; if (low === 'no') return DX_ANSWERS[12];
+      return dxCap(s); // cualquier frase: aparece tal cual
+    }
+    case 'ppt': {
+      if (/^gan/.test(low)) return { rel: 'gana' }; if (/^pierd|^perd/.test(low)) return { rel: 'pierde' }; if (/^empat/.test(low)) return { rel: 'empate' };
+      if (num != null) return num >= 1 && num <= 3 ? { i: num - 1 } : null;
+      const i = byName(DX_PPT.map(x => x[0])); return i >= 0 ? { i } : null;
+    }
+    case 'sino': return num === 1 || /^s[iy]?$|^si\b/.test(low) ? 'Sí' : num === 2 || /^no\b/.test(low) ? 'No' : null;
+    case 'letra': {
+      if (num != null) return num >= 1 && num <= DX_LETTERS.length ? DX_LETTERS[num - 1] : null;
+      const L = s.toUpperCase(); return L.length === 1 && DX_LETTERS.includes(L) ? L : null;
+    }
+    case 'color': {
+      if (num != null) return num >= 1 && num <= DX_COLORS.length ? num - 1 : null;
+      const i = byName(DX_COLORS.map(x => x[0])); return i >= 0 ? i : null;
+    }
+  }
+  return null;
+}
+function dxShow(tool, v, items) {
+  if (v == null) return 'azar';
+  switch (tool) {
+    case 'ruleta': case 'lista': return items[v] ?? '¿?';
+    case 'dados': return v.sum != null ? 'suma ' + v.sum : v.join(' ');
+    case 'carta': return cardShort(v);
+    case 'ppt': return v.rel ? v.rel : DX_PPT[v.i][0];
+    case 'color': return DX_COLORS[v][0];
+    default: return String(v);
+  }
+}
+/* Historial inicial creíble: la app parece usada de verdad */
+function dxFakeHistory() {
+  const H = [], P = () => [
+    ['dados', String(1 + rnd(6))], ['moneda', rnd(2) ? 'Cara' : 'Cruz'], ['numero', String(1 + rnd(100))],
+    ['ruleta', ['Pizza', 'Sushi', 'Hamburguesa', 'Tacos', 'Ramen', 'Kebab'][rnd(6)]], ['sino', rnd(2) ? 'Sí' : 'No'],
+    ['lista', ['Marta', 'Dani', 'Lucía', 'Pablo', 'Sara', 'Iván'][rnd(6)]], ['letra', DX_LETTERS[rnd(27)]], ['bola', DX_ANSWERS[rnd(16)]],
+  ][rnd(8)];
+  let t = Date.now() - 3600e3 * (3 + rnd(20));
+  for (let i = 0; i < 16; i++) { const [tool, v] = P(); H.push({ t, tool, v }); t -= 60e3 * (1 + rnd(i % 4 ? 40 : 1500)); }
+  return H;
+}
+/* Teclado numérico invisible: mantener pulsado 0,65 s convierte la zona en un teclado 3×4
+   1 2 3 / 4 5 6 / 7 8 9 / borrar 0 aceptar */
+function dxPad(el, onDone) {
+  let t = null, sx = 0, sy = 0, on = false, buf = '', sw = 0, idle = null;
+  const arm = () => { clearTimeout(idle); idle = setTimeout(() => on && finish(), 15000); };
+  const enter = () => { on = true; buf = ''; sw = Date.now(); vibrate([12, 70, 12]); arm(); };
+  const finish = () => { on = false; clearTimeout(idle); sw = Date.now(); if (buf) { vibrate(90); onDone(buf); } else vibrate([10, 50, 10, 50, 10]); };
+  el.addEventListener('pointerdown', e => {
+    if (on) {
+      e.preventDefault(); e.stopPropagation();
+      const r = el.getBoundingClientRect();
+      const c = clamp(Math.floor((e.clientX - r.left) / r.width * 3), 0, 2), w = clamp(Math.floor((e.clientY - r.top) / r.height * 4), 0, 3);
+      const k = [['1', '2', '3'], ['4', '5', '6'], ['7', '8', '9'], ['<', '0', '=']][w][c];
+      if (k === '<') { buf = ''; vibrate(40); } else if (k === '=') finish(); else { buf += k; vibrate(9); }
+      if (on) arm();
+      return;
+    }
+    sx = e.clientX; sy = e.clientY; clearTimeout(t); t = setTimeout(enter, 650);
+  }, true);
+  el.addEventListener('pointermove', e => { if (Math.hypot(e.clientX - sx, e.clientY - sy) > 12) clearTimeout(t); }, true);
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(n => el.addEventListener(n, () => clearTimeout(t), true));
+  el.addEventListener('click', e => { if (on || Date.now() - sw < 600) { e.preventDefault(); e.stopPropagation(); } }, true);
+  return () => { clearTimeout(t); clearTimeout(idle); };
+}
+function dxLong(el, fn) {
+  let t = null, sx = 0, sy = 0, fired = 0;
+  el.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; clearTimeout(t); t = setTimeout(() => { fired = Date.now(); fn(); }, 600); });
+  el.addEventListener('pointermove', e => { if (Math.hypot(e.clientX - sx, e.clientY - sy) > 10) clearTimeout(t); });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(n => el.addEventListener(n, () => clearTimeout(t)));
+  el.addEventListener('click', e => { if (Date.now() - fired < 500) { e.preventDefault(); e.stopPropagation(); } }, true);
+}
+
+const DX_CSS = `
+.dx{background:var(--s0);color:var(--on);display:flex;flex-direction:column;padding-top:var(--sbh);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overflow:hidden}
+.dx-tb{display:flex;align-items:center;height:64px;padding:0 4px;gap:2px;flex:none}
+.dx-tb .t{flex:1;font-size:22px;padding-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dx-big{padding:4px 20px 18px;flex:none}.dx-big h1{font-size:34px;font-weight:400;margin:0;letter-spacing:-.3px}.dx-big p{margin:6px 0 0;color:var(--onv);font-size:15px}
+.dx-scroll{flex:1;overflow:auto;min-height:0}
+.dx-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px calc(env(safe-area-inset-bottom) + 40px)}
+.dx-card{border:0;border-radius:24px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:12px;min-height:132px;font:inherit;animation:fadein .3s both}
+.dx-card .e{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:29px;background:#ffffff70}
+.dx-card b{font-size:16px;font-weight:500;line-height:1.2;display:block}.dx-card small{font-size:12.5px;opacity:.78;display:block;margin-top:3px}
+.dx-body{flex:1;display:flex;flex-direction:column;min-height:0;overflow:auto;padding:0 16px calc(env(safe-area-inset-bottom) + 26px)}
+.dx-st{flex:1;min-height:290px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;touch-action:manipulation;position:relative}
+.dx-go{align-self:center;border:0;border-radius:28px;background:var(--p);color:var(--onp);font-size:17px;font-weight:500;height:56px;padding:0 42px;box-shadow:0 3px 8px #0003;margin:10px 0 4px;flex:none;font-family:inherit}
+.dx-go:active{transform:scale(.97)}
+.dx-ton{border:0;border-radius:20px;background:var(--sc);color:var(--onsc);height:40px;padding:0 18px;font-size:14px;font-weight:500;font-family:inherit}
+.dx-in{display:flex;gap:8px;width:100%;flex:none;margin-top:8px}
+.dx-in input{flex:1;min-width:0;border:1px solid var(--ol);background:transparent;color:var(--on);border-radius:6px;height:54px;padding:0 14px;font-size:16px;user-select:text;-webkit-user-select:text;font-family:inherit}
+.dx-in input:focus{outline:2px solid var(--p);border-color:transparent}
+.dx-in button{width:54px;border:0;border-radius:16px;background:var(--pc);color:var(--onpc);display:grid;place-items:center;flex:none}
+.dx-chips{display:flex;flex-wrap:wrap;gap:8px;width:100%;margin-top:12px}
+.dx-chips span{border:1px solid var(--olv);border-radius:8px;padding:3px 2px 3px 12px;font-size:14px;display:flex;align-items:center;gap:2px;max-width:100%}
+.dx-seg{display:flex;border:1px solid var(--ol);border-radius:20px;overflow:hidden;flex:none;align-self:center;margin-top:4px}
+.dx-seg button{border:0;background:transparent;color:var(--on);height:40px;min-width:70px;padding:0 14px;font-size:14px;font-weight:500;border-right:1px solid var(--ol);font-family:inherit}
+.dx-seg button:last-child{border-right:0}.dx-seg button.on{background:var(--sc);color:var(--onsc)}
+.dx-sub{color:var(--onv);font-size:14px;text-align:center;min-height:20px}
+.dx-dlg{position:absolute;inset:0;background:#0008;display:grid;place-items:center;z-index:10;animation:fadein .2s}
+.dx-dlg>div{background:var(--s3);color:var(--on);border-radius:28px;padding:24px 24px 14px;width:min(86vw,340px);animation:dropin .3s}
+.dx-dlg h3{margin:0 0 12px;font-weight:400;font-size:24px}.dx-dlg p{color:var(--onv);margin:0 0 18px;font-size:15px;line-height:1.45}
+.dx-dlg p.big{font-size:30px;color:var(--on);word-break:break-word}
+.dx-dlg .a{display:flex;justify-content:flex-end;gap:4px}.dx-dlg .a button{border:0;background:none;color:var(--p);font-weight:500;padding:10px 12px;font-size:14.5px;font-family:inherit}
+.dx-menu{position:absolute;top:calc(var(--sbh) + 50px);right:8px;background:var(--s2);border-radius:6px;box-shadow:0 6px 20px #0005;z-index:12;min-width:210px;padding:8px 0;animation:fadein .15s}
+.dx-menu button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--on);font-size:15.5px;padding:13px 18px;font-family:inherit}
+.dx-wh{position:relative;width:min(84vw,360px);aspect-ratio:1}
+.dx-wh canvas{width:100%;height:100%;border-radius:50%;box-shadow:0 6px 24px #0003}
+.dx-wh:after{content:'';position:absolute;top:-6px;left:50%;transform:translateX(-50%);border:14px solid transparent;border-top:26px solid var(--on);filter:drop-shadow(0 2px 2px #0005)}
+.dx-wh b{position:absolute;inset:39%;border-radius:50%;background:var(--s0);display:grid;place-items:center;font-size:13px;font-weight:600;box-shadow:0 2px 8px #0004;color:var(--on)}
+.dx-list{width:100%;display:flex;flex-direction:column;gap:2px}
+.dx-row{display:flex;align-items:center;gap:14px;padding:0 4px 0 14px;min-height:54px;border-radius:16px;font-size:16px;transition:background .06s}
+.dx-row i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--s3);display:grid;place-items:center;font-size:13px;color:var(--onv);flex:none}
+.dx-row span{flex:1;min-width:0;overflow-wrap:anywhere}
+.dx-row.hl{background:var(--sc);color:var(--onsc)}.dx-row.win{background:var(--p);color:var(--onp)}.dx-row.win i{background:#fff3;color:inherit}
+.dx-empty{color:var(--onv);text-align:center;padding:30px 20px;font-size:15px;line-height:1.5}
+.dx-dice{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.dx-die{width:96px;height:96px;border-radius:20px;background:#fff;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:13px;box-shadow:0 8px 26px #0005,inset 0 -5px 0 #0001;transition:transform .09s}
+.dx-die i{width:18px;height:18px;border-radius:50%;background:#1b1b28;place-self:center;visibility:hidden}.dx-die i.v{visibility:visible}
+.dx-die.red i{background:#c62828}
+.dx-total{font-size:22px;font-weight:500;min-height:30px}
+.dx-toss{perspective:900px}.dx-toss.up{animation:dxtoss 1.5s cubic-bezier(.3,.55,.4,1) both}
+@keyframes dxtoss{0%{transform:translateY(0) scale(1)}42%{transform:translateY(-34vh) scale(1.18)}84%{transform:translateY(0) scale(1)}90%{transform:translateY(-14px)}100%{transform:translateY(0)}}
+.dx-coin{width:176px;height:176px;position:relative;transform-style:preserve-3d}
+.dx-coin .f{position:absolute;inset:0;border-radius:50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;
+  background:radial-gradient(circle at 34% 28%,#fff1c2,#e6b94a 55%,#a97b17);box-shadow:inset 0 0 0 7px #d2a233,inset 0 0 0 11px #f0cf75,inset 0 0 0 13px #b88a22,0 10px 30px #0006;color:#8a6210}
+.dx-coin .f.b{transform:rotateX(180deg);background:radial-gradient(circle at 34% 28%,#f4f4f4,#c9c9cf 55%,#8d8d96);box-shadow:inset 0 0 0 7px #b0b0b8,inset 0 0 0 11px #e6e6ea,inset 0 0 0 13px #8f8f98,0 10px 30px #0006;color:#5c5c66}
+.dx-coin .f span{font:700 74px/1 Georgia,serif;text-shadow:0 1px 0 #fff8,0 -1px 0 #0003}
+.dx-coin .f small{position:absolute;bottom:30px;font:700 13px/1 system-ui;letter-spacing:.3em}
+.dx-num{font-size:min(30vw,120px);font-weight:300;font-variant-numeric:tabular-nums;line-height:1;transition:transform .2s,color .2s}
+.dx-num.pop{transform:scale(1.12);color:var(--p)}
+.dx-range{display:flex;gap:12px;width:100%;margin-top:6px}
+.dx-range label{flex:1;display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--onv)}
+.dx-range input{border:1px solid var(--ol);background:transparent;color:var(--on);border-radius:6px;height:52px;padding:0 14px;font-size:18px;user-select:text;-webkit-user-select:text;font-family:inherit;width:100%}
+.dx-prev{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;font-size:14px;color:var(--onv);min-height:28px}
+.dx-prev span{background:var(--s2);border-radius:8px;padding:4px 10px}
+.dx-cards{display:flex;gap:22px;align-items:center;justify-content:center}
+.dx-deck{position:relative;width:118px;aspect-ratio:5/7}
+.dx-deck .pback{position:absolute;inset:0;box-shadow:0 2px 4px #0004}
+.dx-slot{width:118px;aspect-ratio:5/7;border-radius:9px;border:2px dashed var(--olv);position:relative}
+.dx-flip{position:absolute;inset:-2px;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.3,.7,.3,1)}
+.dx-flip>*{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 6px 18px #0005}
+.dx-flip>.pcard{transform:rotateY(180deg)}
+.dx-deck.shuf .pback{animation:dxshuf .5s ease-in-out 2}
+@keyframes dxshuf{0%,100%{translate:0}25%{translate:-34px 0;rotate:-6deg}75%{translate:34px 0;rotate:6deg}}
+.dx-8{width:min(74vw,290px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 26%,#5a5a6a,#15151c 42%,#000 72%);box-shadow:0 16px 40px #0007;display:grid;place-items:center;position:relative}
+.dx-8 .w{width:50%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#0c1446,#03051a 70%);box-shadow:inset 0 0 14px #000,0 0 0 4px #222a;display:grid;place-items:center;overflow:hidden}
+.dx-8 .tri{width:88%;aspect-ratio:1.1;clip-path:polygon(50% 100%,0 12%,100% 12%);background:linear-gradient(#2f49d8,#1a2a9c);display:flex;justify-content:center;padding:22% 22% 0;color:#dfe6ff;
+  font:600 clamp(9px,3vw,12.5px)/1.15 system-ui;text-transform:uppercase;text-align:center;letter-spacing:.02em;transition:opacity 1.3s,filter 1.3s,transform 1.3s}
+.dx-8 .tri.off{opacity:0;filter:blur(6px);transform:scale(.8) translateY(14px);transition:opacity .25s,filter .25s,transform .25s}
+.dx-8.sh{animation:dxsh .9s ease-in-out}
+@keyframes dxsh{0%,100%{transform:none}15%{transform:translate(-16px,-10px) rotate(-8deg)}35%{transform:translate(14px,8px) rotate(7deg)}55%{transform:translate(-12px,6px) rotate(-5deg)}75%{transform:translate(9px,-6px) rotate(4deg)}}
+.dx-ppt{display:flex;gap:16px;justify-content:center;width:100%}
+.dx-ppt>div{flex:1;max-width:160px;display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--onv);font-size:14px}
+.dx-ppt .hand{width:100%;aspect-ratio:1;border-radius:32px;background:var(--s2);display:grid;place-items:center;font-size:66px}
+.dx-ppt .hand.bob{animation:bob .45s ease-in-out infinite}
+.dx-pick{display:flex;gap:10px;justify-content:center}
+.dx-pick button{width:74px;height:74px;border-radius:22px;border:0;background:var(--pc);color:var(--onpc);font-size:36px}
+.dx-res{font-size:26px;font-weight:500;min-height:34px;text-align:center}
+.dx-score{display:flex;gap:18px;font-size:14px;color:var(--onv)}
+.dx-drum{width:min(70vw,250px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 30%,#ffffff18,#0000 60%),var(--s2);box-shadow:inset 0 0 0 5px var(--olv),0 8px 26px #0004}
+.dx-ball{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;font:700 46px/1 system-ui;color:#222;background:radial-gradient(circle at 34% 28%,#fff,#ffd54f 58%,#e0a800);box-shadow:0 8px 22px #0005;animation:dxpop .5s cubic-bezier(.3,1.6,.5,1) both}
+.dx-ball span{width:64%;height:64%;border-radius:50%;background:#fff;display:grid;place-items:center}
+@keyframes dxpop{from{transform:scale(0) translateY(-60px)}to{transform:none}}
+.dx-board{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;width:100%;margin-top:10px}
+.dx-board span{font-size:11.5px;text-align:center;padding:4px 0;border-radius:6px;color:var(--onv);font-variant-numeric:tabular-nums}
+.dx-board span.on{background:var(--p);color:var(--onp);font-weight:600}
+.dx-yn{width:min(66vw,250px);aspect-ratio:1;border-radius:50%;border:0;display:grid;place-items:center;font:600 64px/1 system-ui;color:#fff;background:var(--s3);box-shadow:0 10px 30px #0004;transition:background .08s}
+.dx-yn.si{background:#2e7d32}.dx-yn.no{background:#c62828}
+.dx-tile{width:min(56vw,210px);aspect-ratio:1;border-radius:36px;display:grid;place-items:center;font:500 min(30vw,120px)/1 system-ui;background:var(--tc);color:var(--ontc);box-shadow:0 8px 24px #0003}
+.dx-sw{width:min(62vw,230px);aspect-ratio:1;border-radius:40px;box-shadow:0 10px 30px #0004,inset 0 0 0 1px #0002;transition:background .08s}
+.dx-cname{font-size:30px;font-weight:400;min-height:38px}
+.dx-chk{display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--onv);align-self:center}
+.dx-chk input{width:20px;height:20px;accent-color:var(--p)}
+.dx-h{padding:0 8px calc(env(safe-area-inset-bottom) + 30px)}
+.dx-h h4{margin:18px 12px 6px;font-size:14px;font-weight:500;color:var(--p)}
+.dx-hi{display:flex;align-items:center;gap:16px;padding:10px 12px;border-radius:14px}
+.dx-hi .e{width:42px;height:42px;border-radius:50%;background:var(--s2);display:grid;place-items:center;font-size:21px;flex:none}
+.dx-hi div{flex:1;min-width:0}.dx-hi b{display:block;font-weight:400;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dx-hi small{color:var(--onv);font-size:13px}
+`;
+
 trick({
-  id: 'sorteo', cat: 'force', icon: '🎡', name: 'Ruleta y sorteos',
+  id: 'sorteo', cat: 'force', icon: '🎲', name: 'Decisor X',
   insp: 'DFB · DFB X · iForce · Predict N\' Grab',
-  desc: 'Una app de ruleta como las de Google Play: los espectadores escriben las opciones, la ruleta gira con física real… y se para donde tú quieres. También dado, moneda, número y carta.',
-  defaults: { posicion: 3, texto: '', libre: false, libres: 0, dado: 6, moneda: 'cara', numMax: 100, numFuente: 'fijo', numero: 37, carta: 'siete de corazones', cartaFuente: 'fijo', pestana: 'ruleta' },
+  desc: 'Una app de decisiones al azar con 12 herramientas: ruleta, lista de nombres, dados, moneda, número, carta, bola mágica, piedra‑papel‑tijera, bombo, sí o no, letra y color. Todo parece azar puro… y sale lo que tú quieres: preparado antes, tecleado a ciegas en mitad del efecto, marcado con el dedo o enviado desde otro móvil.',
+  defaults: { inicio: 'inicio', solo: false, libres: 0, unaVez: false, libre: false, buzon: false, remoto: false, canal: '', nDados: 1, numMin: 1, numMax: 100, facil: false, f: { ...DX_DEF_F } },
   howto: `<ol>
-    <li><b>Ruleta:</b> que varias personas escriban opciones (nombres, objetos, destinos…). «Que decida la suerte»: la ruleta gira, frena con su «clac‑clac» y se para en la opción de la posición configurada (o en la que contenga tu texto, si alguien lo escribe).</li>
-    <li>Clásico: pide 5 objetos a 5 personas; tú dices el tercero «como uno más». Sale el tercero… que ya estaba en tu predicción.</li>
-    <li>«Tiradas libres primero»: las primeras N tiradas son azar real, para que comprueben que es aleatoria; la siguiente es la forzada.</li>
-    <li><b>Dado, moneda, número y carta</b> caen en lo configurado. Número y carta también pueden salir del <b>buzón</b>.</li></ol>`,
-  settings: cfg => [
-    F.select(cfg, 'pestana', 'Pestaña inicial', [['ruleta', 'Ruleta'], ['dado', 'Dado'], ['moneda', 'Moneda'], ['numero', 'Número'], ['carta', 'Carta']]),
-    F.num(cfg, 'posicion', 'Ruleta: posición que sale (1 = la primera escrita, 0 = la última)'),
-    F.text(cfg, 'texto', 'Ruleta: si alguna opción contiene este texto, sale esa'),
-    F.num(cfg, 'libres', 'Tiradas libres (azar real) antes de la forzada'),
-    F.toggle(cfg, 'libre', 'Azar real siempre (desactiva los forzajes)'),
-    F.num(cfg, 'dado', 'Dado: cara que sale (1–6)'),
-    F.select(cfg, 'moneda', 'Moneda', [['cara', 'Cara'], ['cruz', 'Cruz']]),
-    F.num(cfg, 'numMax', 'Número: máximo del rango'),
-    F.select(cfg, 'numFuente', 'Número que sale', [['fijo', 'El número fijo de abajo'], ['buzon', 'El número del buzón']]),
-    F.num(cfg, 'numero', 'Número fijo'),
-    F.select(cfg, 'cartaFuente', 'Carta que sale', [['fijo', 'La carta escrita abajo'], ['buzon', 'La carta del buzón']]),
-    F.text(cfg, 'carta', 'Carta fija', 'Así: «as de picas», «7 de corazones», «reina de tréboles».'),
-  ],
-  perform(st, cfg) {
-    st.append(h('style', {}, `
-      .so{background:var(--s0);color:var(--on);display:flex;flex-direction:column;padding-top:var(--sbh)}
-      .so-tb{display:flex;align-items:center;height:64px;padding:0 4px 0 18px;font-size:22px}.so-tb span{flex:1}
-      .so-seg{display:flex;margin:0 16px 8px;border:1px solid var(--ol);border-radius:20px;overflow:hidden}
-      .so-seg button{flex:1;border:0;background:transparent;color:var(--on);height:40px;font-size:13.5px;font-weight:500;border-right:1px solid var(--ol)}
-      .so-seg button:last-child{border-right:0}.so-seg button.on{background:var(--sc);color:var(--onsc)}
-      .so-b{flex:1;display:flex;flex-direction:column;align-items:center;gap:14px;padding:6px 16px calc(env(safe-area-inset-bottom) + 50px);overflow:auto}
-      .so-wh{position:relative;width:min(84vw,380px);aspect-ratio:1}
-      .so-wh canvas{width:100%;height:100%;border-radius:50%;box-shadow:0 6px 24px #0003}
-      .so-wh:after{content:'';position:absolute;top:-6px;left:50%;transform:translateX(-50%);border:14px solid transparent;border-top:26px solid var(--on);filter:drop-shadow(0 2px 2px #0005)}
-      .so-wh b{position:absolute;inset:38%;border-radius:50%;background:var(--s0);display:grid;place-items:center;font-size:13px;box-shadow:0 2px 8px #0004;color:var(--on)}
-      .so-add{display:flex;gap:8px;width:100%}
-      .so-add input{flex:1;border:1px solid var(--ol);background:transparent;color:var(--on);border-radius:4px;height:52px;padding:0 14px;font-size:16px}
-      .so-add button{width:52px;border:0;border-radius:16px;background:var(--pc);color:var(--onpc);display:grid;place-items:center}
-      .so-chips{display:flex;flex-wrap:wrap;gap:8px;width:100%}
-      .so-chips span{border:1px solid var(--olv);border-radius:8px;padding:6px 6px 6px 12px;font-size:14px;display:flex;align-items:center;gap:4px}
-      .so-go{border:0;border-radius:20px;background:var(--p);color:var(--onp);font-size:16px;font-weight:500;height:52px;padding:0 34px;box-shadow:0 2px 6px #0002}
-      .so-res{min-height:170px;width:100%;display:grid;place-items:center;font-size:40px;text-align:center}
-      .so-dlg{position:absolute;inset:0;background:#0007;display:grid;place-items:center;z-index:10;animation:fadein .2s}
-      .so-dlg>div{background:var(--s3);color:var(--on);border-radius:28px;padding:24px;width:min(86vw,340px);animation:dropin .3s}
-      .so-dlg h3{margin:0 0 10px;font-weight:400;font-size:24px}.so-dlg p{color:var(--onv);margin:0 0 20px}
-      .so-dlg .a{display:flex;justify-content:flex-end;gap:8px}.so-dlg .a button{border:0;background:none;color:var(--p);font-weight:500;padding:10px 12px;font-size:14.5px}
-      .die{width:120px;height:120px;border-radius:24px;background:#fff;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:16px;box-shadow:0 8px 30px #0005;transition:transform .1s}
-      .die i{width:22px;height:22px;border-radius:50%;background:#1a1a2e;place-self:center;visibility:hidden}.die i.v{visibility:visible}
-      .coin{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:800;color:#6b4a00;letter-spacing:.1em;
-        background:radial-gradient(circle at 35% 30%,#ffe9a6,#e3b443 60%,#b5861d);box-shadow:inset 0 0 0 8px #d4a234,0 8px 30px #0006;transition:transform .12s}
-    `));
-    Stage.bar(Android.theme(st));
-    const root = h('div', { class: 'fill so' }); st.append(root);
-    const tabs = [['ruleta', 'Ruleta'], ['dado', 'Dado'], ['moneda', 'Moneda'], ['numero', 'Número'], ['carta', 'Carta']];
-    const seg = h('div', { class: 'so-seg' }), body = h('div', { class: 'so-b' });
-    root.append(h('div', { class: 'so-tb' }, h('span', {}, 'Decide por mí'), h('button', { class: 'm-ib' }, ic('history')), h('button', { class: 'm-ib' }, ic('more'))), seg, body);
-    let items = [], busy = false, spins = 0, rot = 0, dlg = null;
-    const forced = () => !cfg.libre && spins >= (+cfg.libres || 0);
-    const spinShow = async (values, final, show, n = 22) => {
-      busy = true; let d = 45;
-      for (let i = 0; i < n; i++) { show(values[i % values.length], false); Sfx.tick(); vibrate(4); await sleep(d); d *= 1.12; }
-      show(final, true); Sfx.ding(); vibrate(40); busy = false; spins++;
+    <li><b>Prepara</b> abajo qué sale en cada herramienta. En la ruleta y la lista puedes poner una posición o un texto: sale la opción que lo contenga.</li>
+    <li><b>Teclado invisible:</b> en mitad del efecto mantén pulsada 1 s la zona central (la ruleta, los dados, la moneda, la bola…) hasta notar dos vibraciones. Esa zona es ahora un teclado numérico invisible de 3×4: <b>1 2 3 · 4 5 6 · 7 8 9 · borrar 0 aceptar</b>. Teclea y toca abajo a la derecha (vibración larga). La siguiente tirada obedece.</li>
+    <li><b>Códigos del teclado:</b> ruleta y lista → posición; dados → las caras («35» = un 3 y un 5); moneda 1 cara · 2 cruz; carta → valor y palo al final (1♠ 2♥ 3♣ 4♦: «74» = 7♥, «121» = Q♠); bola 1–16; piedra 1 · papel 2 · tijera 3; sí 1 · no 2; letra 1–27 (A = 1, Ñ = 15); color 1–12 en el orden de abajo.</li>
+    <li><b>Marcar con el dedo:</b> en la ruleta y en la lista, mantén pulsada la opción que dice el espectador (vibra): es la que saldrá.</li>
+    <li><b>Gestos:</b> doble toque abajo a la derecha = forzajes encendidos / apagados (1 vibración = forzando, 3 = azar real). Triple toque arriba a la derecha = vistazo a lo que va a salir y a lo último que escribió el espectador.</li>
+    <li><b>Bola mágica:</b> si fuerzas una frase cualquiera (por el mando o en la configuración), la bola la escribe. Ideal para revelar algo que dijo el espectador.</li>
+    <li>El historial (icono del reloj) ya trae tiradas de días anteriores para que parezca una app usada de verdad.</li></ol>`,
+  settings(cfg) {
+    cfg.f = { ...DX_DEF_F, ...(cfg.f || {}) };
+    const fin = (k, label, hint) => { const i = h('input', { value: cfg.f[k] ?? '' }); i.addEventListener('input', () => { cfg.f[k] = i.value; Store.save(); }); return F.wrap(label, i, hint); };
+    const canal = h('input', { value: cfg.canal || '', placeholder: 'arcana-…' });
+    canal.addEventListener('input', () => { cfg.canal = canal.value.trim(); Store.save(); });
+    const val = h('input', { placeholder: '37 · 7 de corazones · Lucía · cara…', enterkeyhint: 'send' });
+    const toolSel = h('select', {}, h('option', { value: '' }, 'La herramienta que esté abierta'), DX_TOOLS.map(([id, n]) => h('option', { value: id }, n)));
+    const send = () => {
+      if (!cfg.canal) return toast('Pon primero el código');
+      if (!val.value.trim()) return toast('Escribe qué tiene que salir');
+      fetch(Remote.url(cfg.canal), { method: 'POST', body: JSON.stringify({ v: val.value.trim(), src: 'decisor', tool: toolSel.value }) })
+        .then(() => { toast('Forzaje enviado'); val.value = ''; }, () => toast('Sin conexión'));
     };
-    const digitsOf = s => (String(s).match(/\d+/g) || []).join('');
-    function dialog(title, text, actions) {
-      dlg = h('div', { class: 'so-dlg', onclick: e => { if (e.target === dlg) closeDlg(); } }, h('div', {}, h('h3', {}, title), h('p', {}, text), h('div', { class: 'a' }, actions.map(([l, f]) => h('button', { onclick: () => { closeDlg(); f && f(); } }, l)))));
+    val.addEventListener('keydown', e => { if (e.key === 'Enter') send(); });
+    const H3 = t => h('h3', { style: 'margin:24px 0 0' }, t);
+    return [
+      F.select(cfg, 'inicio', 'Al actuar, abrir', [['inicio', 'La pantalla principal con las 12 herramientas'], ...DX_TOOLS.map(([id, n, e]) => [id, `${e} ${n}`])]),
+      F.toggle(cfg, 'solo', 'Mostrar solo esa herramienta, sin menú', 'Parece una app independiente de dados, de ruleta, de bola mágica…'),
+      H3('Qué sale en cada herramienta'),
+      fin('ruleta', '🎡 Ruleta', 'Posición (1 = la primera escrita, 0 = la última) o un texto: sale la opción que lo contenga.'),
+      fin('lista', '👆 Elegir de una lista', 'Igual que la ruleta.'),
+      fin('dados', '🎲 Dados', 'Las caras: «6», «3 5», «1 4 6»… o un total: «suma 9».'),
+      fin('moneda', '🪙 Cara o cruz', '«cara» o «cruz».'),
+      fin('numero', '🔢 Número aleatorio', 'Tiene que estar dentro del rango que pongan; si no, sale uno al azar y el vistazo te avisa.'),
+      fin('carta', '🃏 Carta', '«7 de corazones», «as de picas», «reina de tréboles»…'),
+      fin('bola', '🔮 Bola mágica', 'Número de respuesta (1–16) o cualquier frase: la bola la escribirá tal cual.'),
+      fin('ppt', '✊ Piedra, papel o tijera', '«piedra», «papel», «tijera»… o «gana», «pierde» o «empate» (el móvil frente a lo que elija el espectador).'),
+      fin('bombo', '🎱 Bombo', 'Bola del 1 al 90.'),
+      fin('sino', '👍 Sí o no', '«sí» o «no».'),
+      fin('letra', '🔤 Letra', 'Una letra.'),
+      fin('color', '🎨 Color', DX_COLORS.map((c, i) => `${i + 1} ${c[0].toLowerCase()}`).join(' · ') + '.'),
+      H3('Cuándo se fuerza'),
+      F.num(cfg, 'libres', 'Tiradas libres (azar real) antes de la forzada', 'Para que primero comprueben que «es aleatoria».'),
+      F.toggle(cfg, 'unaVez', 'Forzar solo una vez; después, azar real'),
+      F.toggle(cfg, 'buzon', 'Usar lo último del buzón cuando encaje', 'Número, carta, bola del bombo, color o la inicial de una palabra capturados con otro efecto.'),
+      F.toggle(cfg, 'libre', 'Azar real siempre (desactiva lo preparado; el teclado invisible y el mando siguen funcionando)'),
+      H3('Mando a distancia desde otro móvil'),
+      h('div', { class: 'note' }, 'En el móvil del efecto activa «Recibir forzajes» y copia el código. En tu otro móvil (también con Arcana) abre esta misma página, pega el código y envía lo que tiene que salir: la siguiente tirada lo obedece y el móvil del efecto vibra levemente. Funciona con ntfy.sh y necesita Internet en los dos.'),
+      F.toggle(cfg, 'remoto', 'Recibir forzajes en este móvil durante el efecto'),
+      F.wrap('Código', h('div', { class: 'row', style: 'flex-wrap:nowrap' }, canal,
+        h('button', { class: 'btn ghost small', onclick: () => { cfg.canal = canal.value = Remote.newTopic(); Store.save(); } }, 'Nuevo'),
+        h('button', { class: 'btn ghost small', onclick: () => navigator.clipboard && navigator.clipboard.writeText(canal.value).then(() => toast('Copiado')) }, 'Copiar'))),
+      F.wrap('Enviar un forzaje al otro móvil', h('div', { style: 'display:flex;flex-direction:column;gap:8px' }, toolSel,
+        h('div', { class: 'row', style: 'flex-wrap:nowrap' }, val, h('button', { class: 'btn small', onclick: send }, 'Enviar')))),
+      h('button', { class: 'btn ghost small', style: 'margin-top:14px', onclick: () => { cfg.hist = dxFakeHistory(); Store.save(); toast('Historial regenerado'); } }, 'Regenerar el historial de ejemplo'),
+    ];
+  },
+  perform(st, cfg) {
+    cfg.f = { ...DX_DEF_F, ...(cfg.f || {}) };
+    if (!Array.isArray(cfg.hist)) { cfg.hist = dxFakeHistory(); Store.save(); }
+    st.append(h('style', {}, DX_CSS));
+    const dark = Android.theme(st); Stage.bar(dark);
+    const root = h('div', { class: 'fill dx' }); st.append(root);
+    const TOOL = id => DX_TOOLS.find(t => t[0] === id);
+    const S = { on: true, spins: 0, used: false, armed: {} };
+    let items = [], busy = false, view = null, dlg = null, menu = null, stack = [], cleanups = [], lastCapture = '';
+    const start = TOOL(cfg.inicio) ? cfg.inicio : 'inicio';
+    const solo = cfg.solo && start !== 'inicio';
+
+    /* ---- motor de forzaje ---- */
+    function resolve(tool, ctx = items, dry = false) {
+      for (const k of [tool, '*']) if (S.armed[k] != null) {
+        const v = dxParse(tool, S.armed[k], ctx);
+        if (v != null) { if (!dry) delete S.armed[k]; return v; }
+      }
+      if (cfg.libre || !S.on || S.spins < (+cfg.libres || 0) || (cfg.unaVez && S.used)) return null;
+      let v = null;
+      if (cfg.buzon && DX_BUZON.has(tool)) { const b = Buzon.last(); v = dxParse(tool, tool === 'letra' ? String(b).trim().charAt(0) : b, ctx); }
+      if (v == null) v = dxParse(tool, cfg.f[tool], ctx);
+      if (tool === 'numero' && v != null && (v < +cfg.numMin || v > +cfg.numMax)) v = null;
+      if (v != null && !dry) S.used = true;
+      return v;
+    }
+    function state() {
+      if (Object.keys(S.armed).length) return 'Tecleado';
+      return cfg.libre ? 'Azar real' : !S.on ? 'Apagado' : S.spins < (+cfg.libres || 0) ? `Libre ${S.spins}/${cfg.libres}` : (cfg.unaVez && S.used) ? 'Ya forzado' : 'Forzando';
+    }
+    function peek() {
+      const tool = TOOL(view) ? view : null;
+      let nxt = '';
+      if (tool) {
+        const v = resolve(tool, items, true);
+        nxt = '→ ' + dxShow(tool, v, items);
+        if (tool === 'numero' && v == null && !cfg.libre && S.on) { const p = dxParse('numero', cfg.f.numero); if (p != null && (p < +cfg.numMin || p > +cfg.numMax)) nxt += ' ⚠ fuera de rango'; }
+      }
+      return [state(), nxt, lastCapture && `«${lastCapture}»`].filter(Boolean).join(' · ');
+    }
+    function done(id, text) {
+      S.spins++;
+      cfg.hist.unshift({ t: Date.now(), tool: id, v: String(text) }); cfg.hist.length = Math.min(cfg.hist.length, 80); Store.save();
+      Sfx.ding(); vibrate(40);
+    }
+    const capture = (v, src) => { v = String(v || '').trim(); if (!v) return; lastCapture = v; Buzon.add(v, src, { silent: true }); };
+    const pad = (el, id) => cleanups.push(dxPad(el, buf => { S.armed[id] = buf; }));
+    async function roll(n, show, d = 40, k = 1.11) { for (let i = 0; i < n; i++) { show(i); Sfx.tick(); vibrate(3); await sleep(d); d *= k; } }
+
+    /* ---- mando a distancia ---- */
+    if (cfg.remoto && cfg.canal) Remote.listen(cfg.canal, p => {
+      if (!p || p.src !== 'decisor' || p.v == null) return;
+      S.armed[p.tool || '*'] = String(p.v); vibrate([15, 50, 15]);
+    }, () => {});
+
+    /* ---- navegación, diálogos y menú ---- */
+    function dialog(title, text, actions, big) {
+      closeDlg();
+      dlg = h('div', { class: 'dx-dlg', onclick: e => { if (e.target === dlg) closeDlg(); } },
+        h('div', {}, h('h3', {}, title), h('p', { class: big ? 'big' : '' }, text),
+          h('div', { class: 'a' }, actions.map(([l, f]) => h('button', { onclick: () => { closeDlg(); f && f(); } }, l)))));
       root.append(dlg);
     }
     const closeDlg = () => { if (dlg) { dlg.remove(); dlg = null; return true; } return false; };
-    function wheel() {
-      const box = h('div', { class: 'so-wh' }), cv = h('canvas', {}), hub = h('b', {}, 'GIRAR');
-      box.append(cv, hub);
-      const S = 760; cv.width = cv.height = S;
-      const g = cv.getContext('2d');
+    const closeMenu = () => { if (menu) { menu.remove(); menu = null; return true; } return false; };
+    function openMenu() {
+      if (closeMenu()) return;
+      const it = (l, f) => h('button', { onclick: () => { closeMenu(); f(); } }, l);
+      menu = h('div', { class: 'dx-menu' },
+        it('Historial', () => open('hist')),
+        it('Borrar historial', () => dialog('¿Borrar el historial?', 'Se eliminarán todos los resultados guardados.', [['Cancelar'], ['Borrar', () => { cfg.hist = []; Store.save(); if (view === 'hist') show('hist'); }]])),
+        it('Cómo funciona', () => dialog('Azar de verdad', 'Decide usa el generador aleatorio criptográfico de tu teléfono, el mismo que se usa para crear contraseñas. Ningún resultado se puede predecir ni repetir a propósito.', [['Entendido']])));
+      root.append(menu);
+      setTimeout(() => document.addEventListener('pointerdown', function off(e) { if (menu && !menu.contains(e.target)) closeMenu(); document.removeEventListener('pointerdown', off, true); }, true), 0);
+    }
+    function open(v) { if (busy) return; closeMenu(); if (view && view !== v) stack.push(view); show(v); }
+    function show(v) {
+      cleanups.forEach(f => { try { f(); } catch (_) {} }); cleanups = [];
+      view = v; root.innerHTML = ''; dlg = null; menu = null;
+      if (v === 'inicio') home(); else if (v === 'hist') history(); else tool(v);
+    }
+    function bar(title, canBack) {
+      return h('div', { class: 'dx-tb' },
+        canBack ? h('button', { class: 'm-ib', onclick: () => back() }, ic('back')) : h('span', { style: 'width:8px' }),
+        h('div', { class: 't' }, title),
+        h('button', { class: 'm-ib', onclick: () => open('hist') }, ic('history')),
+        h('button', { class: 'm-ib', onclick: openMenu }, ic('more')));
+    }
+    function back() {
+      if (closeDlg() || closeMenu()) return true;
+      if (busy) return true;
+      if (stack.length) show(stack.pop());
+      return true;
+    }
+
+    /* ---- pantalla principal ---- */
+    function home() {
       const hue0 = +Store.data.settings.hue || 265;
-      function draw() {
-        g.clearRect(0, 0, S, S);
-        const n = Math.max(items.length, 1), a = Math.PI * 2 / n;
-        g.save(); g.translate(S / 2, S / 2); g.rotate(rot);
-        for (let i = 0; i < n; i++) {
-          g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, S / 2, -Math.PI / 2 + i * a, -Math.PI / 2 + (i + 1) * a); g.closePath();
-          g.fillStyle = items.length ? `hsl(${(hue0 + i * 360 / n) % 360} 65% ${i % 2 ? 62 : 52}%)` : '#8884'; g.fill();
-          g.strokeStyle = '#fff8'; g.lineWidth = 3; g.stroke();
-          if (!items.length) continue;
-          g.save(); g.rotate(-Math.PI / 2 + i * a + a / 2); g.fillStyle = '#fff'; g.font = `500 ${n > 10 ? 24 : 32}px Roboto,system-ui,sans-serif`;
-          g.textAlign = 'right'; g.textBaseline = 'middle'; g.shadowColor = '#0006'; g.shadowBlur = 4;
-          let t = items[i]; while (g.measureText(t).width > S * .3 && t.length > 3) t = t.slice(0, -2) + '…';
-          g.fillText(t, S / 2 - 26, 0); g.restore();
-        }
-        g.restore();
-      }
-      function spin() {
-        if (busy || items.length < 2) { if (items.length < 2) toast('Añade al menos 2 opciones', 1200); return; }
-        const n = items.length, a = Math.PI * 2 / n;
-        let i;
-        if (!forced()) i = rnd(n);
-        else {
-          const t = String(cfg.texto || '').trim().toLowerCase();
-          const m = t ? items.findIndex(x => x.toLowerCase().includes(t)) : -1;
-          i = m >= 0 ? m : (+cfg.posicion || 0) <= 0 ? n - 1 : clamp(+cfg.posicion - 1, 0, n - 1);
-        }
-        const want = -(i * a + a / 2 + (Math.random() - .5) * a * .7);
-        const base = rot - (rot % (Math.PI * 2));
-        const end = base + Math.PI * 2 * (5 + rnd(3)) + ((want % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
-        const start = rot, dur = 4800 + rnd(1200), t0 = performance.now();
-        let lastSeg = -1; busy = true;
-        const step = now => {
-          const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 4);
-          rot = start + (end - start) * e; draw();
-          const segNow = Math.floor((((-rot) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2) / a);
-          if (segNow !== lastSeg) { lastSeg = segNow; Sfx.tick(); vibrate(3); }
-          if (k < 1) requestAnimationFrame(step);
-          else { busy = false; spins++; Sfx.ding(); vibrate(40); setTimeout(() => dialog('¡Ha salido!', items[i], [['Eliminar opción', () => { items.splice(i, 1); draw(); drawChips(); }], ['Aceptar']]), 350); }
-        };
-        requestAnimationFrame(step);
-      }
-      hub.addEventListener('click', spin); cv.addEventListener('click', spin);
-      const inp = h('input', { placeholder: 'Añadir opción', enterkeyhint: 'done' });
-      const chips = h('div', { class: 'so-chips' });
-      const drawChips = () => { chips.innerHTML = ''; items.forEach((t, k) => chips.append(h('span', {}, t, h('button', { class: 'm-ib', style: 'width:28px;height:28px', onclick: () => { items.splice(k, 1); drawChips(); draw(); } }, ic('close', 16))))); };
-      const add = () => { const v = inp.value.trim(); if (v) { items.push(v); Buzon.add(v, 'Ruleta · opción', { silent: true, noRemote: true }); } inp.value = ''; drawChips(); draw(); inp.focus(); };
+      root.append(bar('', false), h('div', { class: 'dx-scroll' },
+        h('div', { class: 'dx-big' }, h('h1', {}, 'Decide'), h('p', {}, '¿No sabes qué elegir? Deja que decida el azar.')),
+        h('div', { class: 'dx-grid' }, DX_TOOLS.map(([id, n, e, d], i) => {
+          const hh = (hue0 + i * 37) % 360;
+          return h('button', { class: 'dx-card', style: `animation-delay:${i * 25}ms;background:${dark ? `hsl(${hh} 22% 20%)` : `hsl(${hh} 70% 91%)`};color:${dark ? `hsl(${hh} 60% 88%)` : `hsl(${hh} 45% 18%)`}`, onclick: () => open(id) },
+            h('div', { class: 'e' , style: dark ? 'background:#ffffff14' : '' }, e), h('div', {}, h('b', {}, n), h('small', {}, d)));
+        }))));
+    }
+
+    /* ---- historial ---- */
+    function history() {
+      root.append(bar('Historial', true));
+      const box = h('div', { class: 'dx-h' });
+      const day = t => { const d = new Date(t), n = new Date(); const k = Math.round((new Date(n.toDateString()) - new Date(d.toDateString())) / 864e5); return k === 0 ? 'Hoy' : k === 1 ? 'Ayer' : `${DIAS[d.getDay()]}, ${d.getDate()} de ${MESES[d.getMonth()]}`; };
+      let last = '';
+      if (!cfg.hist.length) box.append(h('div', { class: 'dx-empty' }, 'Aún no hay resultados.'));
+      cfg.hist.forEach(x => {
+        const g = day(x.t); if (g !== last) { last = g; box.append(h('h4', {}, dxCap(g))); }
+        const T = TOOL(x.tool) || ['', '', '🎲'];
+        box.append(h('div', { class: 'dx-hi' }, h('div', { class: 'e' }, T[2]), h('div', {}, h('b', {}, x.v), h('small', {}, `${T[1]} · ${new Date(x.t).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}`))));
+      });
+      root.append(h('div', { class: 'dx-scroll' }, box));
+    }
+
+    /* ---- herramientas ---- */
+    function tool(id) {
+      root.append(bar(TOOL(id)[1], !solo || stack.length > 0));
+      const body = h('div', { class: 'dx-body' }); root.append(body);
+      IMPL[id](body);
+    }
+    const goBtn = (label, fn) => h('button', { class: 'dx-go', onclick: () => { if (!busy) fn(); } }, label);
+    const optInput = (ph, onAdd, icon = 'add') => {
+      const inp = h('input', { placeholder: ph, enterkeyhint: 'done' });
+      const add = () => { const v = inp.value.trim(); inp.value = ''; if (v) onAdd(v); inp.focus(); };
       inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); add(); } });
-      body.append(box, h('div', { class: 'so-add' }, inp, h('button', { onclick: add }, ic('add'))), chips, h('button', { class: 'so-go', onclick: spin }, 'Girar la ruleta'));
-      draw(); drawChips();
-    }
-    function tab(k) {
-      cfg.pestana = k; Store.save();
-      seg.innerHTML = ''; tabs.forEach(([id, l]) => seg.append(h('button', { class: id === k ? 'on' : '', onclick: () => !busy && tab(id) }, l)));
-      body.innerHTML = '';
-      const res = h('div', { class: 'so-res' });
-      const go = (label, f) => h('button', { class: 'so-go', onclick: () => !busy && f() }, label);
-      if (k === 'ruleta') wheel();
-      else if (k === 'dado') {
-        const die = h('div', { class: 'die' }, Array.from({ length: 9 }, () => h('i')));
+      return h('div', { class: 'dx-in' }, inp, icon ? h('button', { onclick: add }, ic(icon)) : null);
+    };
+    const question = src => { const w = optInput('Escribe tu pregunta (opcional)', v => capture(v, src), null); const i = $('input', w); i.addEventListener('change', () => capture(i.value, src)); return w; };
+    const mark = (el, k) => dxLong(el, () => { S.armed[view] = '\u0001' + items[k]; vibrate(25); });
+
+    const IMPL = {
+      ruleta(body) {
+        let rot = 0;
+        const box = h('div', { class: 'dx-wh' }), cv = h('canvas', {}), hub = h('b', {}, 'GIRAR'); box.append(cv, hub);
+        const S2 = 760; cv.width = cv.height = S2; const g = cv.getContext('2d'), hue0 = +Store.data.settings.hue || 265;
+        function draw() {
+          g.clearRect(0, 0, S2, S2);
+          const n = Math.max(items.length, 1), a = Math.PI * 2 / n;
+          g.save(); g.translate(S2 / 2, S2 / 2); g.rotate(rot);
+          for (let i = 0; i < n; i++) {
+            g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, S2 / 2, -Math.PI / 2 + i * a, -Math.PI / 2 + (i + 1) * a); g.closePath();
+            g.fillStyle = items.length ? `hsl(${(hue0 + i * 360 / n) % 360} 65% ${i % 2 ? 62 : 52}%)` : '#8884'; g.fill();
+            g.strokeStyle = '#fff8'; g.lineWidth = 3; g.stroke();
+            if (!items.length) continue;
+            g.save(); g.rotate(-Math.PI / 2 + i * a + a / 2); g.fillStyle = '#fff'; g.font = `500 ${n > 10 ? 24 : 32}px Roboto,system-ui,sans-serif`;
+            g.textAlign = 'right'; g.textBaseline = 'middle'; g.shadowColor = '#0006'; g.shadowBlur = 4;
+            let t = items[i]; while (g.measureText(t).width > S2 * .3 && t.length > 3) t = t.slice(0, -2) + '…';
+            g.fillText(t, S2 / 2 - 26, 0); g.restore();
+          }
+          g.restore();
+        }
+        function spin() {
+          if (busy) return; if (items.length < 2) return toast('Añade al menos 2 opciones', 1300);
+          const n = items.length, a = Math.PI * 2 / n, f = resolve('ruleta'), i = f ?? rnd(n);
+          const want = -(i * a + a / 2 + (Math.random() - .5) * a * .7), TAU = Math.PI * 2;
+          const end = rot - (rot % TAU) + TAU * (5 + rnd(3)) + ((want % TAU) + TAU) % TAU;
+          const s0 = rot, dur = 4800 + rnd(1200), t0 = performance.now(); let lastSeg = -1; busy = true;
+          const step = now => {
+            const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 4);
+            rot = s0 + (end - s0) * e; draw();
+            const seg = Math.floor((((-rot) % TAU) + TAU) % TAU / a);
+            if (seg !== lastSeg) { lastSeg = seg; Sfx.tick(); vibrate(3); }
+            if (k < 1) requestAnimationFrame(step);
+            else { busy = false; done('ruleta', items[i]); setTimeout(() => dialog('¡Ha salido!', items[i], [['Quitar opción', () => { items.splice(i, 1); draw(); chipsDraw(); }], ['Aceptar']], true), 350); }
+          };
+          requestAnimationFrame(step);
+        }
+        hub.addEventListener('click', spin); cv.addEventListener('click', spin);
+        const chips = h('div', { class: 'dx-chips' });
+        const chipsDraw = () => {
+          chips.innerHTML = '';
+          items.forEach((t, k) => { const c = h('span', {}, t, h('button', { class: 'm-ib', style: 'width:30px;height:30px', onclick: () => { items.splice(k, 1); chipsDraw(); draw(); } }, ic('close', 16))); mark(c, k); chips.append(c); });
+        };
+        const stg = h('div', { class: 'dx-st' }, box); pad(stg, 'ruleta');
+        body.append(stg, optInput('Añadir opción', v => { items.push(v); capture(v, 'Decisor · opción'); chipsDraw(); draw(); }), chips, goBtn('Girar la ruleta', spin));
+        draw(); chipsDraw();
+      },
+
+      lista(body) {
+        const list = h('div', { class: 'dx-list' });
+        let rows = [];
+        const drawList = () => {
+          list.innerHTML = '';
+          if (!items.length) list.append(h('div', { class: 'dx-empty' }, 'Añade nombres u opciones y deja que el azar elija uno.'));
+          rows = items.map((t, k) => { const r = h('div', { class: 'dx-row' }, h('i', {}, k + 1), h('span', {}, t), h('button', { class: 'm-ib', onclick: () => { if (!busy) { items.splice(k, 1); drawList(); } } }, ic('close', 20))); mark(r, k); return r; });
+          list.append(...rows);
+        };
+        async function pick() {
+          if (items.length < 2) return toast('Añade al menos 2 opciones', 1300);
+          busy = true; rows.forEach(r => r.classList.remove('win', 'hl'));
+          const n = items.length, f = resolve('lista'), target = f ?? rnd(n), from = rnd(n);
+          const total = n * (n < 5 ? 4 : 2) + ((target - from + n) % n), k = Math.pow(330 / 45, 1 / total);
+          await roll(total + 1, s => { rows.forEach(r => r.classList.remove('hl')); const r = rows[(from + s) % n]; r.classList.add('hl'); r.scrollIntoView({ block: 'nearest' }); }, 45, k);
+          rows.forEach(r => r.classList.remove('hl')); rows[target].classList.add('win');
+          busy = false; done('lista', items[target]);
+          setTimeout(() => dialog('Elegido', items[target], [['Quitar de la lista', () => { items.splice(target, 1); drawList(); }], ['Aceptar']], true), 450);
+        }
+        const shuffle = () => { if (busy) return; for (let i = items.length - 1; i > 0; i--) { const j = rnd(i + 1); [items[i], items[j]] = [items[j], items[i]]; } drawList(); vibrate(8); };
+        body.append(optInput('Añadir nombre u opción', v => { items.push(v); capture(v, 'Decisor · lista'); drawList(); }),
+          h('div', { class: 'dx-st', style: 'justify-content:flex-start;min-height:180px;padding-top:12px' }, list),
+          h('div', { style: 'display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap' }, h('button', { class: 'dx-ton', onclick: shuffle }, 'Mezclar orden'), goBtn('Elegir al azar', pick)));
+        drawList();
+      },
+
+      dados(body) {
         const P = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
-        const show = n => $$('i', die).forEach((p, i) => p.classList.toggle('v', P[n].includes(i)));
-        show(1);
-        body.append(h('div', { class: 'so-res' }, die), go('Lanzar dado', () => {
-          const f = !forced() ? 1 + rnd(6) : clamp(+cfg.dado || 1 + rnd(6), 1, 6);
-          spinShow([1, 2, 3, 4, 5, 6].sort(() => Math.random() - .5), f, (v, end) => { show(v); die.style.transform = end ? '' : `rotate(${rnd(60) - 30}deg) scale(.92)`; }, 16);
-        }));
-      } else if (k === 'moneda') {
-        const coin = h('div', { class: 'coin' }, 'CARA');
-        body.append(h('div', { class: 'so-res' }, coin), go('Lanzar moneda', () => {
-          const f = !forced() ? (rnd(2) ? 'CARA' : 'CRUZ') : (cfg.moneda === 'cruz' ? 'CRUZ' : 'CARA');
-          spinShow(['CARA', 'CRUZ'], f, (v, end) => { coin.textContent = v; coin.style.transform = end ? '' : `scaleX(${rnd(2) ? .15 : 1})`; }, 18);
-        }));
-      } else if (k === 'numero') {
-        const max = Math.max(2, +cfg.numMax || 100);
-        res.textContent = `1 – ${max}`;
-        body.append(res, go('Generar número', () => {
-          let f = 1 + rnd(max);
-          if (forced()) { const b = cfg.numFuente === 'buzon' ? digitsOf(Buzon.last()) : ''; f = b ? +b : (+cfg.numero || f); }
-          spinShow(Array.from({ length: 30 }, () => 1 + rnd(max)), f, (v, end) => { res.textContent = v; res.style.color = end ? 'var(--p)' : ''; res.style.fontSize = '72px'; });
-        }));
-      } else {
-        res.append(h('div', { class: 'pback blue', style: '--w:110px' }));
-        body.append(res, go('Sacar carta', () => {
-          let c = { r: rnd(13), s: rnd(4) };
-          if (forced()) c = (cfg.cartaFuente === 'buzon' ? parseCard(Buzon.last()) : null) || parseCard(cfg.carta) || c;
-          spinShow(Array.from({ length: 20 }, () => ({ r: rnd(13), s: rnd(4) })), c, v => { res.innerHTML = ''; res.append(cardEl(v, 110)); });
-        }));
-      }
-    }
-    tab(cfg.pestana === 'lista' ? 'ruleta' : (cfg.pestana || 'ruleta'));
-    return { peek: () => forced() ? 'Forzada' : `Libre (${spins}/${+cfg.libres || 0})`, back: closeDlg };
+        const wrap = h('div', { class: 'dx-dice' }), tot = h('div', { class: 'dx-total' }), seg = h('div', { class: 'dx-seg' });
+        let dice = [];
+        const face = (d, n) => $$('i', d).forEach((p, i) => p.classList.toggle('v', P[n].includes(i)));
+        const build = () => {
+          const n = clamp(+cfg.nDados || 1, 1, 3); wrap.innerHTML = ''; tot.textContent = '';
+          dice = Array.from({ length: n }, (_, i) => { const d = h('div', { class: 'dx-die' + (i === 1 ? ' red' : '') }, Array.from({ length: 9 }, () => h('i'))); face(d, 1 + rnd(6)); return d; });
+          wrap.append(...dice);
+          seg.innerHTML = ''; [1, 2, 3].forEach(k => seg.append(h('button', { class: k === n ? 'on' : '', onclick: () => { if (!busy) { cfg.nDados = k; Store.save(); build(); } } }, k === 1 ? '1 dado' : `${k} dados`)));
+        };
+        const sumDice = (n, s) => {
+          if (s < n || s > 6 * n) return null;
+          for (let a = 0; a < 400; a++) { const f = Array.from({ length: n }, () => 1 + rnd(6)); if (f.reduce((x, y) => x + y, 0) === s) return f; }
+          return null;
+        };
+        async function throwD() {
+          busy = true;
+          const n = dice.length, f = resolve('dados');
+          let fin = f && f.sum != null ? sumDice(n, f.sum) : Array.isArray(f) ? Array.from({ length: n }, (_, i) => f[i] ?? 1 + rnd(6)) : null;
+          fin = fin || Array.from({ length: n }, () => 1 + rnd(6));
+          tot.textContent = '';
+          const stops = dice.map((_, i) => 14 + i * 4);
+          await roll(stops[n - 1] + 1, s => dice.forEach((d, i) => {
+            if (s < stops[i]) { face(d, 1 + rnd(6)); d.style.transform = `translate(${rnd(24) - 12}px,${rnd(30) - 22}px) rotate(${rnd(120) - 60}deg) scale(.9)`; }
+            else if (s === stops[i]) { face(d, fin[i]); d.style.transform = `rotate(${rnd(14) - 7}deg)`; Sfx.tone(220, .08, 'triangle', .15); }
+          }), 42, 1.09);
+          const sum = fin.reduce((x, y) => x + y, 0);
+          tot.textContent = n > 1 ? `Total: ${sum}` : '';
+          busy = false; done('dados', n > 1 ? `${fin.join(' + ')} = ${sum}` : String(fin[0]));
+        }
+        const stg = h('div', { class: 'dx-st', onclick: () => !busy && throwD() }, wrap, tot); pad(stg, 'dados');
+        body.append(seg, stg, goBtn('Lanzar', throwD));
+        build();
+      },
+
+      moneda(body) {
+        const coin = h('div', { class: 'dx-coin' }, h('div', { class: 'f a' }, h('span', {}, '★'), h('small', {}, 'CARA')), h('div', { class: 'f b' }, h('span', {}, '1'), h('small', {}, 'CRUZ')));
+        const toss = h('div', { class: 'dx-toss' }, coin), cap = h('div', { class: 'dx-res' }, ''), sub = h('div', { class: 'dx-sub' }, 'Toca la moneda para lanzarla');
+        let ang = 0, side = 'cara', score = { cara: 0, cruz: 0 };
+        const sc = h('div', { class: 'dx-score' });
+        const drawSc = () => { sc.textContent = `Caras: ${score.cara}   ·   Cruces: ${score.cruz}`; };
+        async function flip() {
+          busy = true; cap.textContent = ''; sub.textContent = '';
+          const f = resolve('moneda') ?? (crypto.getRandomValues(new Uint8Array(1))[0] & 1 ? 'cara' : 'cruz');
+          ang += 360 * (5 + rnd(3)) + (f === side ? 0 : 180); side = f;
+          Sfx.tone(2300, .09, 'sine', .07); vibrate(12);
+          coin.style.transition = 'transform 1.26s cubic-bezier(.25,.6,.35,1)'; coin.style.transform = `rotateX(${ang}deg)`;
+          toss.classList.remove('up'); void toss.offsetWidth; toss.classList.add('up');
+          await sleep(1270); Sfx.tone(180, .12, 'triangle', .22); vibrate(25); await sleep(260); Sfx.tone(240, .06, 'triangle', .1);
+          cap.textContent = f === 'cara' ? '¡Cara!' : '¡Cruz!'; score[f]++; drawSc();
+          busy = false; done('moneda', f === 'cara' ? 'Cara' : 'Cruz');
+        }
+        const stg = h('div', { class: 'dx-st', onclick: () => !busy && flip() }, toss, cap, sub); pad(stg, 'moneda');
+        body.append(stg, sc, goBtn('Lanzar moneda', flip)); drawSc();
+        sc.style.alignSelf = 'center';
+      },
+
+      numero(body) {
+        const num = h('div', { class: 'dx-num' }, '?'), prev = h('div', { class: 'dx-prev' }), past = [];
+        const inp = (k, l) => { const i = h('input', { type: 'number', inputmode: 'numeric', value: cfg[k] }); i.addEventListener('input', () => { cfg[k] = i.value === '' ? '' : +i.value; Store.save(); }); return h('label', {}, l, i); };
+        async function gen() {
+          let a = Math.round(+cfg.numMin), b = Math.round(+cfg.numMax);
+          if (!isFinite(a) || !isFinite(b)) return toast('Escribe un mínimo y un máximo', 1400);
+          if (a > b) [a, b] = [b, a];
+          busy = true; num.classList.remove('pop');
+          const f = resolve('numero'), fin = f != null && f >= a && f <= b ? f : a + rnd(b - a + 1);
+          await roll(24, () => { num.textContent = a + rnd(b - a + 1); }, 35, 1.1);
+          num.textContent = fin; num.classList.add('pop');
+          past.unshift(fin); prev.innerHTML = ''; past.slice(1, 7).forEach(x => prev.append(h('span', {}, x)));
+          busy = false; done('numero', fin);
+        }
+        const stg = h('div', { class: 'dx-st' }, num, prev); pad(stg, 'numero');
+        body.append(h('div', { class: 'dx-range' }, inp('numMin', 'Mínimo'), inp('numMax', 'Máximo')), stg, goBtn('Generar', gen));
+      },
+
+      carta(body) {
+        let deck = [];
+        const reset = () => { deck = []; for (let s = 0; s < 4; s++) for (let r = 0; r < 13; r++) deck.push({ r, s }); };
+        reset();
+        const pile = h('div', { class: 'dx-deck' }, [0, 1, 2].map(i => h('div', { class: 'pback blue', style: `--w:118px;transform:translate(${-i * 2}px,${-i * 2}px)` })));
+        const slot = h('div', { class: 'dx-slot' }), left = h('div', { class: 'dx-sub' }), name = h('div', { class: 'dx-res' });
+        const count = () => { left.textContent = `Quedan ${deck.length} cartas`; };
+        async function draw() {
+          if (!deck.length) return toast('No quedan cartas: baraja de nuevo', 1500);
+          busy = true; name.textContent = '';
+          const f = resolve('carta');
+          let k = f ? deck.findIndex(c => c.r === f.r && c.s === f.s) : -1;
+          const c = f || deck[k = rnd(deck.length)];
+          if (k >= 0) deck.splice(k, 1);
+          slot.innerHTML = '';
+          const dx = pile.getBoundingClientRect().left - slot.getBoundingClientRect().left;
+          const fl = h('div', { class: 'dx-flip', style: `transform:translateX(${dx}px)` }, h('div', { class: 'pback blue', style: '--w:118px' }), cardEl(c, 118));
+          slot.append(fl); Sfx.tone(500, .05, 'square', .03);
+          await sleep(30); fl.style.transform = 'translateX(0) rotateY(180deg)';
+          await sleep(780);
+          name.textContent = dxCap(cardName(c)); count();
+          busy = false; done('carta', dxCap(cardName(c)));
+        }
+        async function shuffle() {
+          busy = true; slot.innerHTML = ''; name.textContent = ''; reset(); count();
+          pile.classList.remove('shuf'); void pile.offsetWidth; pile.classList.add('shuf');
+          for (let i = 0; i < 14; i++) { Sfx.tick(); vibrate(4); await sleep(70); }
+          pile.classList.remove('shuf'); busy = false;
+        }
+        const stg = h('div', { class: 'dx-st' }, h('div', { class: 'dx-cards' }, pile, slot), name, left); pad(stg, 'carta');
+        body.append(stg, h('div', { style: 'display:flex;gap:10px;justify-content:center;align-items:center' }, h('button', { class: 'dx-ton', onclick: () => !busy && shuffle() }, 'Barajar'), goBtn('Sacar carta', draw)));
+        count();
+      },
+
+      bola(body) {
+        const tri = h('div', { class: 'tri' }, 'Pregunta'), ball = h('div', { class: 'dx-8' }, h('div', { class: 'w' }, tri));
+        async function shake() {
+          if (busy) return; busy = true;
+          tri.classList.add('off'); ball.classList.remove('sh'); void ball.offsetWidth; ball.classList.add('sh');
+          for (let i = 0; i < 7; i++) { Sfx.tone(120 + rnd(60), .08, 'triangle', .08); vibrate(20); await sleep(120); }
+          const f = resolve('bola'); tri.textContent = f ?? DX_ANSWERS[rnd(DX_ANSWERS.length)];
+          await sleep(350); tri.classList.remove('off');
+          await sleep(900); busy = false; done('bola', tri.textContent);
+        }
+        let lastShake = 0;
+        const motion = e => { const a = e.accelerationIncludingGravity || e.acceleration; if (!a) return; const m = Math.hypot(a.x || 0, a.y || 0, a.z || 0); if (m > 24 && Date.now() - lastShake > 2500) { lastShake = Date.now(); shake(); } };
+        addEventListener('devicemotion', motion); cleanups.push(() => removeEventListener('devicemotion', motion));
+        const stg = h('div', { class: 'dx-st', onclick: () => shake() }, ball, h('div', { class: 'dx-sub' }, 'Haz una pregunta de sí o no y agita el móvil')); pad(stg, 'bola');
+        body.append(question('Bola · pregunta'), stg, goBtn('Agitar', shake));
+      },
+
+      ppt(body) {
+        const you = h('div', { class: 'hand' }, '❔'), cpu = h('div', { class: 'hand' }, '❔'), res = h('div', { class: 'dx-res' }), sc = h('div', { class: 'dx-score' });
+        const score = { t: 0, m: 0 }; const drawSc = () => { sc.textContent = `Tú ${score.t}  ·  Móvil ${score.m}`; };
+        async function play(u) {
+          if (busy) return; busy = true; res.textContent = '';
+          you.textContent = u == null ? '—' : '✊'; cpu.textContent = '✊';
+          [you, cpu].forEach(x => x.classList.add('bob'));
+          for (const w of ['Piedra…', 'Papel…', 'Tijera…']) { res.textContent = w; vibrate(30); Sfx.tone(520, .08, 'square', .05); await sleep(520); }
+          [you, cpu].forEach(x => x.classList.remove('bob'));
+          const f = resolve('ppt');
+          let m = f && f.i != null ? f.i : f && f.rel && u != null ? (f.rel === 'empate' ? u : f.rel === 'gana' ? (u + 1) % 3 : (u + 2) % 3) : rnd(3);
+          cpu.textContent = DX_PPT[m][1]; if (u != null) you.textContent = DX_PPT[u][1];
+          Sfx.tone(880, .1, 'square', .06); vibrate(50);
+          let txt = DX_PPT[m][0];
+          if (u != null) {
+            if (u === m) txt = 'Empate'; else if ((u + 1) % 3 === m) { txt = '¡Gana el móvil!'; score.m++; } else { txt = '¡Ganas tú!'; score.t++; }
+            drawSc();
+          }
+          res.textContent = u == null ? `El móvil saca ${DX_PPT[m][0].toLowerCase()}` : txt;
+          busy = false; done('ppt', u == null ? DX_PPT[m][0] : `${DX_PPT[m][0]} contra ${DX_PPT[u][0].toLowerCase()}`);
+        }
+        const stg = h('div', { class: 'dx-st' }, h('div', { class: 'dx-ppt' }, h('div', {}, you, 'Tú'), h('div', {}, cpu, 'Móvil')), res, sc); pad(stg, 'ppt');
+        body.append(stg, h('div', { class: 'dx-sub', style: 'margin-bottom:8px' }, 'Elige tu jugada'),
+          h('div', { class: 'dx-pick' }, DX_PPT.map(([n, e], i) => h('button', { title: n, onclick: () => play(i) }, e))),
+          h('button', { class: 'dx-ton', style: 'align-self:center;margin-top:14px', onclick: () => play(null) }, 'Que juegue solo el móvil'));
+        drawSc();
+      },
+
+      bombo(body) {
+        let pool = []; const reset = () => { pool = Array.from({ length: 90 }, (_, i) => i + 1); };
+        reset();
+        const cv = h('canvas', { class: 'dx-drum' }), out = h('div', { style: 'height:118px;display:grid;place-items:center' }), board = h('div', { class: 'dx-board' });
+        const cells = Array.from({ length: 90 }, (_, i) => h('span', {}, i + 1)); board.append(...cells);
+        const W = 500; cv.width = cv.height = W; const g = cv.getContext('2d'), R = W / 2 - 14, r = 20;
+        const balls = Array.from({ length: 26 }, () => ({ x: W / 2 + rnd(200) - 100, y: W / 2 + rnd(140), vx: 0, vy: 0, n: 1 + rnd(90), c: ['#ffd54f', '#fff', '#ef5350', '#64b5f6'][rnd(4)] }));
+        let mix = 0, raf = 0;
+        function tick() {
+          g.clearRect(0, 0, W, W);
+          for (const b of balls) {
+            b.vy += mix ? .1 : .45;
+            if (mix) { b.vx += (Math.random() - .5) * 3.2; b.vy += (Math.random() - .5) * 3.2 - .8; }
+            b.vx *= .985; b.vy *= .985; b.x += b.vx; b.y += b.vy;
+            const dx = b.x - W / 2, dy = b.y - W / 2, d = Math.hypot(dx, dy);
+            if (d > R - r) { const nx = dx / d, ny = dy / d, dot = b.vx * nx + b.vy * ny; if (dot > 0) { b.vx -= 1.8 * dot * nx; b.vy -= 1.8 * dot * ny; } b.x = W / 2 + nx * (R - r); b.y = W / 2 + ny * (R - r); }
+          }
+          for (const b of balls) {
+            g.beginPath(); g.arc(b.x, b.y, r, 0, Math.PI * 2); const gr = g.createRadialGradient(b.x - 6, b.y - 7, 2, b.x, b.y, r); gr.addColorStop(0, '#fff'); gr.addColorStop(1, b.c); g.fillStyle = gr; g.fill();
+            g.fillStyle = '#222'; g.font = '600 15px system-ui'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(b.n, b.x, b.y + 1);
+          }
+          raf = requestAnimationFrame(tick);
+        }
+        tick(); cleanups.push(() => cancelAnimationFrame(raf));
+        async function drawBall() {
+          if (!pool.length) return toast('Ya han salido las 90 bolas', 1500);
+          busy = true; out.innerHTML = ''; mix = 1;
+          for (let i = 0; i < 18; i++) { if (i % 2) Sfx.tone(300 + rnd(500), .04, 'triangle', .05); vibrate(4); await sleep(90); }
+          mix = 0;
+          const f = resolve('bombo'); const fin = f != null && pool.includes(f) ? f : pool[rnd(pool.length)];
+          pool.splice(pool.indexOf(fin), 1); cells[fin - 1].classList.add('on');
+          out.append(h('div', { class: 'dx-ball' }, h('span', {}, fin))); Sfx.ding(); vibrate(40);
+          busy = false; done('bombo', fin);
+        }
+        const stg = h('div', { class: 'dx-st', style: 'min-height:250px;gap:6px' }, cv); pad(stg, 'bombo');
+        body.append(stg, out, h('div', { style: 'display:flex;gap:10px;justify-content:center;align-items:center' },
+          h('button', { class: 'dx-ton', onclick: () => { if (!busy) { reset(); cells.forEach(c => c.classList.remove('on')); out.innerHTML = ''; } } }, 'Reiniciar'), goBtn('Sacar bola', drawBall)), board);
+      },
+
+      sino(body) {
+        const btn = h('button', { class: 'dx-yn' }, '?');
+        async function ask() {
+          if (busy) return; busy = true;
+          const f = resolve('sino') ?? (rnd(2) ? 'Sí' : 'No');
+          let cur = rnd(2);
+          await roll(17 + (((f === 'Sí' ? 0 : 1) - cur - 17) % 2 + 2) % 2, () => { cur ^= 1; btn.textContent = cur ? 'NO' : 'SÍ'; btn.className = 'dx-yn ' + (cur ? 'no' : 'si'); }, 50, 1.12);
+          btn.textContent = f === 'Sí' ? 'SÍ' : 'NO'; btn.className = 'dx-yn ' + (f === 'Sí' ? 'si' : 'no');
+          busy = false; done('sino', f);
+        }
+        btn.addEventListener('click', ask);
+        const stg = h('div', { class: 'dx-st' }, btn, h('div', { class: 'dx-sub' }, 'Piensa en tu pregunta y toca el círculo')); pad(stg, 'sino');
+        body.append(question('Sí o no · pregunta'), stg, goBtn('Preguntar', ask));
+      },
+
+      letra(body) {
+        const tile = h('div', { class: 'dx-tile' }, '?'), prev = h('div', { class: 'dx-prev' }), past = [];
+        const chk = h('input', { type: 'checkbox' }); chk.checked = !!cfg.facil; chk.onchange = () => { cfg.facil = chk.checked; Store.save(); };
+        async function gen() {
+          busy = true;
+          const set = cfg.facil ? DX_LETTERS.filter(l => !DX_HARD.has(l)) : DX_LETTERS;
+          const fin = resolve('letra') ?? set[rnd(set.length)];
+          await roll(22, () => { tile.textContent = set[rnd(set.length)]; }, 40, 1.1);
+          tile.textContent = fin; tile.animate([{ transform: 'scale(1.15)' }, { transform: 'none' }], { duration: 300 });
+          past.unshift(fin); prev.innerHTML = ''; past.slice(1, 9).forEach(x => prev.append(h('span', {}, x)));
+          busy = false; done('letra', fin);
+        }
+        const stg = h('div', { class: 'dx-st', onclick: () => !busy && gen() }, tile, prev); pad(stg, 'letra');
+        body.append(stg, h('label', { class: 'dx-chk' }, chk, 'Sin letras difíciles (K, Ñ, Q, W, X, Y, Z)'), goBtn('Sacar letra', gen));
+      },
+
+      color(body) {
+        const sw = h('div', { class: 'dx-sw', style: 'background:var(--s3)' }), nm = h('div', { class: 'dx-cname' }, '');
+        async function gen() {
+          busy = true; nm.textContent = '';
+          const fin = resolve('color') ?? rnd(DX_COLORS.length);
+          let last = -1;
+          await roll(20, () => { let k; do k = rnd(DX_COLORS.length); while (k === last); last = k; sw.style.background = DX_COLORS[k][1]; }, 55, 1.1);
+          sw.style.background = DX_COLORS[fin][1]; nm.textContent = DX_COLORS[fin][0];
+          busy = false; done('color', DX_COLORS[fin][0]);
+        }
+        const stg = h('div', { class: 'dx-st', onclick: () => !busy && gen() }, sw, nm); pad(stg, 'color');
+        body.append(stg, goBtn('Elegir color', gen));
+      },
+    };
+
+    if (start !== 'inicio' && !solo) stack.push('inicio');
+    show(start);
+    return {
+      peek,
+      trigger() { S.on = !S.on; vibrate(S.on ? 90 : [25, 90, 25, 90, 25]); },
+      back,
+      destroy() { cleanups.forEach(f => { try { f(); } catch (_) {} }); if (cfg.remoto) Remote.stop(); },
+    };
   },
 });
+
+/* =========================================================
+   FORZAJES
+   ========================================================= */
 
 /* ---------------- Carta pensada (baraja invisible, llamada, carta grande) ---------------- */
 trick({
