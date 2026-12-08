@@ -1,0 +1,2575 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Kalam&family=Indie+Flower&family=Shadows+Into+Light&family=Nanum+Pen+Script&display=swap">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Arcana">
+<title>Arcana · Magia digital</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230c0a12'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle' fill='%23e9c57d' font-family='Georgia'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png">
+<link rel="alternate-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230c0a12'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle' fill='%23e9c57d' font-family='Georgia'%3EA%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0c0a12;--panel:#16131e;--panel2:#1f1b2a;--ink:#f2edff;--mut:#9c94b2;
+  --acc:#cba6ff;--gold:#e9c57d;--line:#2b2538;--ok:#7be0a8;--r:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif}
+body{overscroll-behavior:none}
+body.performing{overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+.hidden{display:none!important}
+a{color:var(--acc)}
+
+/* ---------- shell ---------- */
+#app{max-width:760px;margin:0 auto;min-height:100%;padding-top:env(safe-area-inset-top)}
+.top{display:flex;align-items:center;gap:12px;padding:16px 18px 10px;position:sticky;top:0;z-index:5;
+  background:linear-gradient(var(--bg) 72%,rgba(12,10,18,0))}
+.brand{font-family:Georgia,"Times New Roman",serif;font-size:27px;letter-spacing:.05em;flex:1}
+.brand b{color:var(--gold);font-weight:400}
+.brand small{display:block;font-family:system-ui,sans-serif;font-size:11px;letter-spacing:.14em;color:var(--mut);text-transform:uppercase}
+.iconbtn{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--panel);
+  display:grid;place-items:center;font-size:18px;flex:none}
+.sec{padding:18px 18px 4px;color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.14em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px;padding:10px 18px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px;text-align:left;
+  display:flex;flex-direction:column;gap:6px;min-height:128px;transition:transform .15s,border-color .15s}
+.tile:active{transform:scale(.97)}
+.tile:hover{border-color:#463b5c}
+.tile .ic{font-size:26px;line-height:1}
+.tile h3{margin:4px 0 0;font-size:15.5px;font-weight:600}
+.tile p{margin:0;color:var(--mut);font-size:12.5px;line-height:1.35}
+.tile .insp{margin-top:auto;font-size:10.5px;color:#6f6787}
+.page{padding:4px 18px 130px}
+.page h2{font-family:Georgia,serif;font-weight:400;font-size:28px;margin:6px 0 2px}
+.insp-line{color:var(--mut);font-size:12.5px;margin-bottom:12px}
+.lead{line-height:1.5;color:#d8d0ec}
+.field{display:flex;flex-direction:column;gap:6px;margin:14px 0}
+.field>label{font-size:13px;color:var(--mut)}
+.field .hint{font-size:12px;color:#756d8c;line-height:1.4}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);
+  border-radius:12px;padding:12px 13px;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--acc)}
+textarea{min-height:90px;resize:vertical}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--panel);
+  border:1px solid var(--line);border-radius:12px;padding:12px 13px}
+.switch input{width:auto;transform:scale(1.3)}
+.btn{background:var(--acc);color:#1b1226;border:0;border-radius:13px;padding:14px 20px;font-weight:650}
+.btn.ghost{background:var(--panel);color:var(--ink);border:1px solid var(--line);font-weight:500}
+.btn.small{padding:9px 13px;font-size:14px;border-radius:10px}
+.btn.wide{width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.note{background:var(--panel2);border-radius:12px;padding:12px 14px;color:#bdb4d3;font-size:13.5px;line-height:1.55}
+.note b{color:var(--ink)}
+details.note summary{cursor:pointer;color:var(--ink);font-weight:600}
+details.note ol,details.note ul{padding-left:20px;margin:8px 0}
+.go{position:fixed;left:0;right:0;bottom:0;padding:16px 18px calc(16px + env(safe-area-inset-bottom));
+  background:linear-gradient(rgba(12,10,18,0),var(--bg) 40%);display:flex;justify-content:center;z-index:6}
+.go .btn{width:min(724px,100%);font-size:17px}
+.kbd{display:inline-block;background:#2a2437;border-radius:6px;padding:1px 7px;font-size:12px;color:var(--ink)}
+.list{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 13px;display:flex;gap:12px;align-items:center}
+.item .v{font-weight:600;word-break:break-word}
+.item .m{font-size:12px;color:var(--mut)}
+.item img{width:54px;height:54px;object-fit:contain;background:#fff;border-radius:8px}
+.pill{font-size:11px;padding:3px 8px;border-radius:99px;background:#2a2437;color:var(--mut)}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#2b2438;color:var(--ink);
+  padding:10px 16px;border-radius:12px;z-index:3000;font-size:14px;box-shadow:0 8px 30px #0008}
+
+/* ---------- stage ---------- */
+#stage{position:fixed;inset:0;z-index:100;background:#000;overflow:hidden;-webkit-user-select:none;user-select:none;
+  -webkit-touch-callout:none}
+#stage input,#stage textarea{-webkit-user-select:text;user-select:text}
+#peek{position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:5000;font-size:11px;
+  color:rgba(128,128,128,.55);pointer-events:none;opacity:0;transition:opacity .25s;max-width:64vw;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:system-ui,sans-serif}
+#peek.on{opacity:1}
+#peek img{height:46px;opacity:.35;filter:grayscale(1)}
+.fill{position:absolute;inset:0;overflow:auto}
+.center{display:flex;align-items:center;justify-content:center;flex-direction:column}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes dropin{from{transform:translateY(-30px);opacity:0}to{transform:none;opacity:1}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spinner{width:28px;height:28px;border:3px solid #8884;border-top-color:#888;border-radius:50%;animation:spin .8s linear infinite}
+
+/* playing cards */
+.pcard{width:var(--w,120px);aspect-ratio:5/7;border-radius:calc(var(--w,120px)*.07);background:#fff;color:#111;
+  position:relative;box-shadow:0 4px 14px #0006;font-family:Georgia,serif;flex:none}
+.pcard.red{color:#c8102e}
+.pcard .c1,.pcard .c2{position:absolute;font-size:calc(var(--w,120px)*.17);line-height:.95;text-align:center;font-weight:700}
+.pcard .c1{top:6%;left:7%}.pcard .c2{bottom:6%;right:7%;transform:rotate(180deg)}
+.pcard .c1 span,.pcard .c2 span{display:block;font-size:.85em}
+.pcard .mid{position:absolute;inset:0;display:grid;place-items:center;font-size:calc(var(--w,120px)*.48)}
+.pback{width:var(--w,120px);aspect-ratio:5/7;border-radius:calc(var(--w,120px)*.07);flex:none;
+  background:repeating-linear-gradient(45deg,#8b1d2c 0 6px,#a8283a 6px 12px);border:calc(var(--w,120px)*.045) solid #fff;
+  box-shadow:0 3px 10px #0007}
+.pback.blue{background:repeating-linear-gradient(45deg,#1d3f8b 0 6px,#2a51a8 6px 12px)}
+
+/* ---------- Android: barra de estado, gestos y componentes Material ---------- */
+#stage{--sbh:0px;font-family:Roboto,"Google Sans","Product Sans",system-ui,sans-serif}
+.sb{position:absolute;top:0;left:0;right:0;height:30px;z-index:4000;display:none;align-items:center;justify-content:space-between;
+  padding:0 16px 0 24px;font:500 13.5px Roboto,system-ui,sans-serif;pointer-events:none;letter-spacing:.01em}
+.sb-l,.sb-r{display:flex;align-items:center;gap:5px}
+.sb .bat{width:21px;height:11px;border:1.5px solid currentColor;border-radius:3px;position:relative;padding:1px;margin-left:1px}
+.sb .bat i{display:block;height:100%;background:currentColor;border-radius:1px}
+.sb .bat:after{content:'';position:absolute;right:-4px;top:2.5px;width:2px;height:4px;background:currentColor;border-radius:0 1px 1px 0}
+.navpill{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:108px;height:4px;border-radius:2px;z-index:4000;pointer-events:none;display:none}
+.m-ib{width:48px;height:48px;border-radius:50%;border:0;background:transparent;color:inherit;display:grid;place-items:center;flex:none;position:relative;overflow:hidden}
+.m-ib:active,.m-press:active{background:color-mix(in srgb,currentColor 12%,transparent)}
+.m-fab{border:0;border-radius:16px;background:var(--pc);color:var(--onpc);width:56px;height:56px;display:grid;place-items:center;box-shadow:0 3px 8px #0003,0 1px 3px #0002}
+.m-chip{border:1px solid var(--olv);border-radius:8px;padding:6px 14px;font-size:14px;background:transparent;color:var(--on)}
+@keyframes ripple{from{transform:scale(0);opacity:.35}to{transform:scale(2.4);opacity:0}}
+@keyframes slideup{from{transform:translateY(100%)}to{transform:none}}
+@keyframes slidein{from{transform:translateX(30%);opacity:0}to{transform:none;opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes wave{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+@keyframes dots{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+
+#stage *{scrollbar-width:none}
+#stage ::-webkit-scrollbar{display:none}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="stage" class="hidden"></div>
+<div id="peek"></div>
+<script>
+'use strict';
+/* =========================================================
+   ARCANA — núcleo: utilidades, almacenamiento, buzón,
+   modo remoto, gestos secretos, escenario y formularios
+   ========================================================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k === 'style') e.style.cssText = v;
+    else if (k === 'html') e.innerHTML = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat()) {
+    if (c == null || c === false) continue;
+    e.append(c.nodeType ? c : document.createTextNode(String(c)));
+  }
+  return e;
+}
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const rnd = n => Math.floor(Math.random() * n);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const pad2 = n => String(n).padStart(2, '0');
+const vibrate = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (_) {} };
+const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+function toast(msg, ms = 1800) {
+  const t = h('div', { class: 'toast' }, msg);
+  document.body.append(t); setTimeout(() => t.remove(), ms);
+}
+function seeded(seed) { let s = seed >>> 0 || 1; return () => ((s = Math.imul(s ^ (s >>> 15), 2246822507) ^ Math.imul(s ^ (s >>> 13), 3266489909), (s ^= s >>> 16) >>> 0) / 4294967296); }
+
+/* Reduce una imagen (File o dataURL) a JPEG de tamaño máximo dado */
+function shrinkImage(src, max = 1080, q = .82) {
+  return new Promise((res, rej) => {
+    const go = url => {
+      const img = new Image();
+      img.onload = () => {
+        const k = Math.min(1, max / Math.max(img.width, img.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        res(c.toDataURL('image/jpeg', q));
+      };
+      img.onerror = rej; img.src = url;
+    };
+    if (typeof src === 'string') go(src);
+    else { const fr = new FileReader(); fr.onload = () => go(fr.result); fr.onerror = rej; fr.readAsDataURL(src); }
+  });
+}
+
+/* ---------------- Almacenamiento ---------------- */
+const Store = {
+  key: 'arcana.v1', data: null,
+  load() {
+    try { this.data = JSON.parse(localStorage.getItem(this.key)) || {}; } catch (_) { this.data = {}; }
+    const d = this.data;
+    d.buzon ??= []; d.cfg ??= {}; d.remote ??= { topic: '', send: false };
+    d.settings = { fullscreen: true, wake: true, peekMs: 2500, oscuro: false, hue: 265, barra: 'auto', operador: '', bateriaPct: true,
+      letra: 'caveat', vibraCode: false, inicio: '', ...(d.settings || {}) };
+    d.glyphs ??= {};
+    return d;
+  },
+  save() {
+    try { localStorage.setItem(this.key, JSON.stringify(this.data)); }
+    catch (e) { if (/quota/i.test(e.name + e.message)) toast('Memoria llena: borra imágenes o el buzón'); }
+  },
+  cfg(id, defaults) { return (this.data.cfg[id] = { ...defaults, ...(this.data.cfg[id] || {}) }); },
+};
+
+/* ---------------- Buzón: todo lo que se captura en secreto ---------------- */
+const Buzon = {
+  listeners: new Set(),
+  /* opts.key: si la última entrada tiene la misma key, se actualiza (escritura en vivo) */
+  add(v, src, opts = {}) {
+    v = typeof v === 'string' ? v.trim() : v;
+    if (!v) return;
+    const b = Store.data.buzon, type = opts.type || 'text';
+    const e = { v, src, type, t: Date.now(), key: opts.key || null };
+    if (opts.key && b[0] && b[0].key === opts.key) b[0] = e; else b.unshift(e);
+    // límite: 60 entradas y solo 4 imágenes
+    let imgs = 0;
+    Store.data.buzon = b.filter(x => x.type !== 'image' || ++imgs <= 4).slice(0, 60);
+    Store.save();
+    const live = opts.key && !opts.final; // escritura en curso: ni vibra ni se envía
+    if (!opts.silent && !live) vibrate(35);
+    if (!opts.noRemote && !live) Remote.send(type === 'image' ? '[dibujo]' : v, src);
+    this.listeners.forEach(f => f(e));
+  },
+  last(type = 'text') { const e = Store.data.buzon.find(x => x.type === type); return e ? e.v : ''; },
+  lastEntry() { return Store.data.buzon[0] || null; },
+  clear() { Store.data.buzon = []; Store.save(); },
+};
+/* Valor de "fuente": buzón o texto fijo */
+function sourceValue(cfg, fbKey = 'fijo') {
+  if (cfg.fuente === 'fijo') return cfg[fbKey] || '';
+  return Buzon.last() || cfg[fbKey] || '';
+}
+function fillTpl(tpl, x) { return String(tpl || '{X}').replaceAll('{X}', x); }
+
+/* ---------------- Modo remoto (otro móvil recibe en directo) ----------------
+   Usa ntfy.sh, un servicio público de notificaciones sin cuenta.
+   El "código" es el nombre de un canal aleatorio y difícil de adivinar. */
+const Remote = {
+  es: null,
+  url(t) { return 'https://ntfy.sh/' + encodeURIComponent(t); },
+  newTopic() {
+    const a = 'abcdefghjkmnpqrstuvwxyz23456789';
+    return 'arcana-' + Array.from(crypto.getRandomValues(new Uint8Array(10)), b => a[b % a.length]).join('');
+  },
+  send(text, src) {
+    const r = Store.data.remote;
+    if (!r.send || !r.topic) return;
+    const body = JSON.stringify({ v: text, src: src || '' });
+    // sendBeacon sobrevive aunque la página navegue justo después (p. ej. a la búsqueda real)
+    if (navigator.sendBeacon && navigator.sendBeacon(this.url(r.topic), body)) return;
+    fetch(this.url(r.topic), { method: 'POST', body, keepalive: true }).catch(() => {});
+  },
+  sendRaw(text) {
+    const r = Store.data.remote; if (!r.topic) return Promise.reject();
+    return fetch(this.url(r.topic), { method: 'POST', body: JSON.stringify({ v: text, src: 'Prueba' }) });
+  },
+  listen(topic, onMsg, onState) {
+    this.stop();
+    const es = new EventSource(this.url(topic) + '/sse');
+    es.onmessage = ev => {
+      try {
+        const m = JSON.parse(ev.data);
+        if (m.event && m.event !== 'message') return;
+        let p; try { p = JSON.parse(m.message); } catch (_) { p = { v: m.message, src: '' }; }
+        onMsg(p);
+      } catch (_) {}
+    };
+    es.onopen = () => onState('conectado');
+    es.onerror = () => onState('reconectando…');
+    this.es = es;
+  },
+  stop() { if (this.es) this.es.close(); this.es = null; },
+};
+
+/* ---------------- Sonidos sintetizados (sin archivos) ---------------- */
+const Sfx = {
+  ctx: null,
+  ac() { return (this.ctx ??= new (window.AudioContext || window.webkitAudioContext)()); },
+  tone(freq, dur = .15, type = 'sine', vol = .15, when = 0) {
+    try {
+      const c = this.ac(), o = c.createOscillator(), g = c.createGain(), t = c.currentTime + when;
+      o.type = type; o.frequency.value = freq;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01);
+      g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+      o.connect(g).connect(c.destination); o.start(t); o.stop(t + dur + .05);
+    } catch (_) {}
+  },
+  ding() { this.tone(1318, .25, 'sine', .12); this.tone(1760, .35, 'sine', .1, .09); },
+  tick() { this.tone(900, .03, 'square', .04); },
+  ringTimer: null,
+  ring(on) {
+    clearInterval(this.ringTimer);
+    if (!on) return;
+    const once = () => { for (let i = 0; i < 6; i++) { this.tone(i % 2 ? 660 : 784, .12, 'triangle', .12, i * .14); } vibrate([400, 200, 400]); };
+    once(); this.ringTimer = setInterval(once, 2400);
+  },
+};
+function speak(text, rate = .92) {
+  return new Promise(res => {
+    if (!('speechSynthesis' in window)) return res();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'es-ES'; u.rate = rate; u.pitch = .85;
+    const vs = speechSynthesis.getVoices().filter(v => v.lang && v.lang.startsWith('es'));
+    if (vs.length) u.voice = vs.find(v => /es-ES/i.test(v.lang)) || vs[0];
+    u.onend = res; u.onerror = res;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  });
+}
+
+/* ---------------- Cartas de póker (compartido) ---------------- */
+const RANKS = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+const RANK_NAMES = ['as','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','jota','reina','rey'];
+const SUITS = ['♠','♥','♣','♦'];
+const SUIT_NAMES = ['picas','corazones','tréboles','diamantes'];
+const cardName = c => `${RANK_NAMES[c.r]} de ${SUIT_NAMES[c.s]}`;
+const cardShort = c => RANKS[c.r] + SUITS[c.s];
+function cardEl(c, w = 120) {
+  const red = c.s === 1 || c.s === 3;
+  const corner = cls => h('div', { class: cls }, RANKS[c.r], h('span', {}, SUITS[c.s]));
+  return h('div', { class: 'pcard' + (red ? ' red' : ''), style: `--w:${w}px` }, corner('c1'), h('div', { class: 'mid' }, SUITS[c.s]), corner('c2'));
+}
+function parseCard(txt) {
+  const t = String(txt || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const rn = ['as','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','jota','reina','rey'];
+  const alt = { a: 0, j: 10, q: 11, k: 12, sota: 10, caballo: 11, dama: 11, uno: 0, '1': 0, valet: 10 };
+  let r = -1, s = -1;
+  const m = t.match(/\b(10|[2-9]|[ajqk1])\b/);
+  rn.forEach((n, i) => { if (new RegExp('\\b' + n + '\\b').test(t)) r = i; });
+  for (const [k, v] of Object.entries(alt)) if (r < 0 && new RegExp('\\b' + k + '\\b').test(t)) r = v;
+  if (r < 0 && m) r = m[1] === '10' ? 9 : isNaN(+m[1]) ? alt[m[1]] : +m[1] - 1;
+  if (/pica|♠/.test(t)) s = 0; else if (/corazon|♥/.test(t)) s = 1; else if (/trebol|♣/.test(t)) s = 2; else if (/diamante|rombo|♦/.test(t)) s = 3;
+  return r >= 0 && s >= 0 ? { r, s } : null;
+}
+
+/* ---------------- Vistazo secreto ---------------- */
+const Peek = {
+  timer: null,
+  /* Vibración codificada (Android): lee sin mirar la pantalla.
+     Carta: valor en pulsos cortos (A=1 … K=13), pausa, palo en pulsos largos (♠1 ♥2 ♣3 ♦4).
+     Número: cada cifra en pulsos cortos (0 = un pulso muy largo), pausa entre cifras. */
+  vibraPattern(txt) {
+    const p = [300, 500]; // aviso inicial
+    const shorts = n => { for (let i = 0; i < n; i++) p.push(110, 170); };
+    const c = parseCard(txt);
+    if (c) { shorts(c.r + 1); p.push(0, 700); for (let i = 0; i <= c.s; i++) p.push(450, 250); return p; }
+    const d = (txt.match(/\d/g) || []).slice(0, 6);
+    if (!d.length) return null;
+    d.forEach(x => { if (x === '0') p.push(700, 200); else shorts(+x); p.push(0, 650); });
+    return p;
+  },
+  show(custom) {
+    const el = $('#peek'); el.innerHTML = '';
+    let content = custom;
+    if (content == null) {
+      const e = Buzon.lastEntry();
+      content = !e ? '—' : e.type === 'image' ? h('img', { src: e.v }) : e.v;
+    }
+    el.append(content.nodeType ? content : document.createTextNode(content));
+    el.classList.add('on');
+    const code = Store.data.settings.vibraCode && !content.nodeType ? this.vibraPattern(String(content)) : null;
+    vibrate(code || 15);
+    clearTimeout(this.timer);
+    this.timer = setTimeout(() => el.classList.remove('on'), Store.data.settings.peekMs || 2500);
+  },
+};
+
+/* ---------------- Gestos secretos en el escenario ----------------
+   · Mantener 1,2 s esquina sup. izquierda → salir
+   · Triple toque esquina sup. derecha     → vistazo al buzón
+   · Doble toque esquina inf. derecha      → disparar la revelación */
+const Gest = {
+  taps: {}, lp: null, S: 52,
+  corner(x, y) {
+    const s = this.S, W = innerWidth, H = innerHeight;
+    if (y < s && x < s) return 'tl'; if (y < s && x > W - s) return 'tr';
+    if (y > H - s && x < s) return 'bl'; if (y > H - s && x > W - s) return 'br';
+    return null;
+  },
+  init() {
+    const st = $('#stage');
+    st.addEventListener('pointerdown', e => {
+      if (Stage.needFs) Stage.fullscreen();
+      const c = this.corner(e.clientX, e.clientY); if (!c) return;
+      if (c === 'tl') { clearTimeout(this.lp); this.lp = setTimeout(() => { vibrate([30, 60, 30]); Stage.close(); }, 1200); }
+      const now = Date.now();
+      const a = (this.taps[c] || []).filter(t => now - t < 650); a.push(now); this.taps[c] = a;
+      const fire = () => { this.taps[c] = []; this.swallow = Date.now(); e.preventDefault(); e.stopPropagation(); };
+      if (c === 'tr' && a.length >= 3) { fire(); const p = Stage.api && Stage.api.peek && Stage.api.peek(); Peek.show(p == null ? undefined : p); }
+      if (c === 'br' && a.length >= 2) { fire(); vibrate(20); Stage.api && Stage.api.trigger && Stage.api.trigger(); }
+    }, true);
+    const cancel = () => clearTimeout(this.lp);
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => st.addEventListener(t, cancel, true));
+    st.addEventListener('contextmenu', e => e.preventDefault());
+    // evita que el toque del gesto "pulse" el botón que haya debajo
+    st.addEventListener('click', e => { if (Date.now() - (this.swallow || 0) < 450) { e.preventDefault(); e.stopPropagation(); } }, true);
+  },
+};
+
+/* ---------------- Escenario (modo actuación) ---------------- */
+const Stage = {
+  cur: null, api: null, wake: null, needFs: false,
+  async open(t) {
+    const st = $('#stage');
+    st.innerHTML = ''; st.className = ''; st.style.cssText = '';
+    st.classList.remove('hidden'); document.body.classList.add('performing');
+    this.cur = t;
+    const S = Store.data.settings;
+    if (S.fullscreen) await this.fullscreen();
+    if (S.wake) { try { this.wake = await navigator.wakeLock.request('screen'); } catch (_) {} }
+    history.pushState({ stage: 1 }, '');
+    Android.mount(st);
+    this.api = t.perform(st, Store.cfg(t.id, t.defaults || {})) || {};
+  },
+  async fullscreen() {
+    try { if (!document.fullscreenElement) await document.documentElement.requestFullscreen({ navigationUI: 'hide' }); this.needFs = false; } catch (_) {}
+  },
+  /* Color del contenido de la barra de estado: true = iconos blancos (fondo oscuro) */
+  bar(lightIcons) { Android.barColor(lightIcons); },
+  back() { try { return !!(this.api && this.api.back && this.api.back()); } catch (_) { return false; } },
+  close() {
+    try { this.api && this.api.destroy && this.api.destroy(); } catch (_) {}
+    Sfx.ring(false); try { speechSynthesis.cancel(); } catch (_) {}
+    Android.unmount();
+    const st = $('#stage'); st.classList.add('hidden'); st.innerHTML = '';
+    document.body.classList.remove('performing');
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    if (this.wake) { this.wake.release().catch(() => {}); this.wake = null; }
+    const t = this.cur; this.cur = null; this.api = null;
+    UI.render(t ? { view: 'trick', id: t.id } : { view: 'hub' });
+  },
+};
+/* Botón / gesto «atrás» de Android: navega dentro de la app falsa y nunca sale del efecto */
+window.addEventListener('popstate', () => { if (Stage.cur) { Stage.back(); history.pushState({ stage: 1 }, ''); } });
+/* En Android, «atrás» con pantalla completa primero la quita: lo tratamos como atrás y la recuperamos al siguiente toque */
+document.addEventListener('fullscreenchange', () => {
+  Android.refreshBar();
+  if (!document.fullscreenElement && Stage.cur && Store.data.settings.fullscreen) { Stage.back(); Stage.needFs = true; }
+});
+document.addEventListener('visibilitychange', async () => {
+  if (document.visibilityState === 'visible' && Stage.cur && Store.data.settings.wake && !Stage.wake) {
+    try { Stage.wake = await navigator.wakeLock.request('screen'); } catch (_) {}
+  }
+});
+
+/* ---------------- Formularios enlazados a la configuración ---------------- */
+const F = {
+  wrap(label, ctrl, hint) { return h('div', { class: 'field' }, label && h('label', {}, label), ctrl, hint && h('div', { class: 'hint', html: hint })); },
+  bind(cfg, key, el, parse = v => v) {
+    el.addEventListener('input', () => { cfg[key] = parse(el.type === 'checkbox' ? el.checked : el.value); Store.save(); el.dispatchEvent(new CustomEvent('cfgchange', { bubbles: true })); });
+    return el;
+  },
+  text(cfg, key, label, hint, ph) { return this.wrap(label, this.bind(cfg, key, h('input', { value: cfg[key] ?? '', placeholder: ph || '' })), hint); },
+  num(cfg, key, label, hint) { return this.wrap(label, this.bind(cfg, key, h('input', { type: 'number', inputmode: 'numeric', value: cfg[key] ?? '' }), v => v === '' ? '' : +v), hint); },
+  area(cfg, key, label, hint) { const t = h('textarea', {}); t.value = cfg[key] ?? ''; return this.wrap(label, this.bind(cfg, key, t), hint); },
+  select(cfg, key, label, opts, hint) {
+    const s = h('select', {}, opts.map(([v, l]) => h('option', { value: v, selected: String(cfg[key]) === String(v) }, l)));
+    return this.wrap(label, this.bind(cfg, key, s), hint);
+  },
+  toggle(cfg, key, label, hint) {
+    const c = h('input', { type: 'checkbox' }); c.checked = !!cfg[key];
+    return this.wrap(null, h('label', { class: 'switch' }, h('span', {}, label), this.bind(cfg, key, c)), hint);
+  },
+  fuente(cfg, label = 'Qué se revela') {
+    return [
+      this.select(cfg, 'fuente', label, [['buzon', 'Lo último capturado en el buzón'], ['fijo', 'Un texto fijo (predicción clásica)']],
+        'El <b>buzón</b> guarda lo que el espectador escribe, busca, toca o dibuja en cualquier efecto.'),
+      this.text(cfg, 'fijo', 'Texto fijo / de reserva', 'Se usa si eliges «texto fijo» o si el buzón está vacío.'),
+    ];
+  },
+  image(cfg, key, label, hint, max = 1080) {
+    const prev = h('img', { style: 'max-width:120px;max-height:120px;border-radius:10px;display:' + (cfg[key] ? 'block' : 'none'), src: cfg[key] || null });
+    const inp = h('input', { type: 'file', accept: 'image/*', onchange: async () => {
+      const f = inp.files[0]; if (!f) return;
+      cfg[key] = await shrinkImage(f, max); prev.src = cfg[key]; prev.style.display = 'block'; Store.save();
+    } });
+    const del = h('button', { class: 'btn ghost small', onclick: () => { cfg[key] = ''; prev.style.display = 'none'; Store.save(); } }, 'Quitar');
+    return this.wrap(label, h('div', { class: 'row' }, prev, inp, del), hint);
+  },
+};
+
+/* ---------------- Registro de efectos ---------------- */
+const TRICKS = [];
+const CATS = [
+  ['peek', 'Lectura secreta', 'El espectador escribe, busca o elige con total libertad y tú lo sabes.'],
+  ['force', 'Forzajes', 'Parece azar, pero el resultado lo decides tú.'],
+  ['reveal', 'Revelaciones', 'La predicción aparece donde nadie la espera.'],
+  ['tool', 'Herramientas', ''],
+];
+function trick(def) { TRICKS.push(def); return def; }
+const byId = id => TRICKS.find(t => t.id === id);
+
+/* =========================================================
+   ANDROID: tema Material You, barra de estado simulada,
+   iconos, letra manuscrita y fotos con perspectiva
+   ========================================================= */
+
+/* ---------------- Iconos (trazados estilo Material, 24×24) ---------------- */
+const ICONS = {
+  search: 'M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z',
+  mic: 'M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z',
+  back: 'M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z',
+  more: 'M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z',
+  menu: 'M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z',
+  add: 'M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z',
+  close: 'M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z',
+  history: 'M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z',
+  nw: 'M5 15h2V8.41L18.59 20 20 18.59 8.41 7H15V5H5z',
+  call: 'M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z',
+  video: 'M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z',
+  send: 'M2.01 21 23 12 2.01 3 2 10l15 2-15 2z',
+  emoji: 'M15.5 11a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm-7 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm0-4c-1.48 0-2.75-.81-3.45-2H6.88c.8 2.05 2.79 3.5 5.12 3.5s4.32-1.45 5.12-3.5h-1.67c-.7 1.19-1.97 2-3.45 2z',
+  camera: 'M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM9 2 7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z',
+  flash: 'M6 2v6l2 3v11h8V11l2-3V2H6zm2 2h8v2H8V4zm4 11.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z',
+  share: 'M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11A2.99 2.99 0 0 0 21 5a3 3 0 1 0-5.91.7L8.04 9.81A2.99 2.99 0 0 0 3 12a3 3 0 0 0 5.04 2.19l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z',
+  edit: 'M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z',
+  del: 'M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z',
+  star: 'M22 9.24l-7.19-.62L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.63-7.03L22 9.24zM12 15.4l-3.76 2.27 1-4.28-3.32-2.88 4.38-.38L12 6.1l1.71 4.04 4.38.38-3.32 2.88 1 4.28L12 15.4z',
+  info: 'M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z',
+  end: 'M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a.956.956 0 0 1-.29-.7c0-.28.11-.53.29-.71C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67c.18.18.29.43.29.71 0 .28-.11.53-.29.71l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28a11.27 11.27 0 0 0-2.67-1.85.996.996 0 0 1-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z',
+  micoff: 'M19 11h-1.7c0 .74-.16 1.43-.43 2.05l1.23 1.23c.56-.98.9-2.09.9-3.28zm-4.02.17c0-.06.02-.11.02-.17V5c0-1.66-1.34-3-3-3S9 3.34 9 5v.18l5.98 5.99zM4.27 3 3 4.27l6.01 6.01V11c0 1.66 1.33 3 2.99 3 .22 0 .44-.03.65-.08l1.66 1.66c-.71.33-1.5.52-2.31.52-2.76 0-5.3-2.1-5.3-5.1H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c.91-.13 1.77-.45 2.54-.9L19.73 21 21 19.73 4.27 3z',
+  volume: 'M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z',
+  pause: 'M6 19h4V5H6v14zm8-14v14h4V5h-4z',
+  personadd: 'M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z',
+  person: 'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z',
+  backspace: 'M22 3H7c-.69 0-1.23.35-1.59.88L0 12l5.41 8.11c.36.53.9.89 1.59.89h15c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-3 12.59L17.59 17 14 13.41 10.41 17 9 15.59 12.59 12 9 8.41 10.41 7 14 10.59 17.59 7 19 8.41 15.41 12 19 15.59z',
+  pin: 'M16 9V4h1c.55 0 1-.45 1-1s-.45-1-1-1H7c-.55 0-1 .45-1 1s.45 1 1 1h1v5c0 1.66-1.34 3-3 3v2h5.97v7l1 1 1-1v-7H19v-2c-1.66 0-3-1.34-3-3z',
+  bell: 'M12 22c1.1 0 2-.9 2-2h-4a2 2 0 0 0 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z',
+  archive: 'M20.54 5.23l-1.39-1.68C18.88 3.21 18.47 3 18 3H6c-.47 0-.88.21-1.16.55L3.46 5.23C3.17 5.57 3 6.02 3 6.5V19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6.5c0-.48-.17-.93-.46-1.27zM12 17.5 6.5 12H10v-2h4v2h3.5L12 17.5zM5.12 5l.81-1h12l.94 1H5.12z',
+  image: 'M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z',
+  library: 'M22 16V4c0-1.1-.9-2-2-2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2zm-11-4 2.03 2.71L16 11l4 5H8l3-4zM2 6v14c0 1.1.9 2 2 2h14v-2H4V6H2z',
+  check: 'M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.11 0 2-.9 2-2V5c0-1.1-.89-2-2-2zm-9 14-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z',
+  brush: 'M7 14c-1.66 0-3 1.34-3 3 0 1.31-1.16 2-2 2 .92 1.22 2.49 2 4 2 2.21 0 4-1.79 4-4 0-1.66-1.34-3-3-3zm13.71-9.37-1.34-1.34a.996.996 0 0 0-1.41 0L9 12.25 11.75 15l8.96-8.96a.996.996 0 0 0 0-1.41z',
+  palette: 'M12 3a9 9 0 0 0 0 18c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z',
+  textf: 'M5 17v2h14v-2H5zm4.5-4.2h5l.9 2.2h2.1L12.75 4h-1.5L6.5 15h2.1l.9-2.2zM12 5.98 13.87 11h-3.74L12 5.98z',
+  addbox: 'M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z',
+  grid: 'M3 3v8h8V3H3zm6 6H5V5h4v4zm-6 4v8h8v-8H3zm6 6H5v-4h4v4zm4-16v8h8V3h-8zm6 6h-4V5h4v4zm-6 4v8h8v-8h-8zm6 6h-4v-4h4v4z',
+  undo: 'M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z',
+  dialpad: 'M12 19c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM6 1c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12-8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-6 8c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm6 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z',
+  wifi: 'M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8 3 3 3-3a4.237 4.237 0 0 0-6 0zm-4-4 2 2a7.074 7.074 0 0 1 10 0l2-2C15.14 9.14 8.87 9.14 5 13z',
+  signal: 'M2 22h20V2z',
+  lock: 'M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z',
+  msg: 'M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z',
+  cloud: 'M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z',
+  movie: 'M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z',
+  play: 'M8 5v14l11-7z',
+  home: 'M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z',
+};
+function ic(name, size = 24, color = 'currentColor', extra = '') {
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('width', size); s.setAttribute('height', size);
+  s.setAttribute('style', `fill:${color};flex:none;display:block;${extra}`);
+  s.innerHTML = `<path d="${ICONS[name] || ''}"/>`;
+  return s;
+}
+/* Huella dactilar dibujada con arcos */
+function fingerprintSvg(size = 56, color = '#fff') {
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  s.setAttribute('viewBox', '0 0 48 48'); s.setAttribute('width', size); s.setAttribute('height', size);
+  s.innerHTML = [8, 12, 16, 20].map((r, i) => `<path d="M${24 - r} ${30 - i} a${r} ${r} 0 0 1 ${2 * r} 0" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="${i % 2 ? '14 5' : '30 4'}"/>`).join('') +
+    `<path d="M24 30v9" stroke="${color}" stroke-width="2.2" stroke-linecap="round"/>`;
+  return s;
+}
+
+/* ---------------- Tema Material You (color dinámico) ---------------- */
+const Android = {
+  palette(dark, hue = Store.data.settings.hue) {
+    const H = +hue || 265, c = (s, l) => `hsl(${H} ${s}% ${l}%)`, t = (s, l) => `hsl(${(H + 60) % 360} ${s}% ${l}%)`;
+    return dark ? {
+      '--s0': c(10, 6), '--s1': c(9, 10), '--s2': c(9, 13), '--s3': c(8, 17), '--s4': c(8, 21),
+      '--on': c(12, 90), '--onv': c(9, 76), '--ol': c(6, 55), '--olv': c(8, 28),
+      '--p': c(100, 85), '--onp': c(60, 22), '--pc': c(35, 33), '--onpc': c(100, 92),
+      '--sc': c(16, 27), '--onsc': c(30, 90), '--tc': t(30, 30), '--ontc': t(90, 90),
+    } : {
+      '--s0': c(70, 99), '--s1': c(40, 97), '--s2': c(30, 95), '--s3': c(22, 92), '--s4': c(18, 89),
+      '--on': c(14, 11), '--onv': c(8, 30), '--ol': c(5, 47), '--olv': c(12, 80),
+      '--p': c(36, 47), '--onp': '#fff', '--pc': c(100, 92), '--onpc': c(70, 18),
+      '--sc': c(45, 90), '--onsc': c(25, 20), '--tc': t(90, 90), '--ontc': t(50, 20),
+    };
+  },
+  /* Aplica los colores del sistema a un elemento. dark = null → sigue el ajuste del usuario */
+  theme(el, dark = null) {
+    const d = dark == null ? !!Store.data.settings.oscuro : dark;
+    for (const [k, v] of Object.entries(this.palette(d))) el.style.setProperty(k, v);
+    el.dataset.dark = d ? '1' : '';
+    return d;
+  },
+  isDark() { return !!Store.data.settings.oscuro; },
+
+  /* ---------- Barra de estado y barra de gestos simuladas ---------- */
+  sb: null, pill: null, sbTimer: null, battery: null,
+  showFake() {
+    const m = Store.data.settings.barra;
+    if (m === 'siempre') return true; if (m === 'nunca') return false;
+    return !!document.fullscreenElement || matchMedia('(display-mode: fullscreen)').matches;
+  },
+  mount(st) {
+    this.sb = h('div', { class: 'sb' }); this.pill = h('div', { class: 'navpill' });
+    st.append(this.sb, this.pill);
+    if (navigator.getBattery && !this.battery) navigator.getBattery().then(b => { this.battery = b; this.drawBar(); b.onlevelchange = () => this.drawBar(); b.onchargingchange = () => this.drawBar(); }).catch(() => {});
+    this.refreshBar(); clearInterval(this.sbTimer); this.sbTimer = setInterval(() => this.drawBar(), 15000);
+    this.barColor(true);
+  },
+  unmount() { clearInterval(this.sbTimer); this.sb = this.pill = null; },
+  refreshBar() {
+    const st = $('#stage'), on = this.showFake();
+    st.style.setProperty('--sbh', on ? '30px' : '0px');
+    if (this.sb) { this.sb.style.display = on ? 'flex' : 'none'; this.pill.style.display = on ? 'block' : 'none'; }
+    this.drawBar();
+  },
+  barColor(light) { if (this.sb) { this.sb.style.color = light ? '#fff' : '#1b1b1f'; this.pill.style.background = light ? '#fffc' : '#000a'; } },
+  drawBar() {
+    if (!this.sb) return;
+    const d = new Date(), S = Store.data.settings;
+    const lvl = this.battery ? Math.round(this.battery.level * 100) : 78, chg = this.battery && this.battery.charging;
+    const bat = h('span', { class: 'bat' }, h('i', { style: `width:${lvl}%` }));
+    this.sb.innerHTML = '';
+    this.sb.append(h('span', { class: 'sb-l' }, `${d.getHours()}:${pad2(d.getMinutes())}`, this.extra || ''),
+      h('span', { class: 'sb-r' }, S.operador ? h('span', { style: 'font-size:12px;opacity:.9' }, S.operador) : null,
+        ic('wifi', 16), ic('signal', 14), S.bateriaPct ? h('span', {}, lvl + ' %') : null, bat, chg ? h('span', { style: 'font-size:11px' }, '⚡') : null));
+  },
+  setBarExtra(txt) { this.extra = txt; this.drawBar(); },
+};
+
+/* ---------------- Letra manuscrita ----------------
+   · Fuentes manuscritas (se cargan de Google Fonts y quedan guardadas)
+   · «Mi letra»: tus propios trazos, capturados en Herramientas → Tu letra */
+const HAND_FONTS = { caveat: '"Caveat"', kalam: '"Kalam"', nanum: '"Nanum Pen Script"', shadows: '"Shadows Into Light"', indie: '"Indie Flower"' };
+const Hand = {
+  mine() { return Store.data.settings.letra === 'mia' && Object.keys(Store.data.glyphs).length > 0; },
+  family() { return (HAND_FONTS[Store.data.settings.letra] || HAND_FONTS.caveat) + ',"Segoe Print","Bradley Hand","Comic Sans MS",cursive'; },
+  async ready() {
+    if (this.mine()) return;
+    try { await Promise.race([document.fonts.load(`60px ${this.family()}`), sleep(2500)]); } catch (_) {}
+  },
+  glyph(ch) {
+    const G = Store.data.glyphs;
+    if (G[ch]) return { g: G[ch], acc: null };
+    const low = ch.toLowerCase();
+    if (G[low]) return { g: G[low], acc: null, up: ch !== low };
+    const base = ch.normalize('NFD');
+    if (base.length > 1 && G[base[0].toLowerCase()]) return { g: G[base[0].toLowerCase()], acc: base[1], up: base[0] !== base[0].toLowerCase() };
+    return null;
+  },
+  /* tamaño = altura de la caja de escritura en px */
+  measure(ctx, text, size) {
+    if (!this.mine()) { ctx.font = `${size * .62}px ${this.family()}`; return ctx.measureText(text).width; }
+    let w = 0;
+    for (const ch of text) {
+      if (ch === ' ') { w += size * .32; continue; }
+      const gl = this.glyph(ch);
+      if (gl) w += gl.g.w * size * (gl.up ? 1.18 : 1) + size * .07;
+      else { ctx.font = `${size * .62}px ${this.family()}`; w += ctx.measureText(ch).width; }
+    }
+    return w;
+  },
+  /* Dibuja en ctx con la línea base en y. rng = generador aleatorio */
+  draw(ctx, text, x, y, size, color = '#1d2a78', rng = Math.random) {
+    ctx.save(); ctx.fillStyle = ctx.strokeStyle = color;
+    if (!this.mine()) {
+      ctx.font = `${size * .62}px ${this.family()}`;
+      for (const ch of text) {
+        ctx.save(); ctx.translate(x, y + (rng() - .5) * size * .04); ctx.rotate((rng() - .5) * .07);
+        ctx.globalAlpha = .84 + rng() * .14; ctx.fillText(ch, 0, 0); ctx.restore();
+        x += ctx.measureText(ch).width * (.97 + rng() * .05);
+      }
+      ctx.restore(); return;
+    }
+    ctx.lineCap = ctx.lineJoin = 'round';
+    for (const ch of text) {
+      if (ch === ' ') { x += size * .32; continue; }
+      const gl = this.glyph(ch);
+      if (!gl) { ctx.font = `${size * .62}px ${this.family()}`; ctx.fillText(ch, x, y); x += ctx.measureText(ch).width; continue; }
+      const k = size * (gl.up ? 1.18 : 1) * (.96 + rng() * .08), rot = (rng() - .5) * .08, dy = (rng() - .5) * size * .04;
+      ctx.save(); ctx.translate(x, y + dy); ctx.rotate(rot);
+      ctx.lineWidth = size * (.034 + rng() * .01); ctx.globalAlpha = .86 + rng() * .12;
+      for (const s of gl.g.s) {
+        ctx.beginPath();
+        s.forEach(([px, py], i) => { const X = px * k, Y = (py - .75) * k; i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); });
+        if (s.length === 1) ctx.lineTo(s[0][0] * k + .5, (s[0][1] - .75) * k);
+        ctx.stroke();
+      }
+      if (gl.acc) { // tilde o acento añadidos automáticamente
+        const cx = gl.g.w * k / 2, top = (gl.g.top - .75) * k - size * .1;
+        ctx.beginPath();
+        if (gl.acc === '̃') { ctx.moveTo(cx - size * .12, top); ctx.quadraticCurveTo(cx - size * .06, top - size * .07, cx, top); ctx.quadraticCurveTo(cx + size * .06, top + size * .07, cx + size * .12, top - size * .03); }
+        else if (gl.acc === '̈') { ctx.arc(cx - size * .06, top, size * .015, 0, 7); ctx.moveTo(cx + size * .08, top); ctx.arc(cx + size * .06, top, size * .015, 0, 7); }
+        else { ctx.moveTo(cx - size * .03, top + size * .02); ctx.lineTo(cx + size * .06, top - size * .09); }
+        ctx.stroke();
+      }
+      ctx.restore();
+      x += gl.g.w * k + size * .07;
+    }
+    ctx.restore();
+  },
+  /* Texto (o dibujo) en tinta sobre lienzo transparente de w×h, centrado y ajustado */
+  async ink(entry, w, hgt, color = '#1d2a78', seed = 7) {
+    await this.ready();
+    const c = document.createElement('canvas'); c.width = w; c.height = hgt;
+    const g = c.getContext('2d'), r = seeded(seed);
+    if (entry && entry.type === 'image') {
+      const img = new Image(); img.src = entry.v; await img.decode().catch(() => {});
+      const k = Math.min(w * .8 / img.width, hgt * .8 / img.height), iw = img.width * k, ih = img.height * k;
+      const t = document.createElement('canvas'); t.width = iw; t.height = ih;
+      const tg = t.getContext('2d'); tg.drawImage(img, 0, 0, iw, ih);
+      const id = tg.getImageData(0, 0, iw, ih), d = id.data, [R, G, B] = hexRgb(color);
+      for (let i = 0; i < d.length; i += 4) { const a = 255 - (d[i] + d[i + 1] + d[i + 2]) / 3; d[i] = R; d[i + 1] = G; d[i + 2] = B; d[i + 3] = a > 40 ? Math.min(255, a * 1.4) : 0; }
+      tg.putImageData(id, 0, 0); g.drawImage(t, (w - iw) / 2, (hgt - ih) / 2);
+      return c;
+    }
+    const text = String(entry ? entry.v : '').trim();
+    let size = hgt * .3, lines;
+    const wrap = () => { const out = []; let line = ''; for (const wd of text.split(/\s+/)) { const t = line ? line + ' ' + wd : wd; if (this.measure(g, t, size) > w * .76 && line) { out.push(line); line = wd; } else line = t; } out.push(line); return out; };
+    lines = wrap();
+    while ((lines.length * size * .95 > hgt * .86 || lines.some(l => this.measure(g, l, size) > w * .8)) && size > 12) { size *= .9; lines = wrap(); }
+    const y0 = hgt / 2 - (lines.length * size * .95) / 2 + size * .62;
+    lines.forEach((l, i) => {
+      const lw = this.measure(g, l, size);
+      this.draw(g, l, (w - lw) / 2 + (r() - .5) * size * .08, y0 + i * size * .95, size, color, r);
+    });
+    return c;
+  },
+};
+function hexRgb(hx) { const m = hx.replace('#', ''); return [0, 2, 4].map(i => parseInt(m.slice(i, i + 2), 16)); }
+
+/* ---------------- Perspectiva: escribe sobre un papel real fotografiado ---------------- */
+function homography(q) { // cuadrado unidad → cuadrilátero (TL, TR, BR, BL)
+  const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = q;
+  const sx = x0 - x1 + x2 - x3, sy = y0 - y1 + y2 - y3;
+  let a, b, c, d, e, f, g, hh;
+  if (Math.abs(sx) < 1e-9 && Math.abs(sy) < 1e-9) { a = x1 - x0; b = x3 - x0; c = x0; d = y1 - y0; e = y3 - y0; f = y0; g = 0; hh = 0; }
+  else {
+    const dx1 = x1 - x2, dx2 = x3 - x2, dy1 = y1 - y2, dy2 = y3 - y2, den = dx1 * dy2 - dx2 * dy1;
+    g = (sx * dy2 - dx2 * sy) / den; hh = (dx1 * sy - sx * dy1) / den;
+    a = x1 - x0 + g * x1; b = x3 - x0 + hh * x3; c = x0; d = y1 - y0 + g * y1; e = y3 - y0 + hh * y3; f = y0;
+  }
+  return [a, b, c, d, e, f, g, hh, 1];
+}
+function inv3(m) {
+  const [a, b, c, d, e, f, g, h2, i] = m, A = e * i - f * h2, B = -(d * i - f * g), C = d * h2 - e * g, det = a * A + b * B + c * C;
+  return [A / det, -(b * i - c * h2) / det, (b * f - c * e) / det, B / det, (a * i - c * g) / det, -(a * f - c * d) / det, C / det, -(a * h2 - b * g) / det, (a * e - b * d) / det];
+}
+async function warpOnPhoto(photo, quadN, entry, color = '#1d2a78') {
+  const img = new Image(); img.src = photo; await img.decode();
+  const W = img.width, H = img.height, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d'); g.drawImage(img, 0, 0);
+  const q = quadN.map(([x, y]) => [x * W, y * H]);
+  const dist = (p, r) => Math.hypot(p[0] - r[0], p[1] - r[1]);
+  const qw = (dist(q[0], q[1]) + dist(q[3], q[2])) / 2, qh = (dist(q[0], q[3]) + dist(q[1], q[2])) / 2;
+  const tw = 900, th = Math.round(900 * qh / qw);
+  const ink = await Hand.ink(entry, tw, th, color);
+  const ig = ink.getContext('2d'); ig.filter = 'blur(.7px)'; ig.drawImage(ink, 0, 0); ig.filter = 'none';
+  const src = ig.getImageData(0, 0, tw, th).data;
+  const M = inv3(homography(q));
+  const xs = q.map(p => p[0]), ys = q.map(p => p[1]);
+  const bx0 = Math.max(0, Math.floor(Math.min(...xs))), bx1 = Math.min(W, Math.ceil(Math.max(...xs))), by0 = Math.max(0, Math.floor(Math.min(...ys))), by1 = Math.min(H, Math.ceil(Math.max(...ys)));
+  const out = g.getImageData(bx0, by0, bx1 - bx0, by1 - by0), o = out.data, ow = bx1 - bx0;
+  for (let y = by0; y < by1; y++) for (let x = bx0; x < bx1; x++) {
+    const w = M[6] * x + M[7] * y + M[8], u = (M[0] * x + M[1] * y + M[2]) / w, v = (M[3] * x + M[4] * y + M[5]) / w;
+    if (u < 0 || u >= 1 || v < 0 || v >= 1) continue;
+    const si = ((v * th | 0) * tw + (u * tw | 0)) * 4, a = src[si + 3] / 255 * (.9 + Math.random() * .1);
+    if (a <= 0) continue;
+    const oi = ((y - by0) * ow + (x - bx0)) * 4;
+    for (let k = 0; k < 3; k++) { const p = o[oi + k]; o[oi + k] = p * (1 - a) + (p * src[si + k] / 255) * a; } // multiplicar: la tinta respeta luces y sombras
+  }
+  g.putImageData(out, bx0, by0);
+  return c.toDataURL('image/jpeg', .9);
+}
+
+/* =========================================================
+   LECTURA SECRETA
+   ========================================================= */
+
+/* ---------------- Buscador ---------------- */
+const ENGINES = {
+  google: ['Google', 'https://www.google.com/search?q='],
+  gimg: ['Google Imágenes', 'https://www.google.com/search?tbm=isch&q='],
+  ddg: ['DuckDuckGo', 'https://duckduckgo.com/?q='],
+  bing: ['Bing', 'https://www.bing.com/search?q='],
+  yt: ['YouTube', 'https://www.youtube.com/results?search_query='],
+  wiki: ['Wikipedia', 'https://es.wikipedia.org/w/index.php?search='],
+  maps: ['Google Maps', 'https://www.google.com/maps/search/'],
+};
+const COMMON_Q = ['el tiempo mañana','el tiempo hoy','recetas fáciles','recetas con pollo','resultados de fútbol','traductor','películas de estreno',
+  'canciones más escuchadas','horóscopo de hoy','noticias de hoy','cómo hacer pan casero','calculadora','vuelos baratos','mapa de España',
+  'mejores series','lotería de navidad','farmacia de guardia','frases bonitas','planes para el fin de semana','juegos online','tiempo en madrid',
+  'traductor inglés español','restaurantes cerca de mí','gasolineras cerca','cine cerca de mí','partido de hoy','temperatura mañana'];
+const FILMS = ['Marea roja','El último faro','Ciudad de cristal','Noches de Tánger','Los relojeros','Hielo negro','La casa del lago azul','Órbita',
+  'El silencio del puerto','Doble filo','Agosto','La décima puerta','Sombras de neón','El viaje de Lía','Código Nébula','Tierra quemada'];
+const NEWS = [['Las 12 escapadas de invierno más bonitas a menos de tres horas', 'Viajes', 200], ['Qué significa soñar con números, según los expertos', 'Curiosidades', 30],
+  ['El truco de cocina que cambia por completo una tortilla', 'Gastronomía', 40], ['Así será el tiempo este fin de semana', 'El tiempo', 210]];
+const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+trick({
+  id: 'buscador', cat: 'peek', icon: '🔎', name: 'Buscador',
+  insp: 'AnyWeb · AnyWeb 2 · Inject 2.0 · iFLIX · Finder',
+  desc: 'Un buscador con aspecto de app de Android, con búsqueda por voz. El espectador busca lo que quiera (escribiendo o hablando); tú lo recibes en secreto y él acaba viendo resultados reales.',
+  defaults: { tema: 'web', titulo: 'Buscar', tendencias: 'el tiempo mañana, recetas fáciles, resultados de fútbol, películas de estreno',
+    inyectar: '', inyTodo: false, accion: 'real', motor: 'google', voz: true },
+  howto: `<ol>
+    <li>Abre el efecto y dale el móvil: «Busca cualquier cosa: una persona, un lugar, una película». Puede escribir o <b>tocar el micrófono y decirlo en voz alta</b> (Android reconoce la voz).</li>
+    <li>Al buscar, la palabra entra en el <b>buzón</b> (y en tu segundo móvil si usas Dos móviles) y se abre la búsqueda <b>real</b>: nada que sospechar.</li>
+    <li>El gesto «atrás» de Android funciona como en una app normal: cierra el teclado o vuelve a la portada, pero nunca saca del efecto.</li>
+    <li><b>Inyección:</b> las sugerencias inyectadas salen las primeras del autocompletado. Sirve para forzar: «escribe una letra cualquiera… mira lo primero que sale».</li></ol>`,
+  settings: cfg => [
+    F.select(cfg, 'tema', 'Aspecto', [['web', 'Buscador web'], ['cine', 'Catálogo de películas y series'], ['musica', 'Buscador de canciones']]),
+    F.text(cfg, 'titulo', 'Nombre que se ve arriba', 'Pon algo neutro («Buscar», «Explorar», «Cine»…).'),
+    F.toggle(cfg, 'voz', 'Mostrar micrófono para buscar por voz'),
+    F.text(cfg, 'tendencias', 'Búsquedas recientes / tendencias (separadas por comas)'),
+    F.text(cfg, 'inyectar', 'Sugerencias inyectadas (separadas por comas)', 'Salen las primeras en el autocompletado cuando lo escrito coincide.'),
+    F.toggle(cfg, 'inyTodo', 'Mostrar siempre las inyectadas, aunque no coincidan'),
+    F.select(cfg, 'accion', 'Después de buscar', [['real', 'Abrir la búsqueda real'], ['offline', 'Mostrar «sin conexión»'], ['cargando', 'Quedarse «cargando…»']]),
+    F.select(cfg, 'motor', 'Búsqueda real en', Object.entries(ENGINES).map(([k, v]) => [k, v[0]])),
+  ],
+  perform(st, cfg) {
+    const T = cfg.tema;
+    st.append(h('style', {}, `
+      .bz{background:var(--s0);color:var(--on)}
+      .bz-home{padding-top:calc(var(--sbh) + 14px)}
+      .bz-tb{display:flex;justify-content:space-between;align-items:center;padding:0 8px 0 4px;height:56px}
+      .bz-av{width:32px;height:32px;border-radius:50%;background:var(--tc);color:var(--ontc);display:grid;place-items:center;font-weight:500;margin-right:10px}
+      .bz-logo{text-align:center;font-size:40px;font-weight:500;letter-spacing:-.5px;margin:34px 0 26px;color:var(--p)}
+      .bz-pill{display:flex;align-items:center;gap:6px;margin:0 16px;height:56px;border-radius:28px;background:var(--s3);padding:0 8px 0 18px;color:var(--onv);font-size:17px}
+      .bz-pill span{flex:1}
+      .bz-chips{display:flex;gap:8px;overflow-x:auto;padding:16px 16px 6px}
+      .bz-chips button{white-space:nowrap}
+      .bz-news{padding:10px 16px 90px;display:flex;flex-direction:column;gap:14px}
+      .bz-card{border-radius:20px;overflow:hidden;background:var(--s1)}
+      .bz-card i{display:block;height:150px}
+      .bz-card div{padding:12px 16px 14px}.bz-card b{display:block;font-size:17px;font-weight:500;line-height:1.3;color:var(--on)}
+      .bz-card small{color:var(--onv);font-size:12.5px}
+      .bz-q{position:absolute;inset:0;background:var(--s0);padding-top:var(--sbh);animation:fadein .15s}
+      .bz-qbar{display:flex;align-items:center;gap:2px;height:64px;padding:0 4px;border-bottom:1px solid var(--olv)}
+      .bz-qbar input{flex:1;border:0;background:transparent;color:var(--on);font-size:18px;padding:0 6px;border-radius:0}
+      .bz-sg{display:flex;align-items:center;gap:16px;padding:0 4px 0 20px;height:56px;font-size:16.5px;color:var(--on)}
+      .bz-sg span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bz-sg b{font-weight:500}
+      .bz-sg svg{color:var(--onv)}
+      .bz-voice{position:absolute;left:0;right:0;bottom:0;background:var(--s2);border-radius:28px 28px 0 0;padding:30px 24px calc(env(safe-area-inset-bottom) + 50px);
+        animation:slideup .25s cubic-bezier(.2,.9,.3,1);text-align:center;box-shadow:0 -4px 24px #0003}
+      .bz-voice p{font-size:22px;margin:4px 0 26px;min-height:30px;color:var(--on)}
+      .bz-wave{display:flex;gap:6px;justify-content:center;align-items:center;height:56px}
+      .bz-wave i{width:8px;height:48px;border-radius:4px;background:var(--p);animation:wave 1s infinite ease-in-out}
+      .bz-msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:30px}
+      .bz-cine{background:#101010;color:#eee}.bz-musica{background:#121018;color:#eee}
+      .bz-row{display:flex;gap:10px;overflow-x:auto;padding:4px 16px 14px}
+      .bz-post{flex:none;width:112px;height:160px;border-radius:8px;display:flex;align-items:flex-end;padding:8px;font-weight:700;font-size:13px;text-shadow:0 1px 4px #000;color:#fff}
+      .bz-song{display:flex;gap:12px;align-items:center;padding:8px 16px}.bz-song i{width:48px;height:48px;border-radius:8px;display:block}
+    `));
+    const dark = T !== 'web' ? true : Android.theme(st);
+    if (T !== 'web') Android.theme(st, true);
+    Stage.bar(dark);
+    const root = h('div', { class: 'fill bz' + (T !== 'web' ? ' bz-' + T : '') }); st.append(root);
+    let sess = 'bz' + Date.now(), qview = null, rec = null;
+    const split = s => String(s || '').split(',').map(x => x.trim()).filter(Boolean);
+    const ph = T === 'cine' ? 'Títulos, personas, géneros' : T === 'musica' ? '¿Qué quieres escuchar?' : 'Buscar';
+
+    async function go(q) {
+      q = String(q || '').trim(); if (!q) return;
+      stopVoice();
+      Buzon.add(q, 'Buscador', { key: sess, final: true }); sess = 'bz' + Date.now();
+      root.innerHTML = ''; qview = null;
+      if (cfg.accion === 'real') {
+        root.append(h('div', { class: 'bz-msg' }, h('div', { class: 'spinner' })));
+        await sleep(350);
+        location.href = (ENGINES[cfg.motor] || ENGINES.google)[1] + encodeURIComponent(q);
+      } else if (cfg.accion === 'offline') {
+        root.append(h('div', { class: 'bz-msg' }, ic('cloud', 64, 'var(--onv)'),
+          h('div', { style: 'font-size:22px' }, 'Sin conexión a Internet'),
+          h('div', { style: 'opacity:.7;font-size:14px;max-width:290px;line-height:1.45' }, 'Comprueba que los datos móviles o el Wi‑Fi estén activados y vuelve a intentarlo.'),
+          h('button', { style: 'margin-top:8px;border:0;border-radius:20px;padding:10px 24px;background:var(--p);color:var(--onp);font-weight:500', onclick: home }, 'Reintentar')));
+      } else {
+        root.append(h('div', { class: 'bz-qbar', style: 'margin-top:var(--sbh)' }, h('button', { class: 'm-ib', onclick: home }, ic('back')), h('span', { style: 'flex:1;font-size:18px' }, q)),
+          h('div', { style: 'height:3px;background:var(--pc);overflow:hidden' }, h('div', { style: 'height:3px;width:40%;background:var(--p);animation:slidein 1s infinite alternate' })));
+      }
+    }
+    function suggestions(box, input) {
+      const q = input.value.trim().toLowerCase(); box.innerHTML = '';
+      const inj = split(cfg.inyectar), recent = split(cfg.tendencias);
+      const row = (s, icon, i = 0) => h('div', { class: 'bz-sg m-press', onclick: () => go(s) }, ic(icon, 22),
+        h('span', {}, s.slice(0, i), h('b', {}, s.slice(i))),
+        h('button', { class: 'm-ib', onclick: e => { e.stopPropagation(); input.value = s + ' '; input.focus(); suggestions(box, input); } }, ic('nw', 20)));
+      if (!q) { recent.forEach(s => box.append(row(s, 'history'))); return; }
+      const pool = [...recent, ...(T === 'cine' ? FILMS : COMMON_Q)];
+      const out = inj.filter(s => cfg.inyTodo || s.toLowerCase().startsWith(q));
+      pool.forEach(s => { if (s.toLowerCase().startsWith(q) && !out.includes(s)) out.push(s); });
+      if (!out.some(s => s.toLowerCase() === q)) out.splice(Math.min(out.length, inj.length ? 1 : 0), 0, input.value.trim());
+      out.slice(0, 8).forEach(s => box.append(row(s, recent.includes(s) ? 'history' : 'search', s.toLowerCase().startsWith(q) ? q.length : 0)));
+    }
+    function openQuery(voice) {
+      const input = h('input', { type: 'search', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', enterkeyhint: 'search', placeholder: ph });
+      const box = h('div', {});
+      const form = h('form', { onsubmit: e => { e.preventDefault(); go(input.value); } }, input);
+      qview = h('div', { class: 'bz-q' }, h('div', { class: 'bz-qbar' }, h('button', { class: 'm-ib', type: 'button', onclick: closeQuery }, ic('back')), h('div', { style: 'flex:1' }, form),
+        cfg.voz && SpeechRec ? h('button', { class: 'm-ib', type: 'button', onclick: () => voiceSearch() }, ic('mic')) : null), box);
+      root.append(qview);
+      input.addEventListener('input', () => { suggestions(box, input); Buzon.add(input.value, 'Buscador (escribiendo)', { key: sess, silent: true }); });
+      suggestions(box, input);
+      if (voice) voiceSearch(); else setTimeout(() => input.focus(), 30);
+    }
+    function closeQuery() { stopVoice(); if (qview) { qview.remove(); qview = null; return true; } return false; }
+    function stopVoice() { if (rec) { try { rec.abort(); } catch (_) {} rec = null; } const v = $('.bz-voice', root); v && v.remove(); }
+    function voiceSearch() {
+      if (!SpeechRec) return;
+      if (!qview) openQuery(false);
+      stopVoice();
+      const p = h('p', {}, 'Habla ahora');
+      const sheet = h('div', { class: 'bz-voice' }, p, h('div', { class: 'bz-wave' }, [0, .15, .3, .45, .6].map(d => h('i', { style: `animation-delay:${d}s` }))));
+      root.append(sheet);
+      rec = new SpeechRec(); rec.lang = 'es-ES'; rec.interimResults = true; rec.maxAlternatives = 1;
+      let last = '';
+      rec.onresult = e => { last = [...e.results].map(r => r[0].transcript).join(''); p.textContent = last; if (e.results[e.results.length - 1].isFinal) { const q = last; rec = null; setTimeout(() => go(q), 500); } };
+      rec.onerror = () => { p.textContent = 'No te he entendido. Toca el micrófono para volver a intentarlo.'; $('.bz-wave', sheet).style.opacity = .3; rec = null; };
+      rec.onend = () => { if (rec && !last) { p.textContent = 'No he oído nada'; } };
+      try { rec.start(); } catch (_) {}
+      Sfx.tone(880, .08, 'sine', .08);
+    }
+    function home() {
+      root.innerHTML = ''; qview = null;
+      if (T === 'web') {
+        const S = Store.data.settings;
+        root.className = 'fill bz bz-home';
+        root.append(h('div', { class: 'bz-tb' }, h('button', { class: 'm-ib' }, ic('menu')), h('div', { class: 'bz-av' }, 'A')),
+          h('div', { class: 'bz-logo' }, cfg.titulo || 'Buscar'),
+          h('div', { class: 'bz-pill m-press', onclick: () => openQuery(false) }, ic('search', 22), h('span', {}, ph),
+            cfg.voz && SpeechRec ? h('button', { class: 'm-ib', onclick: e => { e.stopPropagation(); openQuery(true); } }, ic('mic', 22, 'var(--p)')) : null),
+          h('div', { class: 'bz-chips' }, ['Tiempo', 'Noticias', 'Deportes', 'Recetas', 'Viajes'].map(c => h('button', { class: 'm-chip', onclick: () => go(c === 'Tiempo' ? 'el tiempo' : c.toLowerCase()) }, c))),
+          h('div', { class: 'bz-news' }, NEWS.map(([t, s, hue], i) => h('div', { class: 'bz-card m-press', onclick: () => go(t) },
+            h('i', { style: `background:linear-gradient(${120 + i * 40}deg,hsl(${hue} 55% 55%),hsl(${hue + 40} 60% 25%))` }), h('div', {}, h('b', {}, t), h('small', {}, `${s} · hace ${2 + i * 3} h`))))));
+        void S;
+      } else if (T === 'cine') {
+        root.className = 'fill bz bz-cine';
+        const row = (title, arr, seed) => { const r = seeded(seed); return [h('div', { style: 'padding:16px 16px 6px;font-weight:700' }, title), h('div', { class: 'bz-row' }, arr.map(f => { const a = r() * 360; return h('div', { class: 'bz-post', style: `background:linear-gradient(160deg,hsl(${a} 55% 38%),hsl(${a + 40} 60% 12%))`, onclick: () => go(f) }, f); }))]; };
+        root.append(h('div', { style: 'display:flex;align-items:center;justify-content:space-between;padding:calc(var(--sbh) + 8px) 6px 0 16px' },
+          h('b', { style: 'font-size:24px;letter-spacing:3px;color:#f5b843' }, (cfg.titulo || 'CINE').toUpperCase()), h('button', { class: 'm-ib', onclick: () => openQuery(false) }, ic('search'))),
+          ...row('Tendencias ahora', FILMS.slice(0, 8), 7), ...row('Porque viste «Órbita»', FILMS.slice(8), 21));
+      } else {
+        root.className = 'fill bz bz-musica';
+        const r = seeded(5);
+        root.append(h('div', { style: 'display:flex;align-items:center;justify-content:space-between;padding:calc(var(--sbh) + 8px) 6px 0 16px' },
+          h('b', { style: 'font-size:24px' }, cfg.titulo || 'Música'), h('button', { class: 'm-ib', onclick: () => openQuery(false) }, ic('search'))),
+          h('div', { style: 'padding:16px 16px 4px;font-weight:700' }, 'Escuchado recientemente'),
+          ...['Luz de invierno · Sara Vela', 'Kilómetro cero · Los Andenes', 'Fuego lento · Mar Ribas', 'Norte · Bruma', 'Tres de la mañana · Nilo']
+            .map(s => h('div', { class: 'bz-song', onclick: () => go(s.split(' · ')[0]) }, h('i', { style: `background:hsl(${r() * 360} 50% 45%)` }), h('div', {}, s.split(' · ')[0], h('div', { style: 'opacity:.55;font-size:13px' }, s.split(' · ')[1])))));
+      }
+    }
+    home();
+    return { trigger() { openQuery(false); }, back: () => closeQuery() || (root.querySelector('.spinner') ? (home(), true) : false), destroy: stopVoice };
+  },
+});
+
+/* ---------------- Enciclopedia ---------------- */
+trick({
+  id: 'enciclopedia', cat: 'peek', icon: '📖', name: 'Enciclopedia',
+  insp: 'WikiTest',
+  desc: 'Una enciclopedia con artículos reales. El espectador busca un tema y elige una palabra al azar del texto: tú sabes ambas cosas.',
+  defaults: { titulo: 'Enciclopedia', idioma: 'es', aviso: 'Toca cualquier palabra para memorizarla' },
+  howto: `<ol>
+    <li>«Busca cualquier tema que te interese». La búsqueda se captura.</li>
+    <li>Se carga el artículo real (necesita Internet). «Toca una palabra cualquiera del texto y memorízala». Se resalta un instante y entra en el <b>buzón</b>.</li>
+    <li>Revela primero el tema y después la palabra, letra a letra. Con «vibración codificada» activa no necesitas ni mirar.</li></ol>`,
+  settings: cfg => [
+    F.text(cfg, 'titulo', 'Nombre de la enciclopedia'),
+    F.select(cfg, 'idioma', 'Idioma de los artículos', [['es', 'Español'], ['en', 'Inglés'], ['ca', 'Catalán'], ['gl', 'Gallego'], ['eu', 'Euskera'], ['fr', 'Francés'], ['it', 'Italiano'], ['pt', 'Portugués']]),
+    F.text(cfg, 'aviso', 'Texto de ayuda bajo el artículo', 'Déjalo vacío si prefieres dar la instrucción de palabra.'),
+  ],
+  perform(st, cfg) {
+    st.append(h('style', {}, `
+      .wk{background:#fff;color:#202122;font-family:Georgia,"Linux Libertine","Times New Roman",serif}
+      .wk-top{display:flex;align-items:center;gap:6px;padding:calc(var(--sbh) + 4px) 6px 0;height:calc(var(--sbh) + 60px);border-bottom:1px solid #eaecf0}
+      .wk-top b{font-size:21px;font-weight:400;letter-spacing:.02em;flex:1}
+      .wk form{display:flex;margin:14px 16px;border:1px solid #a2a9b1;border-radius:22px;font-family:Roboto,system-ui,sans-serif;overflow:hidden;align-items:center;padding-left:12px;color:#54595d}
+      .wk form input{border:0;border-radius:0;color:#202122;background:#fff;font-size:16px;padding:11px}
+      .wk-art{padding:4px 18px 80px;line-height:1.65;font-size:17px}
+      .wk-art h1{font-weight:400;font-size:28px;border-bottom:1px solid #a2a9b1;margin:8px 0 4px;padding-bottom:4px}
+      .wk-art .d{font-family:Roboto,system-ui,sans-serif;font-size:13px;color:#54595d;margin-bottom:12px}
+      .wk-art img{float:right;max-width:42%;margin:0 0 8px 12px;border:1px solid #c8ccd1}
+      .wk-art w{transition:background .3s}.wk-art w.on{background:#fce98a}
+      .wk-src{font-family:Roboto,system-ui,sans-serif;font-size:11.5px;color:#72777d;margin-top:18px}
+      .wk-hint{font-family:Roboto,system-ui,sans-serif;font-size:13px;color:#54595d;background:#f8f9fa;border:1px solid #eaecf0;padding:8px 10px;border-radius:4px;margin-top:14px}
+    `));
+    Stage.bar(false);
+    const root = h('div', { class: 'fill wk' }); st.append(root);
+    const art = h('div', { class: 'wk-art' });
+    const input = h('input', { type: 'search', placeholder: 'Buscar en ' + (cfg.titulo || 'Enciclopedia'), autocomplete: 'off', enterkeyhint: 'search' });
+    const form = h('form', { onsubmit: e => { e.preventDefault(); search(input.value); } }, ic('search', 20), input);
+    root.append(h('div', { class: 'wk-top' }, h('button', { class: 'm-ib' }, ic('menu')), h('b', {}, cfg.titulo || 'Enciclopedia'), h('button', { class: 'm-ib', onclick: () => input.focus() }, ic('search'))), form, art);
+    const welcome = () => { art.innerHTML = ''; art.append(h('p', { style: 'color:#54595d;font-family:Roboto,system-ui' }, 'Más de un millón de artículos. Escribe cualquier tema.')); };
+    welcome();
+    let sess = 'wk' + Date.now(), shown = false;
+    input.addEventListener('input', () => Buzon.add(input.value, 'Enciclopedia (escribiendo)', { key: sess, silent: true }));
+    async function search(q) {
+      q = q.trim(); if (!q) return; input.blur();
+      Buzon.add(q, 'Enciclopedia · búsqueda', { key: sess, final: true }); sess = 'wk' + Date.now();
+      art.innerHTML = ''; art.append(h('div', { class: 'center', style: 'padding:40px' }, h('div', { class: 'spinner' })));
+      const L = cfg.idioma || 'es';
+      try {
+        const u = `https://${L}.wikipedia.org/w/api.php?action=query&format=json&origin=*&prop=extracts|pageimages&exintro=1&explaintext=1&pithumbsize=500&redirects=1&generator=search&gsrlimit=1&gsrsearch=${encodeURIComponent(q)}`;
+        const j = await (await fetch(u)).json();
+        const p = j.query && Object.values(j.query.pages)[0];
+        if (!p) throw new Error('nada');
+        render(p.title, p.extract || '', p.thumbnail && p.thumbnail.source, L);
+      } catch (_) {
+        art.innerHTML = '';
+        art.append(h('h1', {}, q), h('p', {}, 'No se ha podido cargar el artículo. Comprueba la conexión a Internet.'));
+      }
+      shown = true;
+    }
+    function render(title, text, img, L) {
+      art.innerHTML = '';
+      art.append(h('h1', {}, title), h('div', { class: 'd' }, 'Artículo de ' + (cfg.titulo || 'la enciclopedia')));
+      if (img) art.append(h('img', { src: img, alt: '' }));
+      text.split(/\n+/).slice(0, 6).forEach(par => {
+        const p = h('p', {});
+        par.split(/(\s+)/).forEach(tok => {
+          if (/^\s+$/.test(tok) || !tok) { p.append(tok); return; }
+          const w = h('w', {}, tok);
+          w.addEventListener('click', () => {
+            $$('w.on', art).forEach(x => x.classList.remove('on')); w.classList.add('on');
+            setTimeout(() => w.classList.remove('on'), 900);
+            Buzon.add(tok.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''), 'Enciclopedia · palabra');
+          });
+          p.append(w);
+        });
+        art.append(p);
+      });
+      if (cfg.aviso) art.append(h('div', { class: 'wk-hint' }, cfg.aviso));
+      art.append(h('div', { class: 'wk-src' }, `Texto de Wikipedia (${L}) · licencia CC BY‑SA 4.0`));
+      root.scrollTop = 0;
+    }
+    return { trigger() { input.focus(); }, back() { if (shown) { shown = false; input.value = ''; welcome(); return true; } return false; } };
+  },
+});
+
+/* ---------------- Cuadrícula / Listas ---------------- */
+const CATEGORIES = {
+  animales: ['Los animales favoritos', '🐶 Perro,🐱 Gato,🦁 León,🐘 Elefante,🦒 Jirafa,🐧 Pingüino,🦊 Zorro,🐼 Panda,🐬 Delfín,🦉 Búho,🐢 Tortuga,🦋 Mariposa,🐴 Caballo,🐍 Serpiente,🦈 Tiburón,🐸 Rana'],
+  frutas: ['Las frutas más populares', '🍎 Manzana,🍌 Plátano,🍇 Uvas,🍓 Fresa,🍉 Sandía,🍍 Piña,🥝 Kiwi,🍒 Cereza,🍑 Melocotón,🍋 Limón,🥭 Mango,🍐 Pera,🍊 Naranja,🥥 Coco,🫐 Arándanos,🍈 Melón'],
+  objetos: ['Objetos cotidianos', '🔑 Llave,⌚ Reloj,📱 Móvil,💡 Bombilla,🎈 Globo,📚 Libro,🎁 Regalo,🕯️ Vela,✂️ Tijeras,🔦 Linterna,☂️ Paraguas,🎸 Guitarra,📷 Cámara,🧸 Peluche,⏳ Reloj de arena,🔔 Campana'],
+  paises: ['Destinos más visitados', '🗼 Francia,🗾 Japón,🍕 Italia,🌮 México,🐪 Egipto,🌴 Brasil,🗽 Estados Unidos,💂 Reino Unido,🐉 China,🧉 Argentina,🏛️ Grecia,🦘 Australia,🕌 India,🍁 Canadá,🥨 Alemania,🐓 Portugal'],
+  deportes: ['Deportes del mundo', '⚽ Fútbol,🏀 Baloncesto,🎾 Tenis,🏐 Voleibol,🏈 Fútbol americano,⚾ Béisbol,🏓 Ping‑pong,🥊 Boxeo,🚴 Ciclismo,🏊 Natación,⛷️ Esquí,🏄 Surf,⛳ Golf,🏹 Tiro con arco,🥋 Judo,🏇 Hípica'],
+  comida: ['Comidas favoritas', '🍕 Pizza,🍔 Hamburguesa,🌮 Tacos,🍣 Sushi,🍝 Pasta,🥘 Paella,🍩 Donut,🍫 Chocolate,🍦 Helado,🥐 Cruasán,🧀 Queso,🍿 Palomitas,🥗 Ensalada,🍳 Huevo frito,🌭 Perrito,🍰 Tarta'],
+};
+trick({
+  id: 'cuadricula', cat: 'peek', icon: '🔲', name: 'Cuadrícula y listas',
+  insp: 'The Grid · ReaList',
+  desc: 'Una cuadrícula o un «top» de 16 cosas. El espectador toca una en secreto, todo se mezcla y tú sabes cuál fue.',
+  defaults: { categoria: 'animales', vista: 'grid', titulo: '', propia: '' },
+  howto: `<ol>
+    <li>Date la vuelta. «Toca uno, el que quieras, y piensa solo en él».</li>
+    <li>Al tocarlo se ilumina un instante y las casillas se barajan: nadie podría saber cuál fue… salvo tú (<span class="kbd">3 toques arriba a la derecha</span>; con vibración codificada, notarás su posición del 1 al 16).</li>
+    <li>Desarrolla la lectura poco a poco y revélalo después en Foto‑predicción o Pantalla de bloqueo.</li></ol>`,
+  settings: cfg => [
+    F.select(cfg, 'categoria', 'Contenido', [...Object.entries(CATEGORIES).map(([k, v]) => [k, v[0]]), ['propia', 'Mi propia lista']]),
+    F.area(cfg, 'propia', 'Mi propia lista (una cosa por línea, con emoji delante si quieres)'),
+    F.select(cfg, 'vista', 'Presentación', [['grid', 'Cuadrícula de iconos'], ['lista', 'Lista numerada (top)']]),
+    F.text(cfg, 'titulo', 'Título (opcional)'),
+  ],
+  perform(st, cfg) {
+    st.append(h('style', {}, `
+      .gd{background:var(--s0);color:var(--on)}
+      .gd h1{font-weight:400;text-align:center;font-size:24px;margin:calc(var(--sbh) + 40px) 20px 18px}
+      .gd-g{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 14px}
+      .gd-c{aspect-ratio:1;border-radius:20px;background:var(--s2);display:flex;flex-direction:column;align-items:center;
+        justify-content:center;gap:4px;font-size:11.5px;transition:transform .45s,opacity .3s,background .3s,border-radius .3s}
+      .gd-c i{font-style:normal;font-size:32px;line-height:1}
+      .gd-c.on{background:var(--pc);color:var(--onpc);transform:scale(1.08);border-radius:28px}
+      .gd-c.hide{transform:rotateY(90deg);opacity:.3}
+      .gd-l{padding:0 16px}.gd-l .gd-c{aspect-ratio:auto;flex-direction:row;justify-content:flex-start;gap:14px;padding:10px 16px;margin-bottom:6px;font-size:16px;border-radius:16px}
+      .gd-l .gd-c i{font-size:22px}.gd-l .gd-c u{text-decoration:none;opacity:.5;width:20px}
+      .gd-m{text-align:center;color:var(--onv);margin:22px;font-size:14px;min-height:20px}
+    `));
+    Stage.bar(Android.theme(st));
+    const root = h('div', { class: 'fill gd' }); st.append(root);
+    const cat = CATEGORIES[cfg.categoria];
+    let items = (cfg.categoria === 'propia' ? String(cfg.propia).split('\n') : cat[1].split(',')).map(s => s.trim()).filter(Boolean)
+      .map((s, i) => { const m = s.match(/^(\p{Extended_Pictographic}[️‍\p{Extended_Pictographic}]*)\s*(.*)$/u); return { ...(m ? { e: m[1], n: m[2] } : { e: '', n: s }), pos: i + 1 }; });
+    const title = cfg.titulo || (cat ? cat[0] : 'Elige uno');
+    const msg = h('div', { class: 'gd-m' }, 'Toca uno en silencio');
+    const box = h('div', { class: cfg.vista === 'lista' ? 'gd-l' : 'gd-g' });
+    let busy = false, lastPos = null;
+    function draw() {
+      box.innerHTML = '';
+      items.forEach((it, i) => box.append(h('div', { class: 'gd-c', onclick: ev => choose(it, ev.currentTarget) },
+        cfg.vista === 'lista' && h('u', {}, i + 1), it.e && h('i', {}, it.e), h('span', {}, it.n))));
+    }
+    async function choose(it, el) {
+      if (busy) return; busy = true;
+      lastPos = [...box.children].indexOf(el) + 1;
+      el.classList.add('on'); Buzon.add((it.e ? it.e + ' ' : '') + it.n, 'Cuadrícula');
+      await sleep(650);
+      $$('.gd-c', box).forEach(c => c.classList.add('hide'));
+      msg.textContent = 'Mantén la imagen en tu mente…';
+      await sleep(600);
+      for (let i = items.length - 1; i > 0; i--) { const j = rnd(i + 1); [items[i], items[j]] = [items[j], items[i]]; }
+      draw(); await sleep(1600); msg.textContent = 'Toca uno en silencio'; busy = false;
+    }
+    root.append(h('h1', {}, title), box, msg); draw();
+    return { peek: () => lastPos ? `${Buzon.last()} · casilla ${lastPos}` : null };
+  },
+});
+
+/* ---------------- Dibujo ---------------- */
+trick({
+  id: 'dibujo', cat: 'peek', icon: '✏️', name: 'Dibujo secreto',
+  insp: 'Picasso Pro',
+  desc: 'Un bloc de dibujo sensible a la presión. El espectador dibuja algo y lo borra para que no lo veas… pero el dibujo queda guardado.',
+  defaults: { fondo: 'papel', pista: 'Dibuja algo sencillo' },
+  howto: `<ol>
+    <li>«Dibuja algo sencillo: una casa, un barco, lo que quieras. Cuando acabes, bórralo para que no quede rastro».</li>
+    <li>Al pulsar la papelera, el dibujo se guarda en el <b>buzón</b>. Con <span class="kbd">3 toques arriba a la derecha</span> ves un «fantasma» tenue durante 2 segundos.</li>
+    <li>Duplícalo en una libreta… o haz que aparezca escrito con tinta en <b>Foto‑predicción</b> (incluso sobre una foto real de tu servilleta).</li></ol>`,
+  settings: cfg => [
+    F.select(cfg, 'fondo', 'Fondo', [['papel', 'Papel blanco'], ['pizarra', 'Pizarra oscura']]),
+    F.text(cfg, 'pista', 'Texto de ayuda arriba'),
+  ],
+  perform(st, cfg) {
+    const dark = cfg.fondo === 'pizarra';
+    Android.theme(st, dark); Stage.bar(dark);
+    const bg = dark ? '#1e2a22' : '#fbfaf6', ink0 = dark ? '#f4f4f4' : '#1d1d1f';
+    const root = h('div', { class: 'fill', style: `background:${bg};touch-action:none` }); st.append(root);
+    const cv = h('canvas', { style: 'position:absolute;inset:0;width:100%;height:100%' });
+    const ctx = cv.getContext('2d');
+    const dpr = Math.min(3, devicePixelRatio || 1);
+    const size = () => { cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); redraw(); };
+    let strokes = [], cur = null, color = ink0, key = 'dw' + Date.now(), idle, width = 4;
+    function seg(g, s) {
+      g.strokeStyle = s.c; g.lineCap = g.lineJoin = 'round';
+      if (s.p.length === 1) { g.lineWidth = s.w; g.beginPath(); g.moveTo(s.p[0][0], s.p[0][1]); g.lineTo(s.p[0][0] + .1, s.p[0][1]); g.stroke(); return; }
+      for (let i = 1; i < s.p.length; i++) { const [x0, y0, p0] = s.p[i - 1], [x1, y1, p1] = s.p[i]; g.lineWidth = s.w * (.45 + ((p0 + p1) / 2) * 1.1); g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); }
+    }
+    function redraw() { ctx.clearRect(0, 0, cv.width, cv.height); strokes.forEach(s => seg(ctx, s)); }
+    function snapshot() {
+      if (!strokes.length) return null;
+      let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+      strokes.forEach(s => s.p.forEach(([x, y]) => { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }));
+      const m = 14, w = x1 - x0 + 2 * m, hh = y1 - y0 + 2 * m, k = Math.min(1, 420 / Math.max(w, hh));
+      const c = document.createElement('canvas'); c.width = Math.max(1, w * k); c.height = Math.max(1, hh * k);
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+      g.scale(k, k); g.translate(m - x0, m - y0);
+      strokes.forEach(s => seg(g, { ...s, c: s.c === '#f4f4f4' ? '#1d1d1f' : s.c }));
+      return c.toDataURL('image/jpeg', .8);
+    }
+    const save = final => { const d = snapshot(); if (d) Buzon.add(d, 'Dibujo', { type: 'image', key, final, silent: !final }); };
+    const pr = e => e.pointerType === 'pen' || (e.pressure > 0 && e.pressure !== .5) ? e.pressure : .5;
+    cv.addEventListener('pointerdown', e => { if (Gest.corner(e.clientX, e.clientY)) return; cur = { c: color, w: width, p: [[e.clientX, e.clientY, pr(e)]] }; strokes.push(cur); redraw(); cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener('pointermove', e => { if (!cur) return; for (const ev of (e.getCoalescedEvents ? e.getCoalescedEvents() : [e])) cur.p.push([ev.clientX, ev.clientY, pr(ev)]); redraw(); });
+    cv.addEventListener('pointerup', () => { cur = null; clearTimeout(idle); idle = setTimeout(() => save(false), 1200); });
+    const sw = c => h('button', { style: `width:30px;height:30px;border-radius:50%;border:3px solid ${dark ? '#fff4' : '#0002'};background:${c}`, onclick: () => color = c });
+    root.append(cv,
+      h('div', { style: `position:absolute;top:calc(var(--sbh) + 22px);left:0;right:0;text-align:center;color:${ink0};opacity:.45;pointer-events:none` }, cfg.pista || ''),
+      h('div', { style: 'position:absolute;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 34px);display:flex;gap:8px;justify-content:center;align-items:center;background:var(--s2);color:var(--on);border-radius:28px;padding:6px 10px;box-shadow:0 2px 10px #0002' },
+        sw(ink0), sw('#d93a3a'), sw('#2f6fdb'),
+        h('button', { class: 'm-ib', onclick: () => { width = width === 4 ? 8 : width === 8 ? 2.5 : 4; toast(['Fino', 'Normal', 'Grueso'][[2.5, 4, 8].indexOf(width)], 700); } }, ic('brush', 22)),
+        h('button', { class: 'm-ib', onclick: () => { strokes.pop(); redraw(); } }, ic('undo', 22)),
+        h('button', { class: 'm-ib', onclick: () => { clearTimeout(idle); save(true); key = 'dw' + Date.now(); strokes = []; redraw(); } }, ic('del', 22))));
+    addEventListener('resize', size); size();
+    return {
+      peek() { const d = snapshot() || (Buzon.lastEntry() && Buzon.lastEntry().type === 'image' ? Buzon.lastEntry().v : null); return d ? h('img', { src: d }) : '—'; },
+      destroy() { removeEventListener('resize', size); clearTimeout(idle); save(true); },
+    };
+  },
+});
+
+/* =========================================================
+   APPS ANDROID: Notas y Calculadora
+   ========================================================= */
+function agoDate(days, hh = 23, mm = 41) { const d = new Date(Date.now() - days * 864e5); d.setHours(hh, mm); return d; }
+const MES3 = m => MESES[m].slice(0, 3);
+const DIA3 = d => DIAS[d].slice(0, 3);
+
+/* ---------------- Notas (estilo notas de Android) ---------------- */
+const NOTE_COLORS = { light: ['', '#fff8b8', '#e2f6d3', '#d4e4ed', '', '#f6e2dd', ''], dark: ['', '#635d19', '#345920', '#2d555e', '', '#692b17', ''] };
+trick({
+  id: 'notas', cat: 'reveal', icon: '🗒️', name: 'Notas',
+  insp: 'Magic Notes · Steno · NOT.ESP',
+  desc: 'Una app de notas idéntica a las de Android. El espectador escribe en una nota nueva y tú lo lees; y una nota antigua «predice» lo que eligió, con fecha de hace días.',
+  defaults: { notas: 'Lista de la compra|Leche\nHuevos\nPan de molde\nCafé\nTomates\nWifi casa|Red: MOVISTAR_8C21\nClave: en la caja del router\nIdeas regalo mamá|Libro de cocina\nPañuelo de seda\nCita dentista|Jueves 11:30\nPedir factura\nSeries pendientes|Preguntar a Laura el nombre de la serie de los relojeros\nMatrícula|4721 KLM',
+    pred_titulo: 'No abrir hasta el día', pred_texto: 'Hoy alguien pensará en:\n\n{X}', posicion: 3, dias: 3, fuente: 'buzon', fijo: '', fantasma: false, ocultar: true },
+  howto: `<ol>
+    <li><b>Lectura (Steno):</b> que toque <b>+</b> y escriba lo que quiera «para no olvidarlo». Cada letra se captura aunque luego lo borre.</li>
+    <li><b>Predicción:</b> la nota «No abrir hasta el día» tiene fecha de hace días y se rellena con lo último del buzón al abrirla. Combínala con Buscador, Cuadrícula, Carta…</li>
+    <li>Con «ocultar en la lista» activado, la tarjeta solo enseña la primera línea, así nadie ve la predicción antes de tiempo.</li>
+    <li><span class="kbd">2 toques abajo a la derecha</span> abre la predicción. «Escritura fantasma» hace que el texto se escriba solo ante sus ojos. El gesto atrás de Android cierra la nota como en la app real.</li></ol>`,
+  settings: cfg => [
+    F.area(cfg, 'notas', 'Notas de relleno (Título|primera línea; las líneas siguientes sin «|» se añaden a la nota anterior)'),
+    F.text(cfg, 'pred_titulo', 'Título de la nota de predicción'),
+    F.area(cfg, 'pred_texto', 'Texto de la predicción', '<b>{X}</b> se sustituye por lo que se revela.'),
+    ...F.fuente(cfg),
+    F.toggle(cfg, 'ocultar', 'Ocultar la predicción en la lista (solo se ve al abrir)'),
+    F.num(cfg, 'posicion', 'Posición de la nota en la lista'),
+    F.num(cfg, 'dias', 'Antigüedad aparente (días)'),
+    F.toggle(cfg, 'fantasma', 'Escritura fantasma (el texto se escribe solo)'),
+  ],
+  perform(st, cfg) {
+    st.append(h('style', {}, `
+      .kp{background:var(--s0);color:var(--on)}
+      .kp-top{padding:calc(var(--sbh) + 8px) 12px 6px}
+      .kp-sr{display:flex;align-items:center;height:52px;border-radius:26px;background:var(--s2);padding:0 6px 0 4px;color:var(--onv);font-size:16px}
+      .kp-sr span{flex:1}.kp-av{width:32px;height:32px;border-radius:50%;background:#4d8b6e;color:#fff;display:grid;place-items:center;margin:0 8px;font-weight:500}
+      .kp-g{columns:2;column-gap:10px;padding:8px 12px 150px}
+      .kp-n{break-inside:avoid;border:1px solid var(--olv);border-radius:14px;padding:12px 14px;margin-bottom:10px;font-size:14.5px;line-height:1.35;white-space:pre-line;overflow:hidden;max-height:260px}
+      .kp-n b{display:block;font-weight:500;font-size:16px;margin-bottom:6px;color:var(--on)}
+      .kp-n span{color:var(--onv)}
+      .kp-n.c{border-color:transparent}
+      .kp-bar{position:absolute;left:0;right:0;bottom:0;height:calc(80px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--s2);display:flex;align-items:center;padding-left:4px;color:var(--onv)}
+      .kp-fab{position:absolute;right:16px;bottom:calc(env(safe-area-inset-bottom) + 12px)}
+      .kp-e{background:var(--s0);color:var(--on);display:flex;flex-direction:column}
+      .kp-eh{display:flex;align-items:center;padding:calc(var(--sbh) + 4px) 4px 0;height:calc(var(--sbh) + 60px)}
+      .kp-eh .sp{flex:1}
+      .kp-t{border:0;outline:0;background:transparent;color:var(--on);font-size:22px;padding:8px 20px 6px;border-radius:0;width:100%}
+      .kp-b{border:0;outline:0;background:transparent;color:var(--on);font-size:16.5px;line-height:1.45;padding:4px 20px;border-radius:0;width:100%;flex:1;resize:none;min-height:0}
+      .kp-p{padding:4px 20px;font-size:16.5px;line-height:1.5;white-space:pre-wrap;flex:1}
+      .kp-eb{display:flex;align-items:center;padding:0 4px calc(env(safe-area-inset-bottom) + 18px);color:var(--onv);font-size:12.5px}
+      .kp-eb .sp{flex:1;text-align:center}
+    `));
+    const dark = Android.theme(st); Stage.bar(dark);
+    const COL = NOTE_COLORS[dark ? 'dark' : 'light'];
+    const root = h('div', { class: 'fill' }); st.append(root);
+    let view = 'list';
+    // notas de relleno: «Título|línea» y líneas sueltas que continúan
+    const decoys = [];
+    String(cfg.notas || '').split('\n').forEach(l => {
+      if (l.includes('|')) { const [t, x] = l.split('|'); decoys.push({ t: t.trim(), x: (x || '').trim() }); }
+      else if (l.trim() && decoys.length) decoys[decoys.length - 1].x += '\n' + l.trim();
+    });
+    const predDate = agoDate(+cfg.dias || 3, 23, 12);
+    const editedLabel = d => { const days = Math.floor((Date.now() - d) / 864e5); return days < 1 ? `Editada a las ${d.getHours()}:${pad2(d.getMinutes())}` : days < 2 ? 'Editada ayer' : `Editada el ${d.getDate()} ${MES3(d.getMonth())}`; };
+    const predText = () => fillTpl(cfg.pred_texto, sourceValue(cfg));
+    function list() {
+      view = 'list'; root.className = 'fill kp'; root.innerHTML = '';
+      const items = decoys.map((n, i) => ({ ...n, col: COL[i % COL.length], d: agoDate(i * 2 + 1, 9 + i, 5 * i) }));
+      const tpl = String(cfg.pred_texto || '');
+      const prev = cfg.ocultar ? tpl.split('\n').filter(l => !l.includes('{X}')).join('\n').replace(/\n+$/, '') : predText();
+      items.splice(clamp((+cfg.posicion || 1) - 1, 0, items.length), 0, { pred: true, t: cfg.pred_titulo || '', x: prev, col: '' });
+      root.append(h('div', { class: 'kp-top' }, h('div', { class: 'kp-sr' }, h('button', { class: 'm-ib' }, ic('menu')), h('span', {}, 'Buscar en tus notas'),
+        h('button', { class: 'm-ib' }, ic('grid', 22)), h('div', { class: 'kp-av' }, 'M'))),
+        h('div', { class: 'kp-g' }, items.map(n => h('div', { class: 'kp-n m-press' + (n.col ? ' c' : ''), style: n.col ? `background:${n.col}` : '', onclick: () => n.pred ? pred() : open(n) },
+          n.t && h('b', {}, n.t), h('span', {}, n.x)))),
+        h('div', { class: 'kp-bar' }, [ic('check', 24), ic('brush', 24), ic('mic', 24), ic('image', 24)].map(i => h('button', { class: 'm-ib' }, i))),
+        h('button', { class: 'm-fab kp-fab', onclick: compose }, ic('add', 28)));
+    }
+    function editor(titleEl, bodyEl, label, col) {
+      view = 'edit'; root.className = 'fill kp-e'; root.innerHTML = '';
+      if (col) root.style.background = col; else root.style.background = '';
+      root.append(h('div', { class: 'kp-eh' }, h('button', { class: 'm-ib', onclick: back }, ic('back')), h('span', { class: 'sp' }),
+        h('button', { class: 'm-ib' }, ic('pin')), h('button', { class: 'm-ib' }, ic('bell')), h('button', { class: 'm-ib' }, ic('archive'))),
+        titleEl, bodyEl, h('div', { class: 'kp-eb' }, h('button', { class: 'm-ib' }, ic('addbox', 22)), h('button', { class: 'm-ib' }, ic('palette', 22)), h('button', { class: 'm-ib' }, ic('textf', 22)),
+          h('span', { class: 'sp' }, label), h('button', { class: 'm-ib' }, ic('more', 22))));
+    }
+    let saveFn = null;
+    function open(n) {
+      const t = h('input', { class: 'kp-t', value: n.t }), b = h('textarea', { class: 'kp-b' }); b.value = n.x;
+      editor(t, b, editedLabel(n.d), n.col); saveFn = null;
+    }
+    function compose() {
+      const key = 'nt' + Date.now();
+      const t = h('input', { class: 'kp-t', placeholder: 'Título' }), b = h('textarea', { class: 'kp-b', placeholder: 'Nota' });
+      const cap = () => { const v = [t.value, b.value].filter(Boolean).join('\n'); Buzon.add(v, 'Notas (escribiendo)', { key, silent: true }); };
+      t.addEventListener('input', cap); b.addEventListener('input', cap);
+      editor(t, b, `Editada a las ${new Date().getHours()}:${pad2(new Date().getMinutes())}`);
+      saveFn = () => { const v = [t.value, b.value].filter(Boolean).join('\n'); if (v.trim()) Buzon.add(v, 'Notas', { key, final: true }); };
+      setTimeout(() => b.focus(), 60);
+    }
+    async function pred() {
+      const txt = predText();
+      const body = h('div', { class: 'kp-p' });
+      editor(h('div', { class: 'kp-t' }, cfg.pred_titulo || ''), body, editedLabel(predDate)); saveFn = null;
+      if (!cfg.fantasma) { body.textContent = txt; return; }
+      const pre = txt.slice(0, Math.max(0, txt.indexOf(sourceValue(cfg)))) || '';
+      body.textContent = cfg.ocultar ? pre : '';
+      await sleep(1600);
+      for (const ch of txt.slice(body.textContent.length)) { if (!body.isConnected) return; body.textContent += ch; await sleep(ch === '\n' ? 350 : 110 + rnd(140)); }
+    }
+    function back() {
+      if (view !== 'list') { if (saveFn) saveFn(); saveFn = null; root.style.background = ''; list(); return true; }
+      return false;
+    }
+    list();
+    return { trigger: pred, back, destroy() { if (saveFn) saveFn(); } };
+  },
+});
+
+/* ---------------- Calculadora (estilo calculadora de Android) ---------------- */
+trick({
+  id: 'calculadora', cat: 'force', icon: '🧮', name: 'Calculadora',
+  insp: 'Magician Calculator · MagicTime',
+  desc: 'Una calculadora como la de Android, con vista previa del resultado y vibración en cada tecla. Varios espectadores suman números y el total es tu predicción: la fecha y hora, un teléfono…',
+  defaults: { objetivo: 'fecha', fijo: '1089', minutos: 1, armar: 'auto', operandos: 3 },
+  howto: `<ol>
+    <li>Pide a 3 espectadores (configurable) que escriban cada uno un número y pulsen <b>+</b>. Todo funciona como una calculadora real: paréntesis, porcentajes, borrar…</li>
+    <li>Tras el tercer <b>+</b> queda «armada»: el siguiente número, pulses las teclas que pulses, escribe cifra a cifra justo la diferencia que falta. La operación de la pantalla cuadra perfectamente.</li>
+    <li>Al pulsar <b>=</b> aparece el objetivo. Con «fecha y hora», por ejemplo <b>8121535</b>: hoy 8/12 a las 15:35 (un minuto en el futuro: que miren su reloj).</li>
+    <li>En modo manual, arma con <span class="kbd">2 toques abajo a la derecha</span> justo después de un «+». <span class="kbd">3 toques arriba a la derecha</span> te dice si está armada (con vibración codificada, vibra el objetivo).</li></ol>`,
+  settings: cfg => [
+    F.select(cfg, 'objetivo', 'Resultado final', [['fecha', 'Fecha y hora (DíaMesHoraMinuto)'], ['hora', 'Solo la hora (HoraMinuto)'], ['fijo', 'Número fijo'], ['buzon', 'Cifras de lo último del buzón']]),
+    F.text(cfg, 'fijo', 'Número fijo / de reserva', 'Un teléfono, un año, un precio, el número de una página…'),
+    F.num(cfg, 'minutos', 'Fecha y hora: minutos en el futuro'),
+    F.select(cfg, 'armar', 'Cómo se arma', [['auto', 'Automática tras N números'], ['manual', 'Con el gesto secreto']]),
+    F.num(cfg, 'operandos', 'N: números que suman los espectadores antes del forzaje'),
+  ],
+  perform(st, cfg) {
+    st.append(h('style', {}, `
+      .ca{background:var(--s0);color:var(--on);display:flex;flex-direction:column;padding-top:var(--sbh)}
+      .ca-top{display:flex;justify-content:flex-end;padding:4px 4px 0;color:var(--onv)}
+      .ca-d{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-end;padding:0 24px 18px;min-height:0;overflow:hidden}
+      .ca-h{font-size:22px;color:var(--onv);min-height:28px;white-space:nowrap}
+      .ca-e{font-weight:400;line-height:1.12;letter-spacing:-.5px;max-width:100%;text-align:right;word-break:break-all}
+      .ca-e span{direction:ltr;unicode-bidi:bidi-override}
+      .ca-pv{font-size:34px;color:var(--onv);min-height:42px;white-space:nowrap}
+      .ca-k{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:16px 14px calc(env(safe-area-inset-bottom) + 58px);background:var(--s1);border-radius:28px 28px 0 0}
+      .ca-k button{height:min(74px,17vw);border-radius:40px;border:0;font-size:min(8.6vw,32px);background:var(--s3);color:var(--on);transition:border-radius .18s,filter .15s;display:grid;place-items:center}
+      .ca-k button:active{border-radius:18px;filter:brightness(1.08)}
+      .ca-k .op{background:var(--sc);color:var(--onsc)}.ca-k .ac{background:var(--tc);color:var(--ontc)}.ca-k .eq{background:var(--p);color:var(--onp)}
+    `));
+    Stage.bar(Android.theme(st));
+    const root = h('div', { class: 'fill ca' }); st.append(root);
+    const hist = h('div', { class: 'ca-h' }), exprEl = h('div', { class: 'ca-e' }), pv = h('div', { class: 'ca-pv' });
+    let expr = '', done = false, plusN = 0, armed = false, force = null, fi = 0, target = null, direct = false;
+    const OPS = '+−×÷';
+    const toJs = s => s.replace(/,/g, '.').replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/%/g, '/100');
+    function evaluate(s) {
+      s = s.replace(/[+−×÷(]+$/, '');
+      if (!s) return null;
+      const open = (s.match(/\(/g) || []).length - (s.match(/\)/g) || []).length;
+      s += ')'.repeat(Math.max(0, open));
+      const js = toJs(s);
+      if (!/^[0-9.+\-*/() ]+$/.test(js)) return null;
+      try { const v = Function('"use strict";return (' + js + ')')(); return Number.isFinite(v) ? v : NaN; } catch (_) { return null; }
+    }
+    const fmt = v => v == null ? '' : Number.isNaN(v) ? 'No se puede dividir entre 0' : String(+v.toPrecision(12)).replace('.', ',');
+    function compTarget() {
+      const t = new Date(Date.now() + (+cfg.minutos || 0) * 60000), digits = s => (String(s).match(/\d+/g) || []).join('');
+      if (cfg.objetivo === 'fecha') return +`${t.getDate()}${pad2(t.getMonth() + 1)}${pad2(t.getHours())}${pad2(t.getMinutes())}`;
+      if (cfg.objetivo === 'hora') return +`${t.getHours()}${pad2(t.getMinutes())}`;
+      if (cfg.objetivo === 'buzon') return +(digits(Buzon.last()) || digits(cfg.fijo) || 0);
+      return +(digits(cfg.fijo) || 0);
+    }
+    function show() {
+      exprEl.innerHTML = ''; exprEl.append(h('span', {}, expr || '0'));
+      const len = (expr || '0').length;
+      exprEl.style.fontSize = len > 26 ? '34px' : len > 16 ? '42px' : len > 11 ? '52px' : '68px';
+      const v = /[+−×÷%(]/.test(expr) ? evaluate(expr) : null;
+      pv.textContent = done || v == null || String(v) === expr ? '' : fmt(v);
+    }
+    const lastNum = () => (expr.match(/[0-9,]*$/) || [''])[0];
+    function digit(k) {
+      if (done) { expr = ''; done = false; hist.textContent = ''; }
+      if (force !== null) { if (fi < force.length) { expr += force[fi++]; } else vibrate(30); show(); return; }
+      if (armed && !direct && expr.endsWith('+')) {
+        target = compTarget(); const base = evaluate(expr.slice(0, -1)), diff = target - base;
+        if (base != null && diff > 0 && Number.isInteger(diff)) { force = String(diff); fi = 1; expr += force[0]; show(); return; }
+        direct = true;
+      }
+      if (k === ',') { if (lastNum().includes(',')) return; if (!lastNum()) expr += '0'; }
+      if (lastNum() === '0' && k !== ',') expr = expr.slice(0, -1);
+      if (expr.endsWith(')') || expr.endsWith('%')) expr += '×';
+      expr += k; show();
+    }
+    function op(o) {
+      if (done) { done = false; hist.textContent = ''; }
+      if (!expr) { if (o === '−') expr = '−'; show(); return; }
+      if (OPS.includes(expr.slice(-1))) expr = expr.slice(0, -1);
+      if (expr.endsWith('(')) return;
+      if (o === '+' && /[0-9,)%]$/.test(expr)) { plusN++; if (cfg.armar !== 'manual' && plusN >= (+cfg.operandos || 3)) armed = true; }
+      force = null; expr += o; show();
+    }
+    function equals() {
+      if (!expr || done) return;
+      let v = evaluate(expr);
+      if (armed && direct) v = target ?? compTarget();
+      if (v == null) return;
+      hist.textContent = expr; expr = fmt(v); done = true;
+      exprEl.animate([{ transform: 'translateY(30px)', opacity: .4 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.9,.3,1)' });
+      plusN = 0; armed = false; force = null; direct = false; target = null; show();
+    }
+    function back() {
+      if (done) { expr = ''; done = false; hist.textContent = ''; show(); return; }
+      if (force !== null && fi > 0) { fi--; if (fi === 0) force = null; }
+      const last = expr.slice(-1); expr = expr.slice(0, -1);
+      if (last === '+') plusN = Math.max(0, plusN - 1);
+      show();
+    }
+    function paren() {
+      if (done) { expr = ''; done = false; }
+      const open = (expr.match(/\(/g) || []).length - (expr.match(/\)/g) || []).length;
+      if (open > 0 && /[0-9,)%]$/.test(expr)) expr += ')'; else { if (/[0-9,)%]$/.test(expr)) expr += '×'; expr += '('; }
+      show();
+    }
+    function clearAll() { expr = ''; done = false; plusN = 0; armed = false; force = null; direct = false; target = null; hist.textContent = ''; show(); }
+    const K = [['AC', 'ac', clearAll], ['( )', 'op', paren], ['%', 'op', () => { if (/[0-9,)]$/.test(expr)) { expr += '%'; show(); } }], ['÷', 'op', () => op('÷')],
+      ['7'], ['8'], ['9'], ['×', 'op', () => op('×')], ['4'], ['5'], ['6'], ['−', 'op', () => op('−')], ['1'], ['2'], ['3'], ['+', 'op', () => op('+')],
+      ['0'], [','], ['⌫', '', back], ['=', 'eq', equals]];
+    const pad = h('div', { class: 'ca-k' }, K.map(([k, c, f]) => {
+      const b = h('button', { class: c || '' }, k === '⌫' ? ic('backspace', 26) : k);
+      b.addEventListener('click', () => { vibrate(6); f ? f() : digit(k); });
+      return b;
+    }));
+    root.append(h('div', { class: 'ca-top' }, h('button', { class: 'm-ib' }, ic('history')), h('button', { class: 'm-ib' }, ic('more'))),
+      h('div', { class: 'ca-d' }, hist, exprEl, pv), pad);
+    show();
+    return {
+      trigger() { armed = true; vibrate([20, 40, 20]); },
+      peek: () => armed ? `Armada → ${force !== null ? target : compTarget()}` : `Sin armar · ${plusN} suma(s)`,
+    };
+  },
+});
+
+/* =========================================================
+   FORZAJES
+   ========================================================= */
+
+/* ---------------- Sorteo con ruleta (bolsa de forzaje digital) ---------------- */
+trick({
+  id: 'sorteo', cat: 'force', icon: '🎡', name: 'Ruleta y sorteos',
+  insp: 'DFB · DFB X · iForce · Predict N\' Grab',
+  desc: 'Una app de ruleta como las de Google Play: los espectadores escriben las opciones, la ruleta gira con física real… y se para donde tú quieres. También dado, moneda, número y carta.',
+  defaults: { posicion: 3, texto: '', libre: false, libres: 0, dado: 6, moneda: 'cara', numMax: 100, numFuente: 'fijo', numero: 37, carta: 'siete de corazones', cartaFuente: 'fijo', pestana: 'ruleta' },
+  howto: `<ol>
+    <li><b>Ruleta:</b> que varias personas escriban opciones (nombres, objetos, destinos…). «Que decida la suerte»: la ruleta gira, frena con su «clac‑clac» y se para en la opción de la posición configurada (o en la que contenga tu texto, si alguien lo escribe).</li>
+    <li>Clásico: pide 5 objetos a 5 personas; tú dices el tercero «como uno más». Sale el tercero… que ya estaba en tu predicción.</li>
+    <li>«Tiradas libres primero»: las primeras N tiradas son azar real, para que comprueben que es aleatoria; la siguiente es la forzada.</li>
+    <li><b>Dado, moneda, número y carta</b> caen en lo configurado. Número y carta también pueden salir del <b>buzón</b>.</li></ol>`,
+  settings: cfg => [
+    F.select(cfg, 'pestana', 'Pestaña inicial', [['ruleta', 'Ruleta'], ['dado', 'Dado'], ['moneda', 'Moneda'], ['numero', 'Número'], ['carta', 'Carta']]),
+    F.num(cfg, 'posicion', 'Ruleta: posición que sale (1 = la primera escrita, 0 = la última)'),
+    F.text(cfg, 'texto', 'Ruleta: si alguna opción contiene este texto, sale esa'),
+    F.num(cfg, 'libres', 'Tiradas libres (azar real) antes de la forzada'),
+    F.toggle(cfg, 'libre', 'Azar real siempre (desactiva los forzajes)'),
+    F.num(cfg, 'dado', 'Dado: cara que sale (1–6)'),
+    F.select(cfg, 'moneda', 'Moneda', [['cara', 'Cara'], ['cruz', 'Cruz']]),
+    F.num(cfg, 'numMax', 'Número: máximo del rango'),
+    F.select(cfg, 'numFuente', 'Número que sale', [['fijo', 'El número fijo de abajo'], ['buzon', 'El número del buzón']]),
+    F.num(cfg, 'numero', 'Número fijo'),
+    F.select(cfg, 'cartaFuente', 'Carta que sale', [['fijo', 'La carta escrita abajo'], ['buzon', 'La carta del buzón']]),
+    F.text(cfg, 'carta', 'Carta fija', 'Así: «as de picas», «7 de corazones», «reina de tréboles».'),
+  ],
+  perform(st, cfg) {
+    st.append(h('style', {}, `
+      .so{background:var(--s0);color:var(--on);display:flex;flex-direction:column;padding-top:var(--sbh)}
+      .so-tb{display:flex;align-items:center;height:64px;padding:0 4px 0 18px;font-size:22px}.so-tb span{flex:1}
+      .so-seg{display:flex;margin:0 16px 8px;border:1px solid var(--ol);border-radius:20px;overflow:hidden}
+      .so-seg button{flex:1;border:0;background:transparent;color:var(--on);height:40px;font-size:13.5px;font-weight:500;border-right:1px solid var(--ol)}
+      .so-seg button:last-child{border-right:0}.so-seg button.on{background:var(--sc);color:var(--onsc)}
+      .so-b{flex:1;display:flex;flex-direction:column;align-items:center;gap:14px;padding:6px 16px calc(env(safe-area-inset-bottom) + 50px);overflow:auto}
+      .so-wh{position:relative;width:min(84vw,380px);aspect-ratio:1}
+      .so-wh canvas{width:100%;height:100%;border-radius:50%;box-shadow:0 6px 24px #0003}
+      .so-wh:after{content:'';position:absolute;top:-6px;left:50%;transform:translateX(-50%);border:14px solid transparent;border-top:26px solid var(--on);filter:drop-shadow(0 2px 2px #0005)}
+      .so-wh b{position:absolute;inset:38%;border-radius:50%;background:var(--s0);display:grid;place-items:center;font-size:13px;box-shadow:0 2px 8px #0004;color:var(--on)}
+      .so-add{display:flex;gap:8px;width:100%}
+      .so-add input{flex:1;border:1px solid var(--ol);background:transparent;color:var(--on);border-radius:4px;height:52px;padding:0 14px;font-size:16px}
+      .so-add button{width:52px;border:0;border-radius:16px;background:var(--pc);color:var(--onpc);display:grid;place-items:center}
+      .so-chips{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+      .so-chips span{border:1px solid var(--olv);border-radius:8px;padding:6px 6px 6px 12px;font-size:14px;display:flex;align-items:center;gap:4px}
+      .so-go{border:0;border-radius:20px;background:var(--p);color:var(--onp);font-size:16px;font-weight:500;height:52px;padding:0 34px;box-shadow:0 2px 6px #0002}
+      .so-res{min-height:170px;width:100%;display:grid;place-items:center;font-size:40px;text-align:center}
+      .so-dlg{position:absolute;inset:0;background:#0007;display:grid;place-items:center;z-index:10;animation:fadein .2s}
+      .so-dlg>div{background:var(--s3);color:var(--on);border-radius:28px;padding:24px;width:min(86vw,340px);animation:dropin .3s}
+      .so-dlg h3{margin:0 0 10px;font-weight:400;font-size:24px}.so-dlg p{color:var(--onv);margin:0 0 20px}
+      .so-dlg .a{display:flex;justify-content:flex-end;gap:8px}.so-dlg .a button{border:0;background:none;color:var(--p);font-weight:500;padding:10px 12px;font-size:14.5px}
+      .die{width:120px;height:120px;border-radius:24px;background:#fff;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:16px;box-shadow:0 8px 30px #0005;transition:transform .1s}
+      .die i{width:22px;height:22px;border-radius:50%;background:#1a1a2e;place-self:center;visibility:hidden}.die i.v{visibility:visible}
+      .coin{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:800;color:#6b4a00;letter-spacing:.1em;
+        background:radial-gradient(circle at 35% 30%,#ffe9a6,#e3b443 60%,#b5861d);box-shadow:inset 0 0 0 8px #d4a234,0 8px 30px #0006;transition:transform .12s}
+    `));
+    Stage.bar(Android.theme(st));
+    const root = h('div', { class: 'fill so' }); st.append(root);
+    const tabs = [['ruleta', 'Ruleta'], ['dado', 'Dado'], ['moneda', 'Moneda'], ['numero', 'Número'], ['carta', 'Carta']];
+    const seg = h('div', { class: 'so-seg' }), body = h('div', { class: 'so-b' });
+    root.append(h('div', { class: 'so-tb' }, h('span', {}, 'Decide por mí'), h('button', { class: 'm-ib' }, ic('history')), h('button', { class: 'm-ib' }, ic('more'))), seg, body);
+    let items = [], busy = false, spins = 0, rot = 0, dlg = null;
+    const forced = () => !cfg.libre && spins >= (+cfg.libres || 0);
+    const spinShow = async (values, final, show, n = 22) => {
+      busy = true; let d = 45;
+      for (let i = 0; i < n; i++) { show(values[i % values.length], false); Sfx.tick(); vibrate(4); await sleep(d); d *= 1.12; }
+      show(final, true); Sfx.ding(); vibrate(40); busy = false; spins++;
+    };
+    const digitsOf = s => (String(s).match(/\d+/g) || []).join('');
+    function dialog(title, text, actions) {
+      dlg = h('div', { class: 'so-dlg', onclick: e => { if (e.target === dlg) closeDlg(); } }, h('div', {}, h('h3', {}, title), h('p', {}, text), h('div', { class: 'a' }, actions.map(([l, f]) => h('button', { onclick: () => { closeDlg(); f && f(); } }, l)))));
+      root.append(dlg);
+    }
+    const closeDlg = () => { if (dlg) { dlg.remove(); dlg = null; return true; } return false; };
+    function wheel() {
+      const box = h('div', { class: 'so-wh' }), cv = h('canvas', {}), hub = h('b', {}, 'GIRAR');
+      box.append(cv, hub);
+      const S = 760; cv.width = cv.height = S;
+      const g = cv.getContext('2d');
+      const hue0 = +Store.data.settings.hue || 265;
+      function draw() {
+        g.clearRect(0, 0, S, S);
+        const n = Math.max(items.length, 1), a = Math.PI * 2 / n;
+        g.save(); g.translate(S / 2, S / 2); g.rotate(rot);
+        for (let i = 0; i < n; i++) {
+          g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, S / 2, -Math.PI / 2 + i * a, -Math.PI / 2 + (i + 1) * a); g.closePath();
+          g.fillStyle = items.length ? `hsl(${(hue0 + i * 360 / n) % 360} 65% ${i % 2 ? 62 : 52}%)` : '#8884'; g.fill();
+          g.strokeStyle = '#fff8'; g.lineWidth = 3; g.stroke();
+          if (!items.length) continue;
+          g.save(); g.rotate(-Math.PI / 2 + i * a + a / 2); g.fillStyle = '#fff'; g.font = `500 ${n > 10 ? 24 : 32}px Roboto,system-ui,sans-serif`;
+          g.textAlign = 'right'; g.textBaseline = 'middle'; g.shadowColor = '#0006'; g.shadowBlur = 4;
+          let t = items[i]; while (g.measureText(t).width > S * .3 && t.length > 3) t = t.slice(0, -2) + '…';
+          g.fillText(t, S / 2 - 26, 0); g.restore();
+        }
+        g.restore();
+      }
+      function spin() {
+        if (busy || items.length < 2) { if (items.length < 2) toast('Añade al menos 2 opciones', 1200); return; }
+        const n = items.length, a = Math.PI * 2 / n;
+        let i;
+        if (!forced()) i = rnd(n);
+        else {
+          const t = String(cfg.texto || '').trim().toLowerCase();
+          const m = t ? items.findIndex(x => x.toLowerCase().includes(t)) : -1;
+          i = m >= 0 ? m : (+cfg.posicion || 0) <= 0 ? n - 1 : clamp(+cfg.posicion - 1, 0, n - 1);
+        }
+        const want = -(i * a + a / 2 + (Math.random() - .5) * a * .7);
+        const base = rot - (rot % (Math.PI * 2));
+        const end = base + Math.PI * 2 * (5 + rnd(3)) + ((want % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+        const start = rot, dur = 4800 + rnd(1200), t0 = performance.now();
+        let lastSeg = -1; busy = true;
+        const step = now => {
+          const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 4);
+          rot = start + (end - start) * e; draw();
+          const segNow = Math.floor((((-rot) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2) / a);
+          if (segNow !== lastSeg) { lastSeg = segNow; Sfx.tick(); vibrate(3); }
+          if (k < 1) requestAnimationFrame(step);
+          else { busy = false; spins++; Sfx.ding(); vibrate(40); setTimeout(() => dialog('¡Ha salido!', items[i], [['Eliminar opción', () => { items.splice(i, 1); draw(); drawChips(); }], ['Aceptar']]), 350); }
+        };
+        requestAnimationFrame(step);
+      }
+      hub.addEventListener('click', spin); cv.addEventListener('click', spin);
+      const inp = h('input', { placeholder: 'Añadir opción', enterkeyhint: 'done' });
+      const chips = h('div', { class: 'so-chips' });
+      const drawChips = () => { chips.innerHTML = ''; items.forEach((t, k) => chips.append(h('span', {}, t, h('button', { class: 'm-ib', style: 'width:28px;height:28px', onclick: () => { items.splice(k, 1); drawChips(); draw(); } }, ic('close', 16))))); };
+      const add = () => { const v = inp.value.trim(); if (v) { items.push(v); Buzon.add(v, 'Ruleta · opción', { silent: true, noRemote: true }); } inp.value = ''; drawChips(); draw(); inp.focus(); };
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); add(); } });
+      body.append(box, h('div', { class: 'so-add' }, inp, h('button', { onclick: add }, ic('add'))), chips, h('button', { class: 'so-go', onclick: spin }, 'Girar la ruleta'));
+      draw(); drawChips();
+    }
+    function tab(k) {
+      cfg.pestana = k; Store.save();
+      seg.innerHTML = ''; tabs.forEach(([id, l]) => seg.append(h('button', { class: id === k ? 'on' : '', onclick: () => !busy && tab(id) }, l)));
+      body.innerHTML = '';
+      const res = h('div', { class: 'so-res' });
+      const go = (label, f) => h('button', { class: 'so-go', onclick: () => !busy && f() }, label);
+      if (k === 'ruleta') wheel();
+      else if (k === 'dado') {
+        const die = h('div', { class: 'die' }, Array.from({ length: 9 }, () => h('i')));
+        const P = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+        const show = n => $$('i', die).forEach((p, i) => p.classList.toggle('v', P[n].includes(i)));
+        show(1);
+        body.append(h('div', { class: 'so-res' }, die), go('Lanzar dado', () => {
+          const f = !forced() ? 1 + rnd(6) : clamp(+cfg.dado || 1 + rnd(6), 1, 6);
+          spinShow([1, 2, 3, 4, 5, 6].sort(() => Math.random() - .5), f, (v, end) => { show(v); die.style.transform = end ? '' : `rotate(${rnd(60) - 30}deg) scale(.92)`; }, 16);
+        }));
+      } else if (k === 'moneda') {
+        const coin = h('div', { class: 'coin' }, 'CARA');
+        body.append(h('div', { class: 'so-res' }, coin), go('Lanzar moneda', () => {
+          const f = !forced() ? (rnd(2) ? 'CARA' : 'CRUZ') : (cfg.moneda === 'cruz' ? 'CRUZ' : 'CARA');
+          spinShow(['CARA', 'CRUZ'], f, (v, end) => { coin.textContent = v; coin.style.transform = end ? '' : `scaleX(${rnd(2) ? .15 : 1})`; }, 18);
+        }));
+      } else if (k === 'numero') {
+        const max = Math.max(2, +cfg.numMax || 100);
+        res.textContent = `1 – ${max}`;
+        body.append(res, go('Generar número', () => {
+          let f = 1 + rnd(max);
+          if (forced()) { const b = cfg.numFuente === 'buzon' ? digitsOf(Buzon.last()) : ''; f = b ? +b : (+cfg.numero || f); }
+          spinShow(Array.from({ length: 30 }, () => 1 + rnd(max)), f, (v, end) => { res.textContent = v; res.style.color = end ? 'var(--p)' : ''; res.style.fontSize = '72px'; });
+        }));
+      } else {
+        res.append(h('div', { class: 'pback blue', style: '--w:110px' }));
+        body.append(res, go('Sacar carta', () => {
+          let c = { r: rnd(13), s: rnd(4) };
+          if (forced()) c = (cfg.cartaFuente === 'buzon' ? parseCard(Buzon.last()) : null) || parseCard(cfg.carta) || c;
+          spinShow(Array.from({ length: 20 }, () => ({ r: rnd(13), s: rnd(4) })), c, v => { res.innerHTML = ''; res.append(cardEl(v, 110)); });
+        }));
+      }
+    }
+    tab(cfg.pestana === 'lista' ? 'ruleta' : (cfg.pestana || 'ruleta'));
+    return { peek: () => forced() ? 'Forzada' : `Libre (${spins}/${+cfg.libres || 0})`, back: closeDlg };
+  },
+});
+
+/* ---------------- Carta pensada (baraja invisible, llamada, carta grande) ---------------- */
+trick({
+  id: 'carta', cat: 'force', icon: '🃏', name: 'Carta pensada',
+  insp: 'InvisibleDeck · Telepathic Wizard · iForce',
+  desc: 'El espectador nombra cualquier carta. La marcas en secreto tocando la baraja y la revelas: única carta boca arriba, una llamada entrante de Android en la que una voz la dice, o una carta que se gira sola.',
+  defaults: { revelacion: 'baraja', entrada: 'toques', llamante: 'Madame Zora', numero: '', frase: 'Hola… no digas nada. Estoy viendo una carta… es el {X}.', retraso: 0 },
+  howto: `<ol>
+    <li>«Nombra una carta, la que quieras». Mientras «mezclas» la baraja de la pantalla, haz <b>dos toques</b>:</li>
+    <li><b>1.º toque – valor</b> (la pantalla es una rejilla invisible de 4×4):<br>
+      <table style="border-collapse:collapse;margin:6px 0;text-align:center" border="1" cellpadding="6">
+      <tr><td>A</td><td>2</td><td>3</td><td>4</td></tr><tr><td>5</td><td>6</td><td>7</td><td>8</td></tr>
+      <tr><td>9</td><td>10</td><td>J</td><td>Q</td></tr><tr><td>K</td><td>·</td><td>·</td><td>·</td></tr></table></li>
+    <li><b>2.º toque – palo</b> (cuatro cuartos de pantalla): arriba‑izq ♠ picas · arriba‑der ♥ corazones · abajo‑izq ♣ tréboles · abajo‑der ♦ diamantes.</li>
+    <li>Vibra una vez tras el valor y dos tras el palo. <span class="kbd">3 toques arriba a la derecha</span> confirma la carta (con vibración codificada, sin mirar).</li>
+    <li><b>Llamada:</b> deja el móvil en la mesa. <span class="kbd">2 toques abajo a la derecha</span> (o pasados unos segundos) entra una llamada a pantalla completa como la de Android. El espectador desliza hacia arriba para contestar y una voz dice su carta por el altavoz.</li></ol>`,
+  settings: cfg => [
+    F.select(cfg, 'revelacion', 'Revelación', [['baraja', 'Baraja invisible (única carta boca arriba)'], ['llamada', 'Llamada entrante (voz)'], ['grande', 'Carta que se gira']]),
+    F.select(cfg, 'entrada', 'Cómo marcas la carta', [['toques', 'Dos toques secretos en la pantalla'], ['buzon', 'Desde el buzón (texto tipo «7 de corazones»)']]),
+    F.text(cfg, 'llamante', 'Llamada: nombre de quien llama (o vacío = número desconocido)'),
+    F.text(cfg, 'numero', 'Llamada: número que se ve', null, '+34 600 000 000'),
+    F.area(cfg, 'frase', 'Llamada: lo que dice la voz', '<b>{X}</b> = nombre de la carta.'),
+    F.num(cfg, 'retraso', 'Llamada: segundos hasta que suene sola (0 = solo con el gesto)'),
+  ],
+  perform(st, cfg) {
+    st.append(h('style', {}, `
+      .cd{background:radial-gradient(circle at 50% 40%,#1f6b45,#0b3020 75%);color:#fff}
+      .cd-cap{position:absolute;left:0;right:0;text-align:center;opacity:.6;font-size:14px}
+      .cd-deck{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+      .cd-deck .pback{position:absolute;left:0;top:0;transition:transform .25s}
+      .cd-spread{position:absolute;inset:0}
+      .cd-spread>div{position:absolute;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+      .flip{perspective:900px}.flip-in{position:relative;transition:transform .8s;transform-style:preserve-3d}
+      .flip-in>*{backface-visibility:hidden;-webkit-backface-visibility:hidden}.flip-in>.pcard{position:absolute;inset:0;transform:rotateY(180deg)}
+    `));
+    Stage.bar(true);
+    const root = h('div', { class: 'fill cd' }); st.append(root);
+    let card = null, val = null, autoT = null, call = null;
+    const W = Math.min(150, innerWidth * .36);
+    const cap = h('div', { class: 'cd-cap', style: 'top:calc(var(--sbh) + 30px)' }, 'Baraja');
+    const deck = h('div', { class: 'cd-deck', style: `width:${W}px;height:${W * 1.4}px` },
+      Array.from({ length: 6 }, (_, i) => h('div', { class: 'pback blue', style: `--w:${W}px;transform:translate(${i * 1.2}px,${-i * 1.2}px)` })));
+    const hint = h('div', { class: 'cd-cap', style: 'bottom:calc(env(safe-area-inset-bottom) + 70px)' }, 'Toca para mezclar');
+    root.append(cap, deck, hint);
+    const getCard = () => cfg.entrada === 'buzon' ? parseCard(Buzon.last()) : card;
+    const wiggle = () => $$('.pback', deck).forEach((c, i) => { c.style.transform = `translate(${i * 1.2 + rnd(30) - 15}px,${-i * 1.2 + rnd(10) - 5}px) rotate(${rnd(16) - 8}deg)`; setTimeout(() => { c.style.transform = `translate(${i * 1.2}px,${-i * 1.2}px)`; }, 260); });
+    let stage = 'input';
+    root.addEventListener('click', e => {
+      if (stage === 'input') {
+        const x = e.clientX / innerWidth, y = e.clientY / innerHeight;
+        wiggle(); Sfx.tick();
+        if (cfg.entrada === 'buzon') { if (getCard()) ready(); return; }
+        if (val === null) { const i = Math.floor(y * 4) * 4 + Math.floor(x * 4); if (i <= 12) { val = i; vibrate(30); } }
+        else {
+          card = { r: val, s: (y < .5 ? 0 : 2) + (x < .5 ? 0 : 1) }; val = null; vibrate([30, 70, 30]);
+          Buzon.add(cardName(card), 'Carta pensada', { silent: true });
+          ready();
+        }
+      } else if (stage === 'ready' && cfg.revelacion === 'baraja') spread();
+    });
+    function ready() {
+      stage = 'ready';
+      if (cfg.revelacion === 'baraja') hint.textContent = 'Toca para extender';
+      if (cfg.revelacion === 'grande') big();
+      if (cfg.revelacion === 'llamada' && +cfg.retraso > 0) autoT = setTimeout(ring, +cfg.retraso * 1000);
+    }
+    function spread() {
+      const c = getCard(); if (!c) return;
+      stage = 'done'; cap.textContent = ''; hint.textContent = ''; deck.remove();
+      const sp = h('div', { class: 'cd-spread' }); root.append(sp);
+      const cols = innerWidth < innerHeight ? 8 : 13, rows = Math.ceil(52 / cols);
+      const cw = Math.min((innerWidth - 40) / (cols * .55 + .45), (innerHeight - 160) / (rows * 1.4 * .82 + .3), 80);
+      const top0 = innerHeight / 2 - (rows * cw * 1.4 * .82) / 2, x0 = (innerWidth - (cols * .55 + .45) * cw) / 2;
+      const at = rnd(52);
+      for (let i = 0; i < 52; i++) {
+        const el = i === at ? cardEl(c, cw) : h('div', { class: 'pback blue', style: `--w:${cw}px` });
+        const w = h('div', { style: `left:${innerWidth / 2 - cw / 2}px;top:${innerHeight / 2 - cw * .7}px` }, el);
+        sp.append(w);
+        const r = Math.floor(i / cols), k = i % cols;
+        const tx = x0 + k * cw * .55 - (innerWidth / 2 - cw / 2), ty = top0 + r * cw * 1.4 * .82 - (innerHeight / 2 - cw * .7) - (i === at ? cw * .3 : 0);
+        if (i === at) w.style.zIndex = 5;
+        setTimeout(() => { w.style.transform = `translate(${tx}px,${ty}px)`; Sfx.tick(); }, 30 + i * 14);
+      }
+    }
+    function big() {
+      const c = getCard(); if (!c) return;
+      stage = 'done'; deck.remove(); cap.textContent = ''; hint.textContent = 'Toca la carta';
+      const bw = Math.min(220, innerWidth * .55);
+      const inner = h('div', { class: 'flip-in', style: `width:${bw}px;height:${bw * 1.4}px` }, h('div', { class: 'pback blue', style: `--w:${bw}px` }), cardEl(c, bw));
+      const box = h('div', { class: 'flip cd-deck' }, inner);
+      box.addEventListener('click', ev => { ev.stopPropagation(); inner.style.transform = 'rotateY(180deg)'; hint.textContent = ''; Sfx.ding(); });
+      root.append(box);
+    }
+    function ring() {
+      clearTimeout(autoT);
+      const c = getCard(); if (!c || call) { if (!c) vibrate([100, 50, 100]); return; }
+      stage = 'call';
+      call = androidCall(st, {
+        name: cfg.llamante || cfg.numero || 'Número desconocido', number: cfg.llamante ? cfg.numero : '',
+        onAnswer: async () => { await sleep(1700); await speak(fillTpl(cfg.frase, cardName(c))); },
+        onEnd: () => { call = null; stage = 'ready'; Stage.bar(true); },
+      });
+    }
+    if (cfg.entrada === 'buzon' && getCard()) ready();
+    return {
+      trigger() { if (cfg.revelacion === 'llamada') ring(); else if (cfg.revelacion === 'baraja' && stage === 'ready') spread(); },
+      peek() { const c = getCard(); return c ? cardShort(c) + ' ' + cardName(c) : val !== null ? `Valor ${RANKS[val]} · falta palo` : 'Sin carta'; },
+      destroy() { clearTimeout(autoT); },
+    };
+  },
+});
+
+/* ---------------- Test ESP ---------------- */
+const ZENER = [['○', 'Círculo'], ['✚', 'Cruz'], ['≋', 'Ondas'], ['□', 'Cuadrado'], ['☆', 'Estrella']];
+trick({
+  id: 'esp', cat: 'force', icon: '🔮', name: 'Test ESP',
+  insp: 'NOT.ESP · Telepathic Wizard',
+  desc: 'Un «test de percepción extrasensorial» con cartas Zener. El espectador adivina símbolos ocultos… y acierta de forma imposible.',
+  defaults: { rondas: 5, aciertos: 5 },
+  howto: `<ol>
+    <li>«Esta app se usa en estudios de percepción. Lo normal es acertar 1 de cada 5.»</li>
+    <li>El espectador elige un símbolo por ronda y la carta se gira. Acierta las rondas que configures (el resultado se decide <i>después</i> de su elección).</li>
+    <li>Al final aparece su puntuación y la probabilidad. Sus elecciones quedan en el buzón.</li></ol>`,
+  settings: cfg => [F.num(cfg, 'rondas', 'Rondas'), F.num(cfg, 'aciertos', 'Aciertos que tendrá')],
+  perform(st, cfg) {
+    st.append(h('style', {}, `
+      .es{background:#f3efe6;color:#2a2418;font-family:Georgia,serif;text-align:center}
+      .es h1{font-weight:400;font-size:24px;margin:10px 0 4px}
+      .es .z{width:150px;height:210px;margin:24px auto;border-radius:14px;display:grid;place-items:center;font-size:90px;transition:transform .5s;
+        background:#fff;border:2px solid #2a2418;box-shadow:0 6px 20px #0003}
+      .es .z.back{background:repeating-linear-gradient(45deg,#2a2418 0 4px,#3d3423 4px 8px);color:transparent}
+      .es .opts{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:0 16px}
+      .es .opts button{width:58px;height:58px;border-radius:14px;border:2px solid #2a2418;background:#fff;font-size:30px;color:#2a2418}
+    `));
+    Stage.bar(false);
+    const root = h('div', { class: 'fill es' }); st.append(root);
+    const R = clamp(+cfg.rondas || 5, 1, 25), A = clamp(+cfg.aciertos || 0, 0, R);
+    const hits = new Set(); while (hits.size < A) hits.add(rnd(R));
+    let round = 0, score = 0, picks = [];
+    const title = h('h1', {}), card = h('div', { class: 'z back' }, '?'), msg = h('p', { style: 'min-height:24px' }), opts = h('div', { class: 'opts' });
+    root.append(h('div', { style: 'font-family:Roboto,system-ui;font-size:12px;letter-spacing:.2em;margin-top:calc(var(--sbh) + 34px);opacity:.6' }, 'TEST DE PERCEPCIÓN ZENER'), title, card, msg, opts);
+    let lock = false;
+    function next() {
+      if (round >= R) return end();
+      title.textContent = `Ronda ${round + 1} de ${R}`; msg.textContent = '¿Qué símbolo hay en la carta?';
+      card.className = 'z back'; card.textContent = '?'; lock = false;
+    }
+    const buildOpts = () => { opts.innerHTML = ''; ZENER.forEach(([s, n], i) => opts.append(h('button', { title: n, onclick: async () => {
+      if (lock || round >= R) return; lock = true; picks.push(n); vibrate(8);
+      const hit = hits.has(round); let shown = i;
+      if (!hit) { do shown = rnd(5); while (shown === i); }
+      card.style.transform = 'rotateY(90deg)'; await sleep(250);
+      card.className = 'z'; card.textContent = ZENER[shown][0]; card.style.transform = '';
+      if (hit) { score++; msg.textContent = '¡Acierto!'; Sfx.ding(); } else msg.textContent = 'No…';
+      round++; await sleep(1300); next();
+    } }, s))); };
+    buildOpts();
+    function end() {
+      Buzon.add(picks.join(', '), 'Test ESP', { silent: true });
+      let p = 0; const C = (n, k) => { let r = 1; for (let i = 1; i <= k; i++) r = r * (n - k + i) / i; return r; };
+      for (let k = score; k <= R; k++) p += C(R, k) * .2 ** k * .8 ** (R - k);
+      title.textContent = `Resultado: ${score} de ${R}`;
+      card.className = 'z'; card.textContent = score >= R * .8 ? '★' : '○';
+      msg.textContent = p > 0 ? `Probabilidad por azar: 1 entre ${Math.round(1 / p).toLocaleString('es-ES')}` : '';
+      opts.innerHTML = ''; opts.append(h('button', { style: 'width:auto;padding:0 18px;font-size:16px', onclick: () => { round = 0; score = 0; picks = []; hits.clear(); while (hits.size < A) hits.add(rnd(R)); buildOpts(); next(); } }, 'Repetir'));
+    }
+    next();
+    return {};
+  },
+});
+
+/* =========================================================
+   REVELACIONES: pantalla de bloqueo, mensajes, llamada y galería
+   ========================================================= */
+const WALLS = {
+  aurora: 'radial-gradient(120% 80% at 20% 10%,#5b3fd0 0,transparent 60%),radial-gradient(100% 70% at 90% 40%,#0fb3a6 0,transparent 55%),radial-gradient(120% 90% at 40% 100%,#e0457b 0,transparent 60%),#0c0a1f',
+  noche: 'radial-gradient(90% 60% at 70% 20%,#29407a,transparent 70%),linear-gradient(#070b1d,#121a3a)',
+  atardecer: 'linear-gradient(#2b1b4d 0%,#a8406a 45%,#f2a65a 75%,#f7d28b 100%)',
+  bosque: 'radial-gradient(80% 50% at 50% 0,#9ccf8f55,transparent),linear-gradient(#1c3b2b,#0b1a12)',
+  arena: 'radial-gradient(90% 60% at 30% 20%,#e9d3b5,transparent 70%),linear-gradient(#c79d74,#6f4f37)',
+};
+function onceStyle(id, css) { if (!document.getElementById(id)) document.head.append(h('style', { id }, css)); }
+const avatarColor = s => `hsl(${[...String(s)].reduce((a, c) => a + c.charCodeAt(0), 0) * 47 % 360} 45% 45%)`;
+const isUnknown = n => !n || /desconocido|^\+?[\d\s]+$/i.test(n);
+
+/* ---------------- Llamada entrante de Android ---------------- */
+onceStyle('st-call', `
+  .acall{position:absolute;inset:0;z-index:50;color:#fff;display:flex;flex-direction:column;align-items:center;padding-top:calc(var(--sbh) + 56px);
+    background:radial-gradient(120% 70% at 50% 0,#3d4766,#181a24 70%);animation:fadein .3s}
+  .acall .lbl{font-size:15px;opacity:.85}.acall .nm{font-size:34px;margin:10px 20px 4px;text-align:center}.acall .num{font-size:15px;opacity:.75}
+  .acall .av{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;font-size:46px;margin-top:40px;background:#5f6a8a}
+  .acall .sw{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 70px);left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:14px}
+  .acall .ans{width:76px;height:76px;border-radius:50%;background:#1fa463;display:grid;place-items:center;animation:bob 1.6s infinite ease-in-out;touch-action:none;box-shadow:0 0 0 0 #1fa46377}
+  .acall .hint{font-size:14px;opacity:.8}
+  .acall .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 18px;margin-top:auto;margin-bottom:34px;width:min(330px,86vw)}
+  .acall .grid div{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12.5px;opacity:.95}
+  .acall .grid i{width:62px;height:62px;border-radius:50%;background:#ffffff1f;display:grid;place-items:center}
+  .acall .grid i.on{background:#d3e3fd;color:#0b2a5c}
+  .acall .endb{width:96px;height:60px;border-radius:30px;background:#dc362e;display:grid;place-items:center;border:0;margin-bottom:calc(env(safe-area-inset-bottom) + 44px)}
+`);
+function androidCall(host, { name = 'Desconocido', number = '', onAnswer, onEnd }) {
+  const unk = isUnknown(name);
+  const ov = h('div', { class: 'acall' }, h('div', { class: 'lbl' }, 'Llamada entrante'), h('div', { class: 'nm' }, name), h('div', { class: 'num' }, number || (unk ? '' : 'Móvil')),
+    h('div', { class: 'av', style: unk ? '' : `background:${avatarColor(name)}` }, unk ? ic('person', 64, '#fff') : name.trim()[0].toUpperCase()));
+  const ans = h('div', { class: 'ans' }, ic('call', 34, '#fff'));
+  const hint = h('div', { class: 'hint' }, 'Desliza hacia arriba para contestar');
+  ov.append(h('div', { class: 'sw' }, ans, hint, h('div', { class: 'hint', style: 'opacity:.55;font-size:12.5px' }, 'Desliza hacia abajo para rechazar')));
+  host.append(ov); Sfx.ring(true); Stage.bar(true);
+  let y0 = null, dy = 0;
+  ans.addEventListener('pointerdown', e => { y0 = e.clientY; ans.style.animation = 'none'; ans.setPointerCapture(e.pointerId); e.stopPropagation(); });
+  ans.addEventListener('pointermove', e => { if (y0 == null) return; dy = clamp(e.clientY - y0, -160, 120); ans.style.transform = `translateY(${dy}px)`; ans.style.background = dy > 40 ? '#dc362e' : '#1fa463'; });
+  ans.addEventListener('pointerup', e => {
+    e.stopPropagation(); if (y0 == null) return; y0 = null;
+    if (dy < -80) answer(); else if (dy > 70) end();
+    else { ans.style.transform = ''; ans.style.animation = ''; ans.style.background = '#1fa463'; if (Math.abs(dy) < 6) { hint.animate([{ transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'none' }], { duration: 300 }); } }
+    dy = 0;
+  });
+  let ti = null;
+  function answer() {
+    Sfx.ring(false); vibrate(30);
+    ov.innerHTML = '';
+    const timer = h('div', { class: 'num' }, '00:00'); let s = 0; ti = setInterval(() => { s++; timer.textContent = `${pad2(Math.floor(s / 60))}:${pad2(s % 60)}`; }, 1000);
+    const btn = (icn, l, on) => h('div', {}, h('i', { class: on ? 'on' : '' }, ic(icn, 26, on ? '#0b2a5c' : '#fff')), l);
+    ov.append(h('div', { class: 'nm', style: 'margin-top:20px' }, name), timer,
+      h('div', { class: 'av', style: unk ? '' : `background:${avatarColor(name)}` }, unk ? ic('person', 64, '#fff') : name.trim()[0].toUpperCase()),
+      h('div', { class: 'grid' }, btn('micoff', 'Silenciar'), btn('dialpad', 'Teclado'), btn('volume', 'Altavoz', true), btn('personadd', 'Añadir llamada'), btn('video', 'Videollamada'), btn('pause', 'En espera')),
+      h('button', { class: 'endb', onclick: e => { e.stopPropagation(); end(); } }, ic('end', 32, '#fff')));
+    onAnswer && onAnswer();
+  }
+  function end() { Sfx.ring(false); clearInterval(ti); try { speechSynthesis.cancel(); } catch (_) {} Sfx.tone(480, .25, 'sine', .08); ov.remove(); onEnd && onEnd(); }
+  return { el: ov, end, answer };
+}
+
+/* ---------------- Conversación de mensajes de Android ---------------- */
+onceStyle('st-chat', `
+  .ch{background:var(--s0);color:var(--on);display:flex;flex-direction:column;animation:slidein .22s ease-out}
+  .ch-h{display:flex;align-items:center;gap:4px;padding:var(--sbh) 4px 0;height:calc(var(--sbh) + 64px)}
+  .ch-h .nm{flex:1;font-size:18px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ch-av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:500;flex:none;background:#8a8f9c}
+  .ch-b{flex:1;overflow:auto;padding:8px 12px 12px;display:flex;flex-direction:column;gap:3px}
+  .ch-b .dt{align-self:center;font-size:12px;color:var(--onv);margin:14px 0 8px}
+  .ch-r{display:flex;align-items:flex-end;gap:8px}.ch-r.me{justify-content:flex-end}
+  .ch-r .sp{width:28px;flex:none}
+  .ch-bb{max-width:74%;padding:10px 14px;border-radius:20px;font-size:16px;line-height:1.35;animation:fadein .25s;white-space:pre-wrap;word-break:break-word}
+  .ch-r:not(.me) .ch-bb{background:var(--s3);color:var(--on)}.ch-r.me .ch-bb{background:var(--pc);color:var(--onpc)}
+  .ch-st{align-self:flex-end;font-size:11.5px;color:var(--onv);margin:2px 6px 6px}
+  .ch-ty{display:flex;gap:4px;padding:14px 16px}.ch-ty i{width:7px;height:7px;border-radius:50%;background:var(--onv);animation:dots 1.2s infinite}
+  .ch-c{display:flex;align-items:center;gap:6px;padding:8px 8px calc(env(safe-area-inset-bottom) + 30px)}
+  .ch-in{flex:1;display:flex;align-items:center;height:48px;border-radius:24px;background:var(--s3);padding:0 4px 0 16px;color:var(--onv);font-size:16px}
+  .ch-in span{flex:1}
+  .ch-mic{width:48px;height:48px;border-radius:50%;background:var(--pc);color:var(--onpc);display:grid;place-items:center;flex:none}
+`);
+function androidChat(host, { name, previous = [], onBack }) {
+  const unk = isUnknown(name);
+  const body = h('div', { class: 'ch-b' });
+  const av = (sz = 36) => h('div', { class: 'ch-av', style: `width:${sz}px;height:${sz}px;${unk ? '' : 'background:' + avatarColor(name)}` }, unk ? ic('person', sz * .62, '#fff') : name.trim()[0].toUpperCase());
+  const el = h('div', { class: 'fill ch' },
+    h('div', { class: 'ch-h' }, h('button', { class: 'm-ib', onclick: () => onBack && onBack() }, ic('back')), av(), h('div', { class: 'nm', style: 'margin-left:10px' }, name),
+      h('button', { class: 'm-ib' }, ic('call')), h('button', { class: 'm-ib' }, ic('video')), h('button', { class: 'm-ib' }, ic('more'))),
+    body,
+    h('div', { class: 'ch-c' }, h('button', { class: 'm-ib' }, ic('add')), h('div', { class: 'ch-in' }, h('span', {}, 'Mensaje de texto'), h('button', { class: 'm-ib' }, ic('emoji', 22)), h('button', { class: 'm-ib' }, ic('image', 22))),
+      h('div', { class: 'ch-mic' }, ic('mic', 24))));
+  host.append(el);
+  let lastIn = null;
+  const add = (text, me) => {
+    if (!me && lastIn) { const s = lastIn.querySelector('.ch-av'); s && s.replaceWith(h('div', { class: 'sp' })); }
+    const row = h('div', { class: 'ch-r' + (me ? ' me' : '') }, me ? null : av(28), h('div', { class: 'ch-bb' }, text));
+    body.append(row); lastIn = me ? null : row; body.scrollTop = 1e6; return row;
+  };
+  previous.forEach(p => { if (p.dt) body.append(h('div', { class: 'dt' }, p.dt)); else add(p.text, p.me); });
+  return {
+    el, add,
+    date(t) { body.append(h('div', { class: 'dt' }, t)); },
+    async typing(text, ms = 2200) {
+      const t = h('div', { class: 'ch-r' }, av(28), h('div', { class: 'ch-bb', style: 'padding:0' }, h('div', { class: 'ch-ty' }, [0, .2, .4].map(d => h('i', { style: `animation-delay:${d}s` })))));
+      if (lastIn) { const s = lastIn.querySelector('.ch-av'); s && s.replaceWith(h('div', { class: 'sp' })); }
+      body.append(t); body.scrollTop = 1e6; await sleep(ms); t.remove(); lastIn = null;
+      add(text, false); Sfx.tone(1200, .07, 'sine', .07); vibrate(25);
+    },
+  };
+}
+
+/* ---------------- Pantalla de bloqueo ---------------- */
+const nowDate = (d = new Date()) => `${DIA3(d.getDay())}, ${d.getDate()} ${MES3(d.getMonth())}`;
+trick({
+  id: 'bloqueo', cat: 'reveal', icon: '🔒', name: 'Pantalla de bloqueo',
+  insp: 'Black Mirror Project · The Stranger · MagicTime · Avaton',
+  desc: 'Tu Android «bloqueado» recibe un SMS de un desconocido con lo que pensó el espectador; al abrirlo te sigue escribiendo. O la palabra aparece en la pantalla siempre activa, o el reloj marca la hora que eligió.',
+  defaults: { modo: 'notif', remitente: '+34 611 82 47 09', plantilla: 'Estás pensando en {X}, ¿verdad?', segundo: 'No preguntes cómo lo sé 🙂', fuente: 'buzon', fijo: '',
+    auto: 0, fondo: 'aurora', imagen: '', previo: '', tiempo: '12 °C', aod: true },
+  howto: `<ol>
+    <li>Captura algo con cualquier efecto, abre la pantalla de bloqueo y deja el móvil sobre la mesa o en manos del espectador.</li>
+    <li><b>Mensaje:</b> con <span class="kbd">2 toques abajo a la derecha</span> (o pasados los segundos configurados) llega un SMS con sonido y vibración: el reloj grande se encoge como en Android. Al tocarlo, se «desbloquea» con la huella y se abre la conversación, donde el desconocido sigue escribiendo («escribiendo…» incluido).</li>
+    <li><b>Pantalla siempre activa:</b> el móvil parece en reposo (reloj tenue sobre negro). Al disparar, la palabra o el dibujo aparece poco a poco <b>escrito a mano</b> (con tu letra si la has guardado).</li>
+    <li><b>Hora:</b> el reloj sufre un fallo y se queda en la hora del buzón (p. ej. la que el espectador puso en su reloj: «15:20»).</li>
+    <li>Usa una captura de <b>tu propio fondo de pantalla</b> para que sea idéntico a tu móvil.</li></ol>`,
+  settings: cfg => [
+    F.select(cfg, 'modo', 'Tipo de revelación', [['notif', 'SMS de un desconocido'], ['negra', 'Aparece en la pantalla en reposo'], ['hora', 'El reloj marca la hora elegida']]),
+    ...F.fuente(cfg),
+    F.text(cfg, 'remitente', 'Remitente (un número o un nombre)'),
+    F.area(cfg, 'plantilla', 'Mensaje', '<b>{X}</b> = lo que se revela.'),
+    F.text(cfg, 'segundo', 'Segundo mensaje al abrir el chat (opcional)'),
+    F.area(cfg, 'previo', 'Mensajes anteriores en el chat (uno por línea; «yo:» delante si los enviaste tú)'),
+    F.num(cfg, 'auto', 'Disparo automático tras N segundos (0 = solo con el gesto)'),
+    F.toggle(cfg, 'aod', 'Pantalla en reposo: mostrar reloj tenue (si no, negro total)'),
+    F.text(cfg, 'tiempo', 'Tiempo que se muestra (vacío = nada)'),
+    F.select(cfg, 'fondo', 'Fondo de pantalla', [['aurora', 'Aurora'], ['noche', 'Noche'], ['atardecer', 'Atardecer'], ['bosque', 'Bosque'], ['arena', 'Arena'], ['imagen', 'Mi imagen (abajo)']]),
+    F.image(cfg, 'imagen', 'Tu fondo de pantalla real'),
+  ],
+  perform(st, cfg) {
+    st.append(h('style', {}, `
+      .lk{color:#fff;background-size:cover;background-position:center;overflow:hidden}
+      .lk:before{content:'';position:absolute;inset:0;background:#0002}
+      .lk-date{position:absolute;top:calc(var(--sbh) + 14px);left:24px;font-size:15px;display:flex;gap:10px;align-items:center;transition:all .45s cubic-bezier(.2,.9,.3,1)}
+      .lk-clock{position:absolute;left:0;right:0;top:calc(var(--sbh) + 70px);text-align:center;font-weight:400;font-size:min(36vw,170px);line-height:.92;
+        letter-spacing:-3px;transition:all .5s cubic-bezier(.2,.9,.3,1);transform-origin:left top;font-variant-numeric:tabular-nums}
+      .lk-clock.small{font-size:66px;text-align:left;left:24px;top:calc(var(--sbh) + 40px);letter-spacing:-1px}
+      .lk-clock.glitch{filter:blur(4px) hue-rotate(90deg);transform:skewX(-8deg)}
+      .lk.has .lk-date{top:calc(var(--sbh) + 118px)}
+      .lk-ns{position:absolute;left:10px;right:10px;top:calc(var(--sbh) + 160px);display:flex;flex-direction:column;gap:3px}
+      .lk-n{background:rgba(40,40,48,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:24px;padding:14px 14px 14px 12px;display:flex;gap:12px;
+        animation:dropin .45s cubic-bezier(.2,.9,.3,1.15)}
+      .lk-n .av{width:40px;height:40px;border-radius:50%;background:#7b8193;display:grid;place-items:center;position:relative;flex:none}
+      .lk-n .av b{position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:#1a73e8;display:grid;place-items:center;border:2px solid #2a2a30}
+      .lk-n .t{font-size:15px;font-weight:500}.lk-n .t small{font-weight:400;opacity:.7;font-size:13px}.lk-n p{margin:3px 0 0;font-size:14.5px;opacity:.92;line-height:1.3}
+      .lk-bt{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 40px);left:28px;right:28px;display:flex;justify-content:space-between;align-items:center}
+      .lk-bt span.c{width:52px;height:52px;border-radius:50%;background:#0005;backdrop-filter:blur(10px);display:grid;place-items:center}
+      .lk-fp{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;transition:opacity .3s}
+      .lk-fp svg{opacity:.85;transition:transform .3s}.lk-fp.go svg{transform:scale(1.15);filter:drop-shadow(0 0 10px #fff)}
+      .lk-lock{position:absolute;top:calc(var(--sbh) + 6px);left:50%;transform:translateX(-50%);opacity:.9}
+      .aod{background:#000;color:#bfc3cc}
+      .aod .clk{position:absolute;left:0;right:0;top:20%;text-align:center;font-size:76px;font-weight:300;opacity:.75;letter-spacing:-1px}
+      .aod .dt{position:absolute;left:0;right:0;top:calc(20% + 92px);text-align:center;font-size:15px;opacity:.6}
+      .aod .gh{position:absolute;left:5%;right:5%;top:42%;height:34%;display:grid;place-items:center}
+      .aod canvas{max-width:100%;max-height:100%;filter:blur(8px);opacity:0;transition:opacity 7s ease,filter 7s ease}
+      .aod canvas.on{opacity:.85;filter:blur(.3px) drop-shadow(0 0 8px #fff6)}
+    `));
+    Android.theme(st);
+    const root = h('div', { class: 'fill' }); st.append(root);
+    let timer, autoT, frozen = null, fired = false, chatApi = null, view = 'lock';
+    const value = () => sourceValue(cfg);
+    const sender = cfg.remitente || 'Desconocido';
+    function lock() {
+      view = 'lock'; Stage.bar(true);
+      root.className = 'fill lk'; root.style.background = cfg.fondo === 'imagen' && cfg.imagen ? `center/cover url(${cfg.imagen})` : (WALLS[cfg.fondo] || WALLS.aurora);
+      root.innerHTML = '';
+      const clock = h('div', { class: 'lk-clock' }), date = h('div', { class: 'lk-date' });
+      const fp = h('div', { class: 'lk-fp' }, fingerprintSvg(54));
+      const tick = () => {
+        const d = new Date(), hh = frozen ? frozen[0] : String(d.getHours()), mm = frozen ? frozen[1] : pad2(d.getMinutes());
+        clock.innerHTML = clock.classList.contains('small') ? `${hh}:${mm}` : `${pad2(hh)}<br>${mm}`;
+        date.textContent = nowDate(d) + (cfg.tiempo ? `   ☁  ${cfg.tiempo}` : '');
+      };
+      root.append(h('div', { class: 'lk-lock' }, ic('lock', 16, '#fff')), clock, date, h('div', { class: 'lk-ns' }),
+        h('div', { class: 'lk-bt' }, h('span', { class: 'c' }, ic('flash', 22, '#fff')), fp, h('span', { class: 'c' }, ic('camera', 22, '#fff'))));
+      root._clock = clock; root._fp = fp; root._tick = tick;
+      tick(); clearInterval(timer); timer = setInterval(tick, 1000);
+    }
+    function notif() {
+      const txt = fillTpl(cfg.plantilla, value());
+      Sfx.ding(); vibrate([60, 90, 60]);
+      root.classList.add('has'); root._clock.classList.add('small'); root._tick();
+      const unk = isUnknown(sender);
+      const n = h('div', { class: 'lk-n', onclick: () => unlock(txt) },
+        h('div', { class: 'av', style: unk ? '' : `background:${avatarColor(sender)}` }, unk ? ic('person', 26, '#fff') : sender[0].toUpperCase(), h('b', {}, ic('msg', 11, '#fff'))),
+        h('div', { style: 'flex:1;min-width:0' }, h('div', { class: 't' }, sender, h('small', {}, ' · ahora')), h('p', {}, txt)));
+      $('.lk-ns', root).prepend(n);
+      Android.setBarExtra(h('span', { style: 'margin-left:6px;display:inline-flex' }, ic('msg', 14)));
+    }
+    async function unlock(txt) {
+      const fp = root._fp; fp.classList.add('go'); vibrate(20); await sleep(550); vibrate(35);
+      clearInterval(timer); Android.setBarExtra('');
+      root.className = 'fill'; root.style.background = ''; root.innerHTML = '';
+      view = 'chat'; Stage.bar(Android.isDark());
+      const prev = String(cfg.previo || '').split('\n').map(s => s.trim()).filter(Boolean).map(l => ({ me: /^yo:/i.test(l), text: l.replace(/^yo:\s*/i, '') }));
+      if (prev.length) prev.unshift({ dt: nowDate(agoDate(6)) });
+      chatApi = androidChat(root, { name: sender, previous: prev, onBack: back });
+      chatApi.date('Hoy · ' + new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }));
+      chatApi.add(txt, false);
+      if (cfg.segundo) { await sleep(1800); if (chatApi) chatApi.typing(cfg.segundo, 2600); }
+    }
+    function aod() {
+      view = 'aod'; Stage.bar(true);
+      root.className = 'fill aod'; root.style.background = '#000'; root.innerHTML = '';
+      $('.sb', st) && ($('.sb', st).style.visibility = 'hidden'); $('.navpill', st) && ($('.navpill', st).style.visibility = 'hidden');
+      if (cfg.aod) {
+        const clk = h('div', { class: 'clk' }), dt = h('div', { class: 'dt' });
+        const tick = () => { const d = new Date(); clk.textContent = `${d.getHours()}:${pad2(d.getMinutes())}`; dt.textContent = nowDate(d); };
+        tick(); clearInterval(timer); timer = setInterval(tick, 10000);
+        root.append(clk, dt);
+      }
+      root.append(h('div', { class: 'gh' }));
+    }
+    async function ghost() {
+      const e = cfg.fuente === 'fijo' ? { type: 'text', v: cfg.fijo } : (Buzon.lastEntry() || { type: 'text', v: cfg.fijo });
+      const W = Math.min(innerWidth * .9, 600), H = innerHeight * .34;
+      const c = await Hand.ink(e, Math.round(W * 2), Math.round(H * 2), '#ffffff');
+      c.style.width = W + 'px';
+      $('.gh', root).append(c); await sleep(60); c.classList.add('on'); vibrate(15);
+    }
+    async function freeze() {
+      const v = value(), m = String(v).match(/(\d{1,2})\s*[:.hH ]\s*(\d{2})/) || String(v).match(/^(\d{1,2})(\d{2})$/);
+      const c = root._clock; if (!c) return;
+      c.classList.add('glitch'); Sfx.tone(120, .4, 'sawtooth', .08); vibrate(140);
+      await sleep(480);
+      frozen = m ? [String(+m[1]), m[2]] : [String(v).slice(0, 2), String(v).slice(2, 4)];
+      root._tick(); c.classList.remove('glitch');
+    }
+    function fire() {
+      if (fired && cfg.modo !== 'notif') return; fired = true;
+      if (cfg.modo === 'negra') ghost(); else if (cfg.modo === 'hora') freeze(); else if (view === 'lock') notif();
+    }
+    function back() { if (view === 'chat') { chatApi = null; lock(); fired = false; return true; } return false; }
+    if (cfg.modo === 'negra') aod(); else lock();
+    if (+cfg.auto > 0) autoT = setTimeout(fire, +cfg.auto * 1000);
+    return { trigger: fire, back, peek: () => value() || '—', destroy() { clearInterval(timer); clearTimeout(autoT); chatApi = null; Android.setBarExtra(''); } };
+  },
+});
+
+/* ---------------- Foto‑predicción (galería de Android) ---------------- */
+function landscape(seed, w = 240, hh = 240) {
+  const r = seeded(seed), c = document.createElement('canvas'); c.width = w; c.height = hh;
+  const g = c.getContext('2d'), hue = r() * 360, kind = Math.floor(r() * 4);
+  if (kind === 3) {
+    g.fillStyle = `hsl(${hue} 30% ${30 + r() * 40}%)`; g.fillRect(0, 0, w, hh);
+    g.fillStyle = `hsl(${hue + 150} 50% 60%)`; g.beginPath(); g.ellipse(w * (.3 + r() * .4), hh * (.4 + r() * .3), w * .22, hh * .28, r(), 0, 7); g.fill();
+    g.fillStyle = '#0003'; g.fillRect(0, hh * .78, w, hh * .22);
+  } else {
+    const sky = g.createLinearGradient(0, 0, 0, hh);
+    sky.addColorStop(0, `hsl(${hue} 60% ${kind === 1 ? 20 : 55}%)`); sky.addColorStop(1, `hsl(${hue + 30} 70% ${kind === 1 ? 45 : 80}%)`);
+    g.fillStyle = sky; g.fillRect(0, 0, w, hh);
+    g.fillStyle = `hsla(${hue + 40} 90% 85% / .9)`; g.beginPath(); g.arc(w * r(), hh * (.15 + r() * .25), 10 + r() * 18, 0, 7); g.fill();
+    for (let l = 0; l < 3; l++) {
+      g.fillStyle = `hsl(${hue + 180 + l * 10} ${25 + l * 10}% ${40 - l * 12}%)`;
+      g.beginPath(); g.moveTo(0, hh); const base = hh * (.45 + l * .15); let y = base;
+      for (let x = 0; x <= w; x += 8) { y = clamp(y + (r() - .5) * 18, base - 50, base + 30); g.lineTo(x, y); }
+      g.lineTo(w, hh); g.fill();
+    }
+  }
+  const id = g.getImageData(0, 0, w, hh), d = id.data;
+  for (let i = 0; i < d.length; i += 4) { const n = (r() - .5) * 16; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
+  g.putImageData(id, 0, 0);
+  return c.toDataURL('image/jpeg', .75);
+}
+async function predictionPhoto(entry, cfg) {
+  if (cfg.soporte === 'real' && cfg.fotoReal && cfg.quad) return warpOnPhoto(cfg.fotoReal, cfg.quad, entry, cfg.tinta || '#1d2a78');
+  const soporte = cfg.soporte === 'real' ? 'servilleta' : cfg.soporte;
+  const W = 1080, H = 1440, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d'), r = seeded(42);
+  const wood = g.createLinearGradient(0, 0, W, H); wood.addColorStop(0, '#6b4226'); wood.addColorStop(.5, '#7d4e2d'); wood.addColorStop(1, '#4f2f1a');
+  g.fillStyle = wood; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 160; i++) {
+    g.strokeStyle = `rgba(${r() < .5 ? '30,15,5' : '160,110,70'},${.05 + r() * .12})`; g.lineWidth = 1 + r() * 3;
+    g.beginPath(); const y0 = r() * H; g.moveTo(-10, y0);
+    for (let x = 0; x <= W + 20; x += 40) g.lineTo(x, y0 + Math.sin(x / 120 + i) * 8 + x * .05);
+    g.stroke();
+  }
+  // luz de ventana
+  const lg = g.createRadialGradient(W * .25, H * .15, 50, W * .25, H * .15, H * .9); lg.addColorStop(0, 'rgba(255,240,210,.22)'); lg.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = lg; g.fillRect(0, 0, W, H);
+  const PW = soporte === 'postit' ? 640 : 760, PH = soporte === 'postit' ? 640 : 820;
+  g.save(); g.translate(W / 2, H / 2 - 30); g.rotate(-.07);
+  g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = 44; g.shadowOffsetY = 20;
+  g.fillStyle = soporte === 'postit' ? '#fbe878' : soporte === 'libreta' ? '#fdfcf6' : '#f7f6f2';
+  g.fillRect(-PW / 2, -PH / 2, PW, PH); g.shadowColor = 'transparent';
+  const pg = g.createLinearGradient(-PW / 2, -PH / 2, PW / 2, PH / 2); pg.addColorStop(0, 'rgba(255,255,255,.15)'); pg.addColorStop(1, 'rgba(0,0,0,.08)');
+  g.fillStyle = pg; g.fillRect(-PW / 2, -PH / 2, PW, PH);
+  if (soporte === 'servilleta') {
+    g.strokeStyle = 'rgba(0,0,0,.07)'; g.lineWidth = 2;
+    for (let k = 0; k < 2; k++) { const m = 24 + k * 16; g.strokeRect(-PW / 2 + m, -PH / 2 + m, PW - 2 * m, PH - 2 * m); }
+    g.beginPath(); g.moveTo(0, -PH / 2); g.lineTo(0, PH / 2); g.moveTo(-PW / 2, 0); g.lineTo(PW / 2, 0); g.strokeStyle = 'rgba(0,0,0,.05)'; g.stroke();
+  } else if (soporte === 'libreta') {
+    g.strokeStyle = 'rgba(70,120,200,.35)'; g.lineWidth = 2;
+    for (let y = -PH / 2 + 100; y < PH / 2; y += 54) { g.beginPath(); g.moveTo(-PW / 2, y); g.lineTo(PW / 2, y); g.stroke(); }
+    g.strokeStyle = 'rgba(220,60,60,.5)'; g.beginPath(); g.moveTo(-PW / 2 + 90, -PH / 2); g.lineTo(-PW / 2 + 90, PH / 2); g.stroke();
+  }
+  const ink = await Hand.ink(entry, PW - 80, PH - 100, cfg.tinta || '#1d2a78');
+  g.globalCompositeOperation = 'multiply'; g.drawImage(ink, -PW / 2 + 40, -PH / 2 + 50); g.globalCompositeOperation = 'source-over';
+  g.restore();
+  g.save(); g.translate(W * .8, H * .88); g.rotate(-.9);
+  g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 14; g.shadowOffsetY = 8;
+  g.fillStyle = '#1b2f7a'; g.beginPath(); g.roundRect(-210, -14, 360, 28, 13); g.fill(); g.shadowColor = 'transparent';
+  g.fillStyle = '#c9ccd4'; g.beginPath(); g.moveTo(150, -12); g.lineTo(200, 0); g.lineTo(150, 12); g.fill();
+  g.fillStyle = '#dfe3ea'; g.fillRect(-165, -17, 90, 6);
+  g.restore();
+  const v = g.createRadialGradient(W / 2, H / 2, H * .3, W / 2, H / 2, H * .78); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.45)');
+  g.fillStyle = v; g.fillRect(0, 0, W, H);
+  const id = g.getImageData(0, 0, W, H), d = id.data;
+  for (let i = 0; i < d.length; i += 4) { const n = (Math.random() - .5) * 14; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
+  g.putImageData(id, 0, 0);
+  return c.toDataURL('image/jpeg', .9);
+}
+/* Editor de esquinas para la foto real */
+function quadEditor(cfg) {
+  const wrap = h('div', { style: 'position:relative;display:inline-block;max-width:100%;touch-action:none;margin-top:6px' });
+  const img = h('img', { src: cfg.fotoReal || null, style: 'max-width:100%;max-height:60vh;display:block;border-radius:10px' });
+  wrap.append(img);
+  cfg.quad ??= [[.2, .25], [.8, .25], [.8, .7], [.2, .7]];
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('style', 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none');
+  svg.setAttribute('viewBox', '0 0 100 100'); svg.setAttribute('preserveAspectRatio', 'none');
+  const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon'); poly.setAttribute('style', 'fill:#cba6ff33;stroke:#cba6ff;stroke-width:.6');
+  svg.append(poly); wrap.append(svg);
+  const hs = cfg.quad.map((p, i) => {
+    const d = h('div', { style: 'position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#cba6ffcc;border:2px solid #fff;display:grid;place-items:center;font:600 12px system-ui;color:#1b1226' }, ['1', '2', '3', '4'][i]);
+    d.addEventListener('pointerdown', e => { d.setPointerCapture(e.pointerId); d._drag = true; });
+    d.addEventListener('pointermove', e => { if (!d._drag) return; const b = wrap.getBoundingClientRect(); cfg.quad[i] = [clamp((e.clientX - b.left) / b.width, 0, 1), clamp((e.clientY - b.top) / b.height, 0, 1)]; draw(); });
+    d.addEventListener('pointerup', () => { d._drag = false; Store.save(); });
+    wrap.append(d); return d;
+  });
+  function draw() { cfg.quad.forEach(([x, y], i) => { hs[i].style.left = x * 100 + '%'; hs[i].style.top = y * 100 + '%'; }); poly.setAttribute('points', cfg.quad.map(([x, y]) => `${x * 100},${y * 100}`).join(' ')); }
+  draw();
+  const prev = h('img', { style: 'max-width:100%;border-radius:10px;margin-top:10px;display:none' });
+  const test = h('button', { class: 'btn ghost small', onclick: async () => { test.textContent = 'Generando…'; prev.src = await warpOnPhoto(cfg.fotoReal, cfg.quad, { type: 'text', v: Buzon.last() || 'Torre Eiffel' }, cfg.tinta || '#1d2a78'); prev.style.display = 'block'; test.textContent = 'Probar de nuevo'; } }, 'Probar con lo último del buzón');
+  return h('div', {}, wrap, h('div', { class: 'row', style: 'margin-top:8px' }, test), prev);
+}
+trick({
+  id: 'foto', cat: 'reveal', icon: '🖼️', name: 'Foto‑predicción',
+  insp: 'PhotoPrediction · Enigma · GEEmmicK',
+  desc: 'Una galería de Android con tus fotos. Entre ellas, una de hace días: tu predicción escrita a mano (con tu propia letra si quieres) sobre una servilleta… incluso sobre una foto real tuya.',
+  defaults: { fuente: 'buzon', fijo: '', dias: 5, soporte: 'servilleta', fotos: [], fotoReal: '', quad: null, tinta: '#1d2a78', lugar: '' },
+  howto: `<ol>
+    <li>Captura algo con cualquier efecto: una búsqueda, una palabra, un dibujo, una carta…</li>
+    <li>Abre la galería: «Te enseño una foto que hice hace unos días». Se puede pasar de una foto a otra deslizando, y el botón ⓘ muestra los detalles (fecha de hace días, cámara, megapíxeles…).</li>
+    <li><b>Máximo realismo:</b> haz hoy una foto con tu móvil de una servilleta o un pósit en blanco, súbela en «Foto real», marca sus 4 esquinas y la tinta se pintará con perspectiva, respetando luces y sombras.</li>
+    <li>Graba <b>Tu letra</b> (en Herramientas) y elige «Mi letra» en Ajustes: la predicción saldrá con tu caligrafía.</li>
+    <li>Sube tus propias fotos de relleno para que la galería sea tuya. <span class="kbd">2 toques abajo a la derecha</span> abre directamente la foto.</li></ol>`,
+  settings: cfg => {
+    const n = h('span', { class: 'pill' }, `${(cfg.fotos || []).length} fotos`);
+    const inp = h('input', { type: 'file', accept: 'image/*', multiple: true, onchange: async () => {
+      cfg.fotos = cfg.fotos || [];
+      for (const f of [...inp.files].slice(0, 24)) cfg.fotos.push(await shrinkImage(f, 420, .72));
+      cfg.fotos = cfg.fotos.slice(-24); Store.save(); n.textContent = `${cfg.fotos.length} fotos`;
+    } });
+    const qbox = h('div', {});
+    const drawQ = () => { qbox.innerHTML = ''; if (cfg.fotoReal) qbox.append(quadEditor(cfg)); };
+    const real = h('input', { type: 'file', accept: 'image/*', onchange: async () => { const f = real.files[0]; if (!f) return; cfg.fotoReal = await shrinkImage(f, 1600, .9); cfg.quad = null; Store.save(); drawQ(); } });
+    drawQ();
+    return [
+      ...F.fuente(cfg),
+      F.select(cfg, 'soporte', 'Dónde está escrita', [['servilleta', 'Servilleta (generada)'], ['postit', 'Pósit amarillo (generado)'], ['libreta', 'Hoja de libreta (generada)'], ['real', 'Mi foto real (abajo)']]),
+      F.wrap('Foto real de un papel en blanco', h('div', {}, real, qbox), 'Sube la foto y arrastra los puntos 1‑2‑3‑4 a las esquinas del papel (arriba‑izq, arriba‑der, abajo‑der, abajo‑izq).'),
+      F.select(cfg, 'tinta', 'Color de la tinta', [['#1d2a78', 'Bolígrafo azul'], ['#151515', 'Rotulador negro'], ['#9c1c1c', 'Bolígrafo rojo'], ['#3a3a3a', 'Lápiz']]),
+      F.num(cfg, 'dias', 'Hace cuántos días se «hizo» la foto'),
+      F.text(cfg, 'lugar', 'Ubicación en los detalles (opcional)', null, 'Madrid'),
+      F.wrap('Fotos de relleno (hasta 24)', h('div', { class: 'row' }, inp, n, h('button', { class: 'btn ghost small', onclick: () => { cfg.fotos = []; Store.save(); n.textContent = '0 fotos'; } }, 'Quitar todas')),
+        'Pon fotos tuyas reales para que la galería sea creíble. Si no subes ninguna, se generan paisajes.'),
+    ];
+  },
+  perform(st, cfg) {
+    st.append(h('style', {}, `
+      .ph{background:var(--s0);color:var(--on)}
+      .ph-tb{display:flex;align-items:center;padding:calc(var(--sbh) + 6px) 8px 6px 20px;gap:2px}
+      .ph-tb b{flex:1;font-size:22px;font-weight:400}
+      .ph-av{width:32px;height:32px;border-radius:50%;background:#c2185b;color:#fff;display:grid;place-items:center;margin:0 8px;font-weight:500}
+      .ph-sc{position:absolute;top:calc(var(--sbh) + 58px);bottom:calc(80px + env(safe-area-inset-bottom));left:0;right:0;overflow:auto}
+      .ph-s{padding:18px 16px 8px;font-size:15px;font-weight:500}
+      .ph-g{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+      .ph-g img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:var(--s3)}
+      .ph-nav{position:absolute;left:0;right:0;bottom:0;height:calc(80px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--s2);display:flex;justify-content:space-around;align-items:center}
+      .ph-nav div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:500;color:var(--onv)}
+      .ph-nav i{width:64px;height:32px;border-radius:16px;display:grid;place-items:center}.ph-nav .on i{background:var(--sc);color:var(--onsc)}.ph-nav .on{color:var(--on)}
+      .ph-v{position:absolute;inset:0;background:#000;color:#fff;z-index:20;animation:fadein .2s;overflow:hidden;touch-action:none}
+      .ph-v .im{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:transform .25s}
+      .ph-v .im img{max-width:100%;max-height:100%}
+      .ph-v .top,.ph-v .bot{position:absolute;left:0;right:0;display:flex;align-items:center;transition:opacity .2s;z-index:2}
+      .ph-v .top{top:0;padding:var(--sbh) 4px 0;background:linear-gradient(#0008,#0000)}.ph-v .top .sp{flex:1}
+      .ph-v .bot{bottom:0;justify-content:space-around;padding:10px 0 calc(env(safe-area-inset-bottom) + 34px);background:linear-gradient(#0000,#0008)}
+      .ph-v.clean .top,.ph-v.clean .bot{opacity:0;pointer-events:none}
+      .ph-info{position:absolute;left:0;right:0;bottom:0;background:var(--s1);color:var(--on);border-radius:28px 28px 0 0;padding:14px 22px calc(env(safe-area-inset-bottom) + 34px);z-index:3;animation:slideup .25s cubic-bezier(.2,.9,.3,1)}
+      .ph-info .gr{width:32px;height:4px;border-radius:2px;background:var(--olv);margin:0 auto 14px}
+      .ph-info h3{margin:0 0 14px;font-weight:400;font-size:18px}
+      .ph-info .r{display:flex;gap:18px;align-items:flex-start;margin:14px 0;font-size:15px}.ph-info .r small{display:block;color:var(--onv);font-size:13px;margin-top:2px}
+    `));
+    Stage.bar(Android.theme(st));
+    const root = h('div', { class: 'fill ph' }); st.append(root);
+    const days = Math.max(1, +cfg.dias || 5), pd = agoDate(days, 22, 47);
+    const fmtD = d => { const days2 = Math.floor((Date.now() - d) / 864e5); return days2 < 1 ? 'Hoy' : days2 < 2 ? 'Ayer' : `${DIA3(d.getDay())}, ${d.getDate()} ${MES3(d.getMonth())}`; };
+    const user = cfg.fotos && cfg.fotos.length ? cfg.fotos : null;
+    let pi = 0;
+    const nextThumb = () => user ? user[pi++ % user.length] : landscape(1000 + pi++ * 7);
+    let photos = [], viewer = null;
+    function viewerOpen(i) {
+      let idx = i;
+      const im = h('div', { class: 'im' }), v = h('div', { class: 'ph-v' });
+      const show = (dir = 0) => {
+        const p = photos[idx]; im.innerHTML = ''; im.append(h('img', { src: p.full || p.src }));
+        if (dir) im.animate([{ transform: `translateX(${dir * 40}%)`, opacity: .3 }, { transform: 'none', opacity: 1 }], { duration: 220, easing: 'ease-out' });
+      };
+      const info = () => {
+        const p = photos[idx], d = p.d;
+        const sheet = h('div', { class: 'ph-info', onclick: e => e.stopPropagation() }, h('div', { class: 'gr' }), h('h3', {}, 'Detalles'),
+          h('div', { class: 'r' }, ic('history', 22, 'var(--onv)'), h('div', {}, `${DIA3(d.getDay())}, ${d.getDate()} ${MES3(d.getMonth())} ${d.getFullYear()} · ${d.getHours()}:${pad2(d.getMinutes())}`, h('small', {}, 'GMT+01:00'))),
+          h('div', { class: 'r' }, ic('image', 22, 'var(--onv)'), h('div', {}, `IMG_${d.getFullYear()}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}_${pad2(d.getHours())}${pad2(d.getMinutes())}${pad2(d.getSeconds() || 12)}.jpg`, h('small', {}, '12,5 MP · 3072 × 4080 · 3,1 MB'))),
+          h('div', { class: 'r' }, ic('camera', 22, 'var(--onv)'), h('div', {}, 'Cámara trasera', h('small', {}, 'f/1,7 · 1/50 · 6,81 mm · ISO 640'))),
+          cfg.lugar ? h('div', { class: 'r' }, ic('home', 22, 'var(--onv)'), h('div', {}, cfg.lugar)) : null,
+          h('div', { class: 'r' }, ic('cloud', 22, 'var(--onv)'), h('div', {}, 'Copia de seguridad completada')));
+        v.append(sheet); v._sheet = sheet;
+      };
+      v.append(im, h('div', { class: 'top' }, h('button', { class: 'm-ib', onclick: e => { e.stopPropagation(); close(); } }, ic('back', 24, '#fff')), h('span', { class: 'sp' }),
+        h('button', { class: 'm-ib' }, ic('star', 24, '#fff')), h('button', { class: 'm-ib', onclick: e => { e.stopPropagation(); info(); } }, ic('more', 24, '#fff'))),
+        h('div', { class: 'bot' }, ['share', 'edit', 'search', 'del'].map(n => h('button', { class: 'm-ib', onclick: e => { e.stopPropagation(); if (n === 'del') vibrate(10); } }, ic(n, 24, '#fff')))));
+      let x0 = null, y0 = null, moved = false;
+      v.addEventListener('pointerdown', e => { x0 = e.clientX; y0 = e.clientY; moved = false; });
+      v.addEventListener('pointermove', e => { if (x0 == null || v._sheet) return; const dx = e.clientX - x0; if (Math.abs(dx) > 8) moved = true; im.style.transform = `translateX(${dx}px)`; });
+      v.addEventListener('pointerup', e => {
+        if (x0 == null) return; const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null; im.style.transform = '';
+        if (v._sheet) { if (!e.target.closest('.ph-info')) { v._sheet.remove(); v._sheet = null; } return; }
+        if (dy < -80 && Math.abs(dx) < 60) { info(); return; }
+        if (dx < -60 && idx < photos.length - 1) { idx++; show(1); } else if (dx > 60 && idx > 0) { idx--; show(-1); }
+        else if (!moved) v.classList.toggle('clean');
+      });
+      root.append(v); Stage.bar(true); show();
+      const close = () => { v.remove(); viewer = null; Stage.bar(Android.isDark()); };
+      viewer = { close, sheet: () => v._sheet, closeSheet() { v._sheet.remove(); v._sheet = null; } };
+    }
+    async function build() {
+      root.innerHTML = '';
+      root.append(h('div', { class: 'ph-tb' }, h('b', {}, 'Fotos'), h('button', { class: 'm-ib' }, ic('add')), h('div', { class: 'ph-av' }, 'M')),
+        h('div', { class: 'center', style: 'padding-top:30vh' }, h('div', { class: 'spinner' })));
+      const e = cfg.fuente === 'fijo' ? { type: 'text', v: cfg.fijo } : (Buzon.lastEntry() || { type: 'text', v: cfg.fijo });
+      const pred = await predictionPhoto(e, cfg);
+      const predThumb = await shrinkImage(pred, 360, .78);
+      root.lastChild.remove();
+      photos = [];
+      const groups = [[new Date(), 3], [agoDate(1, 18, 20), 6], [pd, 5], [agoDate(days + 2, 13, 5), 7], [agoDate(days + 9, 11, 40), 12]];
+      const sc = h('div', { class: 'ph-sc' });
+      groups.forEach(([d, n], gi) => {
+        const grid = h('div', { class: 'ph-g' });
+        for (let k = 0; k < n; k++) {
+          const isPred = gi === 2 && k === 1;
+          const p = isPred ? { src: predThumb, full: pred, d: pd } : { src: nextThumb(), d: new Date(d.getTime() - k * 7 * 6e4) };
+          const i = photos.push(p) - 1;
+          grid.append(h('img', { src: p.src, loading: 'lazy', onclick: () => viewerOpen(i) }));
+        }
+        sc.append(h('div', { class: 'ph-s' }, fmtD(d)), grid);
+      });
+      root.append(sc, h('div', { class: 'ph-nav' }, h('div', { class: 'on' }, h('i', {}, ic('image', 22)), 'Fotos'), h('div', {}, h('i', {}, ic('library', 22)), 'Colecciones'), h('div', {}, h('i', {}, ic('search', 22)), 'Buscar')));
+    }
+    build();
+    return {
+      trigger() { const i = photos.findIndex(p => p.full); if (i >= 0) viewerOpen(i); },
+      back() { if (viewer) { if (viewer.sheet()) { viewer.closeSheet(); return true; } viewer.close(); return true; } return false; },
+    };
+  },
+});
+
+/* =========================================================
+   HERRAMIENTAS + INTERFAZ
+   ========================================================= */
+
+/* ---------------- Receptor remoto ---------------- */
+trick({
+  id: 'receptor', cat: 'tool', icon: '📡', name: 'Dos móviles',
+  insp: 'Mejora: el «reloj inteligente» de AnyWeb, Inject o Steno, en cualquier móvil',
+  desc: 'Lo que el espectador escribe en un móvil te llega al instante a otro (el tuyo, en el bolsillo o sobre la mesa), disfrazado de reloj.',
+  defaults: { topic: '', aspecto: 'reloj', guardar: true },
+  howto: `<ol>
+    <li>En el móvil que usará el espectador: activa <b>«Enviar lo capturado»</b> abajo y apunta el código.</li>
+    <li>En tu móvil: abre Arcana → Dos móviles, escribe el mismo código en «Recibir» y pulsa <b>Actuar</b>.</li>
+    <li>Cada captura vibra en tu móvil y aparece pequeña bajo el reloj. Si activas «guardar en mi buzón», tu móvil puede hacer la revelación (Notas, Foto‑predicción, Pantalla de bloqueo…) sin tocar el del espectador.</li>
+    <li>Necesita Internet en ambos. Los mensajes pasan por <b>ntfy.sh</b>, un servicio público: el código aleatorio hace que nadie más los vea, pero no envíes datos sensibles.</li></ol>`,
+  settings(cfg) {
+    const R = Store.data.remote;
+    const code = h('input', { value: R.topic || '', readonly: true });
+    const sendT = h('input', { type: 'checkbox' }); sendT.checked = !!R.send;
+    sendT.onchange = () => { if (!R.topic) { R.topic = Remote.newTopic(); code.value = R.topic; } R.send = sendT.checked; Store.save(); };
+    return [
+      h('h3', { style: 'margin:22px 0 0' }, '1 · Enviar desde este móvil'),
+      F.wrap(null, h('label', { class: 'switch' }, h('span', {}, 'Enviar lo capturado a otro móvil'), sendT)),
+      F.wrap('Código de este móvil', h('div', { class: 'row', style: 'flex-wrap:nowrap' }, code,
+        h('button', { class: 'btn ghost small', onclick: () => { R.topic = Remote.newTopic(); code.value = R.topic; Store.save(); } }, 'Nuevo'),
+        h('button', { class: 'btn ghost small', onclick: () => navigator.clipboard && navigator.clipboard.writeText(code.value).then(() => toast('Copiado')) }, 'Copiar'))),
+      h('button', { class: 'btn ghost small', onclick: () => Remote.sendRaw('Prueba ' + new Date().toLocaleTimeString('es-ES')).then(() => toast('Enviado'), () => toast('Sin código o sin conexión')) }, 'Enviar mensaje de prueba'),
+      h('h3', { style: 'margin:28px 0 0' }, '2 · Recibir en este móvil'),
+      F.text(cfg, 'topic', 'Código del otro móvil', null, 'arcana-…'),
+      F.select(cfg, 'aspecto', 'Aspecto al recibir', [['reloj', 'Reloj de pantalla apagada (discreto)'], ['clara', 'Letra grande con historial']]),
+      F.toggle(cfg, 'guardar', 'Guardar lo recibido en el buzón de este móvil'),
+    ];
+  },
+  perform(st, cfg) {
+    const topic = String(cfg.topic || '').trim();
+    const root = h('div', { class: 'fill', style: 'background:#000;color:#fff;font-family:system-ui,sans-serif' }); st.append(root);
+    if (!topic) { root.append(h('div', { class: 'fill center', style: 'padding:30px;text-align:center;opacity:.7' }, 'Escribe el código del otro móvil en la configuración.')); return {}; }
+    const state = h('div', { style: 'position:absolute;bottom:calc(env(safe-area-inset-bottom) + 18px);width:100%;text-align:center;font-size:11px;opacity:.3' }, 'conectando…');
+    let onMsg;
+    if (cfg.aspecto === 'clara') {
+      const big = h('div', { style: 'font-size:min(12vw,56px);font-weight:700;text-align:center;padding:calc(var(--sbh) + 80px) 20px 20px;word-break:break-word' }, '…');
+      const hist = h('div', { style: 'padding:0 20px;opacity:.6;font-size:15px;line-height:1.8' });
+      root.append(big, hist, state);
+      onMsg = m => { big.textContent = m.v; hist.prepend(h('div', {}, `${new Date().toLocaleTimeString('es-ES')} · ${m.src || ''} · ${m.v}`)); };
+    } else {
+      const time = h('div', { style: 'font-size:min(22vw,96px);font-weight:200;color:#9ab' }), date = h('div', { style: 'color:#789;font-size:16px;margin-top:4px' });
+      const msg = h('div', { style: 'color:#566;font-size:14px;margin-top:22px;max-width:80vw;text-align:center;min-height:20px' });
+      root.append(h('div', { class: 'fill center' }, time, date, msg), state);
+      const tick = () => { const d = new Date(); time.textContent = `${d.getHours()}:${pad2(d.getMinutes())}`; date.textContent = `${DIAS[d.getDay()]}, ${d.getDate()} ${MESES[d.getMonth()].slice(0, 3)}.`; };
+      tick(); const ti = setInterval(tick, 5000); root._ti = ti;
+      onMsg = m => { msg.textContent = m.v; };
+    }
+    if (cfg.aspecto !== 'clara') { const sb = $('.sb', st), np = $('.navpill', st); sb && (sb.style.visibility = 'hidden'); np && (np.style.visibility = 'hidden'); }
+    Remote.listen(topic, m => {
+      vibrate((Store.data.settings.vibraCode && Peek.vibraPattern(String(m.v))) || [80, 60, 80]); onMsg(m);
+      if (cfg.guardar && m.v !== '[dibujo]') Buzon.add(m.v, 'Remoto · ' + (m.src || ''), { noRemote: true, silent: true });
+    }, s => { state.textContent = s; });
+    return { destroy() { Remote.stop(); clearInterval(root._ti); } };
+  },
+});
+
+/* ---------------- Buzón ---------------- */
+trick({
+  id: 'buzon', cat: 'tool', icon: '📥', name: 'Buzón',
+  insp: 'Todo lo capturado en secreto',
+  desc: 'Aquí queda todo lo que los espectadores escriben, buscan, tocan o dibujan. Las revelaciones usan lo último.',
+  page(el) {
+    const list = h('div', { class: 'list' });
+    const manual = h('input', { placeholder: 'Añadir a mano (p. ej. lo que te han dicho en voz baja)', enterkeyhint: 'done' });
+    const addManual = () => { if (manual.value.trim()) { Buzon.add(manual.value, 'Manual', { noRemote: true, silent: true }); manual.value = ''; draw(); } };
+    manual.addEventListener('keydown', e => { if (e.key === 'Enter') addManual(); });
+    function draw() {
+      list.innerHTML = '';
+      const b = Store.data.buzon;
+      if (!b.length) list.append(h('div', { class: 'note' }, 'Vacío. Haz un efecto de lectura secreta y aparecerá aquí.'));
+      b.forEach((e, i) => list.append(h('div', { class: 'item' },
+        e.type === 'image' ? h('img', { src: e.v }) : null,
+        h('div', { style: 'flex:1;min-width:0' }, e.type === 'image' ? h('div', { class: 'v' }, 'Dibujo') : h('div', { class: 'v' }, e.v),
+          h('div', { class: 'm' }, `${e.src} · ${new Date(e.t).toLocaleString('es-ES', { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' })}`)),
+        i > 0 ? h('button', { class: 'btn ghost small', title: 'Usar este', onclick: () => { b.splice(i, 1); b.unshift({ ...e, t: Date.now(), key: null }); Store.save(); draw(); } }, '↑') : h('span', { class: 'pill' }, 'en uso'),
+        h('button', { class: 'btn ghost small', onclick: () => { b.splice(i, 1); Store.save(); draw(); } }, '✕'))));
+    }
+    el.append(
+      h('div', { class: 'note' }, 'La entrada de arriba («en uso») es la que revelan Notas, Pantalla de bloqueo, Foto‑predicción, Calculadora o Carta cuando eligen «buzón». Pulsa ↑ para subir otra.'),
+      h('div', { class: 'row', style: 'margin-top:12px;flex-wrap:nowrap' }, manual, h('button', { class: 'btn small', onclick: addManual }, 'Añadir')),
+      list,
+      h('button', { class: 'btn ghost', onclick: () => { if (confirm('¿Vaciar el buzón?')) { Buzon.clear(); draw(); } } }, 'Vaciar buzón'));
+    draw();
+    const f = () => draw(); Buzon.listeners.add(f);
+    return () => Buzon.listeners.delete(f);
+  },
+});
+
+/* ---------------- Escuela ---------------- */
+trick({
+  id: 'escuela', cat: 'tool', icon: '🎓', name: 'Escuela y rutinas',
+  insp: 'Magic Tricks · MAGIC KIT Pro',
+  desc: 'Rutinas completas que combinan los efectos, consejos de presentación y un juego clásico de adivinación interactivo.',
+  page(el) {
+    const R = [
+      ['La búsqueda imposible', 'Buscador → Foto‑predicción', 'Enseña la galería al principio sin entrar en ella («luego te enseño algo»). El espectador busca lo que quiera y ve resultados reales. Recupera el móvil, abre Foto‑predicción y deja que él mismo encuentre la servilleta fechada hace días.'],
+      ['El médium al teléfono', 'Carta pensada · llamada', 'Que nombren una carta mientras mezclas en la pantalla (dos toques). Deja el móvil en la mesa. «Conozco a alguien que nunca falla». Pasado un rato suena una llamada; que conteste el espectador con el altavoz: la voz dice su carta.'],
+      ['El número de este momento', 'Calculadora · fecha y hora', 'Tres personas suman números de cuatro cifras; tú añades «uno más para complicarlo». El total es la fecha y la hora exacta de dentro de un minuto. Haz que miren su reloj cuando cambie el minuto.'],
+      ['Mensaje de un desconocido', 'Cuadrícula → Pantalla de bloqueo', 'Que elijan un animal en secreto. Bloquea tu móvil y entrégaselo. Al disparar, llega un mensaje de un número desconocido que nombra su animal. Abre el chat delante de ellos.'],
+      ['Dibujo en el cristal', 'Dibujo → Pantalla apagada', 'Que dibujen algo y lo borren. Pon la pantalla «apagada» y que la sostengan cerca de su boca y echen vaho: el dibujo aparece poco a poco como si estuviera escrito en el cristal.'],
+      ['Dos móviles, una mente', 'Buscador + Dos móviles + Notas', 'El espectador busca en tu móvil A mientras tú estás de espaldas con el móvil B. Lo recibes al instante y, en tu propio móvil, abres Notas: la predicción de hace tres días coincide.'],
+    ];
+    const tips = ['Nunca anuncies lo que va a pasar: si no saben qué esperar, no saben qué vigilar.', 'Da tiempo entre el momento secreto (la captura) y la revelación: cuanto más lejos, más imposible parece.',
+      'Usa el móvil con naturalidad, sin mirar la pantalla más de lo necesario.', 'Ensaya los gestos secretos hasta hacerlos sin mirar. Configura todo antes de empezar.',
+      'Activa el modo avión salvo en los efectos que necesitan Internet: así no te llegan notificaciones reales en mitad del efecto.', 'Para que la app ocupe toda la pantalla, añádela a la pantalla de inicio desde el menú del navegador.'];
+    el.append(h('h3', {}, 'Rutinas'), ...R.map(([t, s, d]) => h('details', { class: 'note', style: 'margin:8px 0' }, h('summary', {}, t), h('div', { class: 'pill', style: 'display:inline-block;margin:8px 0' }, s), h('div', {}, d))),
+      h('h3', { style: 'margin-top:26px' }, 'Consejos'), h('div', { class: 'note' }, h('ul', { style: 'margin:0;padding-left:18px' }, tips.map(t => h('li', {}, t)))),
+      h('h3', { style: 'margin-top:26px' }, 'Juego: el número pensado (1–63)'), binary());
+    function binary() {
+      const box = h('div', { class: 'note' });
+      let i = 0, total = 0;
+      function step() {
+        box.innerHTML = '';
+        if (i === 0) {
+          box.append(h('p', {}, 'Que alguien piense un número del 1 al 63. Le enseñarás 6 tarjetas y solo dirá si su número está o no.'), h('button', { class: 'btn', onclick: () => { i = 1; total = 0; step(); } }, 'Empezar'));
+          return;
+        }
+        if (i > 6) {
+          box.append(h('div', { style: 'font-size:56px;text-align:center;color:var(--gold);font-family:Georgia' }, total || '¿?'),
+            h('p', {}, total ? 'Su número. Truco: sumas el primer número de cada tarjeta en la que dice «sí».' : 'No dijo «sí» en ninguna: ¡el número debía estar entre 1 y 63!'),
+            h('button', { class: 'btn ghost', onclick: () => { i = 0; step(); } }, 'Otra vez'));
+          return;
+        }
+        const bit = 1 << (i - 1), nums = []; for (let n = 1; n < 64; n++) if (n & bit) nums.push(n);
+        box.append(h('div', { style: 'margin-bottom:8px' }, `Tarjeta ${i} de 6 · ¿Está tu número?`),
+          h('div', { style: 'display:grid;grid-template-columns:repeat(8,1fr);gap:4px;font-variant-numeric:tabular-nums;text-align:center;color:var(--ink)' }, nums.map(n => h('span', {}, n))),
+          h('div', { class: 'row', style: 'margin-top:12px' }, h('button', { class: 'btn', onclick: () => { total += bit; i++; step(); } }, 'Sí'), h('button', { class: 'btn ghost', onclick: () => { i++; step(); } }, 'No')));
+      }
+      step(); return box;
+    }
+  },
+});
+
+/* ---------------- Tu letra ---------------- */
+const GLYPHS_LOW = [...'abcdefghijklmnñopqrstuvwxyz0123456789', '?', '!', '.', ','];
+const GLYPHS_UP = [...'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'];
+trick({
+  id: 'letra', cat: 'tool', icon: '✍️', name: 'Tu letra',
+  insp: 'Mejora: las predicciones salen con tu propia caligrafía',
+  desc: 'Escribe cada letra una vez con el dedo (o con un lápiz táctil). Foto‑predicción y la pantalla en reposo escribirán las predicciones con tu letra.',
+  page(el) {
+    const G = Store.data.glyphs;
+    let set = GLYPHS_LOW, i = 0, strokes = [], cur = null;
+    const S = 300, cv = h('canvas', { width: S * 2, height: S * 2, style: 'width:min(82vw,330px);aspect-ratio:1;background:#fbfaf6;border-radius:16px;touch-action:none;display:block;margin:10px auto' });
+    const g = cv.getContext('2d'); g.scale(2, 2);
+    const label = h('div', { style: 'text-align:center;font-size:15px;color:var(--mut)' });
+    const big = h('div', { style: 'text-align:center;font-size:44px;font-family:Georgia,serif;color:var(--gold);line-height:1' });
+    function guides() {
+      g.clearRect(0, 0, S, S); g.lineWidth = 1;
+      [[.15, '#0001'], [.45, '#3a7bd533'], [.75, '#d9534f66'], [.95, '#0001']].forEach(([y, c]) => { g.strokeStyle = c; g.setLineDash(y === .75 ? [] : [6, 6]); g.beginPath(); g.moveTo(0, y * S); g.lineTo(S, y * S); g.stroke(); });
+      g.setLineDash([]); g.strokeStyle = '#1d2a78'; g.lineWidth = 6; g.lineCap = g.lineJoin = 'round';
+      strokes.forEach(s => { g.beginPath(); s.forEach(([x, y], k) => k ? g.lineTo(x * S, y * S) : g.moveTo(x * S, y * S)); if (s.length === 1) g.lineTo(s[0][0] * S + .5, s[0][1] * S); g.stroke(); });
+    }
+    function load() {
+      const ch = set[i], gl = G[ch];
+      strokes = gl ? gl.s.map(s => s.map(([x, y]) => [x + (gl.x0 || .25), y])) : [];
+      big.textContent = ch; label.textContent = `${i + 1} de ${set.length} · ${Object.keys(G).length} guardadas`;
+      guides();
+    }
+    function save() {
+      const ch = set[i];
+      if (!strokes.length) { delete G[ch]; Store.save(); return; }
+      let x0 = 1, x1 = 0, y0 = 1;
+      strokes.forEach(s => s.forEach(([x, y]) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); }));
+      const r3 = v => Math.round(v * 1000) / 1000;
+      G[ch] = { w: r3(Math.max(.08, x1 - x0)), top: r3(y0), x0: r3(x0), s: strokes.map(s => s.map(([x, y]) => [r3(x - x0), r3(y)])) };
+      Store.save(); preview();
+    }
+    const pt = e => { const b = cv.getBoundingClientRect(); return [clamp((e.clientX - b.left) / b.width, 0, 1), clamp((e.clientY - b.top) / b.height, 0, 1)]; };
+    cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); cur = [pt(e)]; strokes.push(cur); guides(); });
+    cv.addEventListener('pointermove', e => { if (!cur) return; const p = pt(e), l = cur[cur.length - 1]; if (Math.hypot(p[0] - l[0], p[1] - l[1]) > .006) { cur.push(p); guides(); } });
+    cv.addEventListener('pointerup', () => { cur = null; });
+    const prevCv = h('canvas', { width: 900, height: 260, style: 'width:100%;background:#fbfaf6;border-radius:12px;margin-top:8px' });
+    const sample = h('input', { value: 'Torre Eiffel · 7 de corazones', placeholder: 'Texto de prueba', oninput: () => preview() });
+    function preview() {
+      const pg = prevCv.getContext('2d'); pg.clearRect(0, 0, 900, 260);
+      const old = Store.data.settings.letra; Store.data.settings.letra = 'mia';
+      if (Object.keys(G).length >= 1) {
+        let size = 150; while (Hand.measure(pg, sample.value, size) > 860 && size > 40) size -= 8;
+        Hand.draw(pg, sample.value, 20, 170, size, '#1d2a78', seeded(3));
+      }
+      Store.data.settings.letra = old;
+    }
+    const step = d => { save(); i = (i + d + set.length) % set.length; load(); };
+    const modeSel = h('select', { onchange: () => { save(); set = modeSel.value === 'up' ? GLYPHS_UP : GLYPHS_LOW; i = 0; load(); } },
+      h('option', { value: 'low' }, 'Minúsculas, números y signos (recomendado)'), h('option', { value: 'up' }, 'Mayúsculas (opcional)'));
+    el.append(
+      h('div', { class: 'note' }, 'Escribe la letra grande, apoyada en la línea roja (renglón). La línea azul marca la altura de las minúsculas. Con las minúsculas basta: las mayúsculas que falten se dibujan como minúsculas más grandes, y las tildes y la ñ se añaden solas.'),
+      F.wrap('Juego de caracteres', modeSel),
+      big, cv, label,
+      h('div', { class: 'row', style: 'justify-content:center;margin-top:8px' },
+        h('button', { class: 'btn ghost small', onclick: () => step(-1) }, '‹ Anterior'),
+        h('button', { class: 'btn ghost small', onclick: () => { strokes = []; guides(); } }, 'Borrar'),
+        h('button', { class: 'btn small', onclick: () => step(1) }, 'Guardar y siguiente ›')),
+      h('h3', { style: 'margin-top:26px' }, 'Vista previa'), sample, prevCv,
+      h('div', { class: 'row', style: 'margin-top:12px' },
+        h('button', { class: 'btn', onclick: () => { save(); if (Object.keys(G).length < 8) { toast('Escribe al menos 8 letras'); return; } Store.data.settings.letra = 'mia'; Store.save(); toast('Las predicciones usarán tu letra'); } }, 'Usar mi letra'),
+        h('button', { class: 'btn ghost', onclick: () => { if (confirm('¿Borrar todas tus letras?')) { for (const k in G) delete G[k]; if (Store.data.settings.letra === 'mia') Store.data.settings.letra = 'caveat'; Store.save(); load(); preview(); } } }, 'Borrar mi letra')));
+    load(); preview();
+    return () => save();
+  },
+});
+
+/* ---------------- Ajustes ---------------- */
+const SETTINGS_PAGE = {
+  id: 'ajustes', icon: '⚙️', name: 'Ajustes',
+  page(el) {
+    const S = Store.data.settings;
+    const sw = h('div', { class: 'row', style: 'margin-top:8px' });
+    const drawSw = () => {
+      sw.innerHTML = '';
+      const p = Android.palette(!!S.oscuro);
+      [['--s0', 'Fondo'], ['--s2', 'Superficie'], ['--sc', 'Secundario'], ['--pc', 'Contenedor'], ['--p', 'Principal']].forEach(([k, l]) =>
+        sw.append(h('div', { style: 'text-align:center;font-size:11px;color:var(--mut)' }, h('div', { style: `width:46px;height:46px;border-radius:14px;background:${p[k]};border:1px solid #fff2;margin-bottom:4px` }), l)));
+    };
+    const hue = h('input', { type: 'range', min: 0, max: 359, value: S.hue, style: 'padding:0;height:36px;background:linear-gradient(90deg,hsl(0 70% 60%),hsl(60 70% 60%),hsl(120 70% 60%),hsl(180 70% 60%),hsl(240 70% 60%),hsl(300 70% 60%),hsl(359 70% 60%))', oninput: () => { S.hue = +hue.value; Store.save(); drawSw(); } });
+    const handCv = h('canvas', { width: 900, height: 200, style: 'width:100%;background:#fbfaf6;border-radius:12px;margin-top:8px' });
+    const drawHand = async () => { await Hand.ready(); const g = handCv.getContext('2d'); g.clearRect(0, 0, 900, 200); Hand.draw(g, 'Sabía que dirías esto', 24, 130, 140, '#1d2a78', seeded(5)); };
+    const handSel = F.select(S, 'letra', 'Letra de las predicciones manuscritas', [['caveat', 'Bolígrafo suelto'], ['kalam', 'Letra redonda'], ['indie', 'Letra juvenil'], ['shadows', 'Rotulador fino'], ['nanum', 'Trazo rápido'], ['mia', 'Mi letra (Herramientas → Tu letra)']]);
+    handSel.addEventListener('cfgchange', drawHand);
+    const modo = F.toggle(S, 'oscuro', 'Tema oscuro (como tu móvil)'); modo.addEventListener('cfgchange', drawSw);
+    const inst = h('button', { class: 'btn', style: 'display:none', onclick: async () => { if (window._bip) { window._bip.prompt(); window._bip = null; inst.style.display = 'none'; } } }, 'Instalar Arcana en este móvil');
+    if (window._bip) inst.style.display = '';
+    const startOpts = [['', 'El menú de Arcana'], ...TRICKS.filter(t => t.perform).map(t => [t.id, `${t.icon} ${t.name}`])];
+    el.append(
+      h('h3', {}, 'Tu móvil Android'),
+      h('div', { class: 'note' }, 'Haz que las apps falsas sean idénticas a las de tu teléfono: mismo tema claro u oscuro y mismo color del sistema (mira el color de tus ajustes rápidos o del fondo de las apps de Google).'),
+      modo,
+      F.wrap('Color del sistema (Material You)', h('div', {}, hue, sw)),
+      F.select(S, 'barra', 'Barra de estado simulada', [['auto', 'Automática (solo en pantalla completa)'], ['siempre', 'Siempre'], ['nunca', 'Nunca']], 'En pantalla completa Android oculta su barra real; Arcana dibuja una idéntica con la hora y tu nivel de batería real.'),
+      F.text(S, 'operador', 'Operador en la barra (opcional)', null, 'Movistar'),
+      F.toggle(S, 'bateriaPct', 'Mostrar porcentaje de batería'),
+      h('h3', { style: 'margin-top:26px' }, 'Letra manuscrita'), handSel, handCv,
+      h('h3', { style: 'margin-top:26px' }, 'Actuación'),
+      F.toggle(S, 'vibraCode', 'Vibración codificada al hacer el vistazo', 'Lee sin mirar la pantalla. <b>Carta:</b> pulsos cortos = valor (A=1 … K=13), pausa, pulsos largos = palo (♠1 ♥2 ♣3 ♦4). <b>Números:</b> cada cifra en pulsos cortos (el 0 es un pulso largo). Empieza siempre con una vibración de aviso.'),
+      F.select(S, 'inicio', 'Al abrir la app, ir directamente a', startOpts, 'Así, al abrir Arcana delante de alguien aparece directamente la app falsa (por ejemplo, Notas). Sal manteniendo la esquina superior izquierda.'),
+      F.toggle(S, 'fullscreen', 'Pantalla completa al actuar'),
+      F.toggle(S, 'wake', 'Mantener la pantalla encendida al actuar'),
+      F.num(S, 'peekMs', 'Duración del vistazo secreto (milisegundos)'),
+      h('h3', { style: 'margin-top:26px' }, 'Gestos secretos (en cualquier efecto)'),
+      gestureNote(),
+      h('h3', { style: 'margin-top:26px' }, 'Instalar como app'),
+      inst,
+      h('div', { class: 'note', style: 'margin-top:8px' }, 'En Chrome para Android: menú ⋮ → «Añadir a pantalla de inicio» o «Instalar aplicación». Se abre a pantalla completa, sin barra del navegador, funciona sin conexión y, si mantienes pulsado su icono, ofrece accesos directos a Notas, Calculadora, Galería y Pantalla de bloqueo.'),
+      h('h3', { style: 'margin-top:26px' }, 'Copia de seguridad'),
+      h('div', { class: 'row' },
+        h('button', { class: 'btn ghost small', onclick: () => {
+          const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify({ cfg: Store.data.cfg, settings: Store.data.settings, glyphs: Store.data.glyphs })], { type: 'application/json' })), download: 'arcana-config.json' });
+          a.click();
+        } }, 'Exportar configuración'),
+        (() => { const i = h('input', { type: 'file', accept: '.json', style: 'display:none', onchange: async () => {
+          try { const j = JSON.parse(await i.files[0].text()); Object.assign(Store.data.cfg, j.cfg || {}); Object.assign(Store.data.settings, j.settings || {}); Object.assign(Store.data.glyphs, j.glyphs || {}); Store.save(); toast('Configuración importada'); } catch (_) { toast('Archivo no válido'); }
+        } }); return h('span', {}, i, h('button', { class: 'btn ghost small', onclick: () => i.click() }, 'Importar')); })()),
+      h('h3', { style: 'margin-top:26px' }, 'Borrar todo'),
+      h('button', { class: 'btn ghost', onclick: () => { if (confirm('Se borrarán el buzón, tu letra y toda la configuración. ¿Seguro?')) { localStorage.removeItem(Store.key); Store.load(); UI.render({ view: 'hub' }); toast('Borrado'); } } }, 'Restablecer Arcana'));
+    drawSw(); drawHand();
+  },
+};
+function gestureNote() {
+  return h('div', { class: 'note', html: `
+    <b>Salir:</b> mantén pulsada la esquina <b>superior izquierda</b> 1,2 s.<br>
+    <b>Vistazo:</b> <b>3 toques</b> en la esquina <b>superior derecha</b> → lo último del buzón aparece arriba, diminuto y tenue (y vibra en código si lo activas).<br>
+    <b>Disparar:</b> <b>2 toques</b> en la esquina <b>inferior derecha</b> → lanza la revelación del efecto.<br>
+    <b>Atrás de Android:</b> funciona dentro de la app falsa (cierra la nota, la foto, el chat…) pero nunca saca del efecto.` });
+}
+
+/* ---------------- Interfaz principal ---------------- */
+const UI = {
+  cleanup: null,
+  render(r = { view: 'hub' }) {
+    if (this.cleanup) { this.cleanup(); this.cleanup = null; }
+    const app = $('#app'); app.innerHTML = ''; window.scrollTo(0, 0);
+    if (r.view === 'hub') return this.hub(app);
+    const t = r.id === 'ajustes' ? SETTINGS_PAGE : byId(r.id);
+    if (!t) return this.hub(app);
+    const page = h('div', { class: 'page' });
+    app.append(h('div', { class: 'top' }, h('button', { class: 'iconbtn', onclick: () => this.render() }, '‹'),
+      h('div', { class: 'brand', style: 'font-size:20px' }, t.icon + ' ' + t.name)), page);
+    if (t.insp) page.append(h('div', { class: 'insp-line' }, t.insp.startsWith('Mejora') || t.cat === 'tool' ? t.insp : 'Inspirado en: ' + t.insp));
+    if (t.desc) page.append(h('p', { class: 'lead' }, t.desc));
+    if (t.page) { this.cleanup = t.page(page) || null; return; }
+    const cfg = Store.cfg(t.id, t.defaults || {});
+    const seen = (Store.data.seen ??= {});
+    if (t.howto) page.append(h('details', { class: 'note', open: !seen[t.id] }, h('summary', {}, 'Cómo se hace'), h('div', { html: t.howto })));
+    seen[t.id] = 1; Store.save();
+    page.append(h('h3', { style: 'margin:22px 0 0' }, 'Configuración'), ...[].concat(t.settings ? t.settings(cfg) : []));
+    page.append(h('details', { class: 'note', style: 'margin-top:20px' }, h('summary', {}, 'Gestos secretos'), gestureNote()));
+    app.append(h('div', { class: 'go' }, h('button', { class: 'btn', onclick: () => Stage.open(t) }, '▶  Actuar')));
+  },
+  hub(app) {
+    const n = Store.data.buzon.length;
+    app.append(h('div', { class: 'top' },
+      h('div', { class: 'brand' }, h('span', {}, 'Arca', h('b', {}, 'na')), h('small', {}, 'Magia digital de bolsillo')),
+      h('button', { class: 'iconbtn', title: 'Buzón', onclick: () => this.render({ view: 'trick', id: 'buzon' }), style: 'position:relative' }, '📥',
+        n ? h('span', { style: 'position:absolute;top:-5px;right:-5px;background:var(--acc);color:#1b1226;font-size:10px;font-weight:700;border-radius:9px;padding:1px 5px' }, n > 99 ? '99+' : n) : null),
+      h('button', { class: 'iconbtn', title: 'Ajustes', onclick: () => this.render({ view: 'trick', id: 'ajustes' }) }, '⚙️')));
+    const last = Buzon.lastEntry();
+    if (last) app.append(h('div', { style: 'padding:0 18px' }, h('div', { class: 'note', style: 'display:flex;gap:10px;align-items:center' }, h('span', {}, '📥'),
+      h('span', { style: 'flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap' }, 'Último: ', h('b', {}, last.type === 'image' ? 'un dibujo' : last.v)), h('span', { class: 'pill' }, last.src))));
+    for (const [id, title, sub] of CATS) {
+      const ts = TRICKS.filter(t => t.cat === id); if (!ts.length) continue;
+      app.append(h('div', { class: 'sec' }, title));
+      if (sub) app.append(h('div', { style: 'padding:2px 18px 0;color:#7b7392;font-size:13px' }, sub));
+      app.append(h('div', { class: 'grid' }, ts.map(t => h('button', { class: 'tile', onclick: () => this.render({ view: 'trick', id: t.id }) },
+        h('div', { class: 'ic' }, t.icon), h('h3', {}, t.name), h('p', {}, t.desc.split('. ')[0].replace(/\.$/, '') + '.'),
+        t.insp && t.cat !== 'tool' ? h('div', { class: 'insp' }, t.insp) : null))));
+    }
+    app.append(h('div', { style: 'padding:26px 18px 40px;color:#5f5875;font-size:12px;text-align:center' }, 'Todo se guarda solo en este dispositivo.'));
+  },
+};
+
+/* ---------------- Arranque ---------------- */
+Store.load();
+Gest.init();
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); window._bip = e; });
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
+(() => {
+  const q = new URLSearchParams(location.search), go = q.get('go') || (q.has('hub') ? '' : Store.data.settings.inicio);
+  const t = go && byId(go);
+  UI.render(t ? { view: 'trick', id: t.id } : { view: 'hub' });
+  if (t && t.perform) Stage.open(t);
+})();
+if ('speechSynthesis' in window) speechSynthesis.getVoices();
+
+</script>
+</body>
+</html>
