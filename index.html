@@ -10,15 +10,15 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Arcana">
-<title>Arcana · Magia digital</title>
+<meta name="apple-mobile-web-app-title" content="Magic Infinity">
+<title>Magic Infinity · Magia y mentalismo</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230c0a12'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle' fill='%23e9c57d' font-family='Georgia'%3EA%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png">
 <link rel="alternate-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230c0a12'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle' fill='%23e9c57d' font-family='Georgia'%3EA%3C/text%3E%3C/svg%3E">
 <style>
 :root{
-  --bg:#0c0a12;--panel:#16131e;--panel2:#1f1b2a;--ink:#f2edff;--mut:#9c94b2;
-  --acc:#cba6ff;--gold:#e9c57d;--line:#2b2538;--ok:#7be0a8;--r:16px;
+  --bg:#070914;--panel:#10132a;--panel2:#161a37;--ink:#f1eeff;--mut:#9a97b8;
+  --acc:#b48cff;--gold:#e9c57d;--line:#252a4d;--ok:#7be0a8;--r:16px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
@@ -32,7 +32,7 @@ a{color:var(--acc)}
 /* ---------- shell ---------- */
 #app{max-width:760px;margin:0 auto;min-height:100%;padding-top:env(safe-area-inset-top)}
 .top{display:flex;align-items:center;gap:12px;padding:16px 18px 10px;position:sticky;top:0;z-index:5;
-  background:linear-gradient(var(--bg) 72%,rgba(12,10,18,0))}
+  background:linear-gradient(var(--bg) 72%,rgba(7,9,20,0))}
 .brand{font-family:Georgia,"Times New Roman",serif;font-size:27px;letter-spacing:.05em;flex:1}
 .brand b{color:var(--gold);font-weight:400}
 .brand small{display:block;font-family:system-ui,sans-serif;font-size:11px;letter-spacing:.14em;color:var(--mut);text-transform:uppercase}
@@ -72,8 +72,8 @@ textarea{min-height:90px;resize:vertical}
 details.note summary{cursor:pointer;color:var(--ink);font-weight:600}
 details.note ol,details.note ul{padding-left:20px;margin:8px 0}
 .go{position:fixed;left:0;right:0;bottom:0;padding:16px 18px calc(16px + env(safe-area-inset-bottom));
-  background:linear-gradient(rgba(12,10,18,0),var(--bg) 40%);display:flex;justify-content:center;z-index:6}
-.go .btn{width:min(724px,100%);font-size:17px}
+  background:linear-gradient(rgba(7,9,20,0),var(--bg) 40%);display:flex;justify-content:center;gap:10px;z-index:6}
+.go .btn{flex:1;max-width:560px;font-size:17px}
 .kbd{display:inline-block;background:#2a2437;border-radius:6px;padding:1px 7px;font-size:12px;color:var(--ink)}
 .list{display:flex;flex-direction:column;gap:8px;margin:10px 0}
 .item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 13px;display:flex;gap:12px;align-items:center}
@@ -137,6 +137,70 @@ details.note ol,details.note ul{padding-left:20px;margin:8px 0}
 #stage *{scrollbar-width:none}
 #stage ::-webkit-scrollbar{display:none}
 
+/* ---------- Magic Infinity: navegación y pantallas del mago ---------- */
+body{background:radial-gradient(1200px 600px at 80% -10%,#2a1b5a55,transparent 60%),var(--bg)}
+.brand b{background:linear-gradient(90deg,var(--gold),#f6dfa8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.view{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:7;display:flex;justify-content:center;gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));
+  background:#0b0e1fee;backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.bnav button{flex:1;max-width:150px;border:0;background:none;color:var(--mut);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;border-radius:14px}
+.bnav .ni{font-size:18px;line-height:1;width:54px;height:28px;display:grid;place-items:center;border-radius:14px;transition:background .2s}
+.bnav button.on{color:var(--ink)}.bnav button.on .ni{background:linear-gradient(135deg,#6b45d8,#3b2a8c);color:var(--gold)}
+.count{position:absolute;top:-5px;right:-5px;background:var(--gold);color:#1b1226;font-size:10px;font-weight:700;border-radius:9px;padding:1px 5px}
+.hero{margin:6px 18px 0;padding:18px;border-radius:22px;background:linear-gradient(135deg,#251a5c,#121636 60%);border:1px solid #e9c57d55;box-shadow:0 10px 40px #0007,inset 0 1px 0 #ffffff14}
+.hero-k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.hero-t{font-family:Georgia,serif;font-size:24px;margin:6px 0 4px}
+.hero-p{color:var(--mut);font-size:13.5px;margin-bottom:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mut{color:var(--mut);font-size:13.5px}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:8px 18px}
+.cat{border:1px solid var(--line);background:linear-gradient(160deg,var(--panel2),var(--panel));border-radius:16px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:4px}
+.cat b{font-size:15px;font-weight:600}.cat span{font-size:12px;color:var(--mut)}
+.estado-card{margin:16px 18px 0;width:calc(100% - 36px);display:flex;align-items:center;gap:12px;text-align:left;border:1px dashed #e9c57d66;background:transparent;border-radius:16px;padding:14px}
+.estado-card div{flex:1;display:flex;flex-direction:column;gap:3px}.estado-card span{font-size:12.5px;color:var(--mut)}.estado-card .chev{font-size:24px;color:var(--gold)}
+.foot{padding:26px 18px 20px;color:#5d5a7d;font-size:12px;text-align:center}
+.search{margin:4px 0 2px}
+.chips{display:flex;gap:8px;overflow:auto;padding:10px 18px 2px;scrollbar-width:none}
+.chips button{flex:none;border:1px solid var(--line);background:var(--panel);color:var(--mut);border-radius:20px;padding:7px 14px;font-size:13.5px}
+.chips button.on{background:var(--acc);color:#1b1226;border-color:transparent;font-weight:600}
+.tile{position:relative;cursor:pointer}
+.tile .fav{position:absolute;top:8px;right:8px;border:0;background:none;color:#6d6a90;font-size:19px;width:34px;height:34px;border-radius:50%}
+.tile .fav.on{color:var(--gold)}
+.badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:4px}
+.badges span{font-size:10.5px;padding:2px 7px;border-radius:8px;background:#ffffff0d;color:var(--mut)}
+.badges .lv1{color:#7be0a8}.badges .lv2{color:var(--gold)}.badges .lv3{color:#ff9a8b}
+.page>.badges{margin:0 0 6px}
+.hint{font-size:12px;color:#7c79a0;line-height:1.4}
+.psec{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin:12px 0;overflow:hidden}
+.psec>summary{padding:15px 16px;font-weight:600;cursor:pointer;list-style:none}
+.psec>summary::-webkit-details-marker{display:none}
+.psec>summary:after{content:'›';float:right;color:var(--gold);transition:transform .2s}
+.psec[open]>summary:after{transform:rotate(90deg)}
+.psec-b{padding:0 16px 16px}
+.psec h4{margin:18px 0 4px;color:var(--gold);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.outs{display:flex;flex-direction:column;gap:6px}
+.outs button{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:10px 12px;text-align:left}
+.outs button i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#ffffff12;font-size:13px;flex:none}
+.outs button.on{border-color:var(--gold);background:#e9c57d1a}.outs button.on i{background:var(--gold);color:#1b1226}
+.act{padding:12px 0;border-bottom:1px solid var(--line)}.act b{display:block;margin-bottom:2px}
+.tchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tchips button{border:1px solid var(--line);background:transparent;color:var(--mut);border-radius:10px;padding:6px 10px;font-size:12px;text-align:left}
+.tchips button.on{background:#b48cff26;border-color:var(--acc);color:var(--ink)}
+.st{font-size:11px;padding:3px 8px;border-radius:8px;white-space:nowrap;flex:none;background:#ffffff0d}
+.st-hecho{color:#7be0a8}.st-parcial{color:var(--gold)}.st-pendiente{color:var(--mut)}.st-limite{color:#ff9a8b}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}
+.tbl{border-collapse:collapse;font-size:12.5px;min-width:520px;width:100%}
+.tbl th,.tbl td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl tr:first-child th{color:var(--gold);background:var(--panel2)}
+.pin{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 20px}
+.pin h2{font-family:Georgia,serif;font-weight:400;margin:8px 0 2px}.pin p{color:var(--mut);margin:0 0 18px}
+.logo-inf{font-size:64px;line-height:1;color:var(--gold);text-shadow:0 0 30px #b48cff88}
+.pin-dots{display:flex;gap:14px;margin-bottom:26px}.pin-dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--acc)}.pin-dots i.on{background:var(--acc)}
+.pin-dots.bad{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.pin-pad{display:grid;grid-template-columns:repeat(3,76px);gap:14px}
+.pin-k{width:76px;height:76px;border-radius:50%;border:1px solid var(--line);background:var(--panel);font-size:24px}
+.pin-k:active{background:var(--panel2)}
+
 </style>
 </head>
 <body>
@@ -172,7 +236,7 @@ const rnd = n => Math.floor(Math.random() * n);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const pad2 = n => String(n).padStart(2, '0');
-const vibrate = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (_) {} };
+const vibrate = p => { try { if (window.Store && Store.data && Store.data.settings.vibra === false) return; navigator.vibrate && navigator.vibrate(p); } catch (_) {} };
 const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
 function toast(msg, ms = 1800) {
@@ -200,22 +264,77 @@ function shrinkImage(src, max = 1080, q = .82) {
   });
 }
 
-/* ---------------- Almacenamiento ---------------- */
+/* ---------------- Almacenamiento ----------------
+   La estructura (ajustes, rutinas, buzón…) se guarda en localStorage, que es síncrono
+   y sobrevive aunque la página navegue justo después. Las imágenes grandes (data:…)
+   van a IndexedDB, sin el límite de ~5 MB, y en localStorage solo queda «idb:clave».
+   Al arrancar se cargan todas en memoria, así el resto del código las usa como siempre. */
+const IDB = {
+  db: null,
+  open() {
+    return new Promise(res => {
+      try {
+        const r = indexedDB.open('magic-infinity', 1);
+        r.onupgradeneeded = () => r.result.createObjectStore('blobs');
+        r.onsuccess = () => { this.db = r.result; res(true); };
+        r.onerror = r.onblocked = () => res(false);
+      } catch (_) { res(false); }
+    });
+  },
+  tx(mode, fn) {
+    return new Promise((res, rej) => { const t = this.db.transaction('blobs', mode), s = t.objectStore('blobs'); const out = fn(s); t.oncomplete = () => res(out && out.result); t.onerror = () => rej(t.error); });
+  },
+  get(k) { return this.tx('readonly', s => s.get(k)); },
+  put(k, v) { return this.tx('readwrite', s => { s.put(v, k); }); },
+  del(k) { return this.tx('readwrite', s => { s.delete(k); }); },
+  keys() { return this.tx('readonly', s => s.getAllKeys()); },
+};
 const Store = {
-  key: 'arcana.v1', data: null,
-  load() {
-    try { this.data = JSON.parse(localStorage.getItem(this.key)) || {}; } catch (_) { this.data = {}; }
+  key: 'arcana.v1', data: null, idb: false, blobKey: new Map(), blobVal: new Map(),
+  normalize() {
     const d = this.data;
     d.buzon ??= []; d.cfg ??= {}; d.remote ??= { topic: '', send: false };
     d.settings = { fullscreen: true, wake: true, peekMs: 2500, oscuro: false, hue: 265, barra: 'auto', operador: '', bateriaPct: true,
-      letra: 'caveat', vibraCode: false, inicio: '', ...(d.settings || {}) };
-    d.glyphs ??= {};
+      letra: 'caveat', vibraCode: false, inicio: '', sonido: true, vibra: true, ...(d.settings || {}) };
+    d.glyphs ??= {}; d.favs ??= []; d.engine ??= {};
     return d;
   },
+  load() { // síncrono: deja las referencias «idb:» sin resolver (solo para restablecer)
+    try { this.data = JSON.parse(localStorage.getItem(this.key)) || {}; } catch (_) { this.data = {}; }
+    return this.normalize();
+  },
+  async init() {
+    this.idb = 'indexedDB' in window && await IDB.open();
+    let raw = null; try { raw = localStorage.getItem(this.key); } catch (_) {}
+    const refs = new Set();
+    try { this.data = JSON.parse(raw || '{}', (k, v) => { if (typeof v === 'string' && v.startsWith('idb:')) refs.add(v.slice(4)); return v; }) || {}; } catch (_) { this.data = {}; }
+    if (this.idb && refs.size) {
+      for (const k of refs) { try { const v = await IDB.get(k); if (v) { this.blobVal.set(k, v); this.blobKey.set(v, k); } } catch (_) {} }
+      const fix = o => { for (const k in o) { const v = o[k]; if (typeof v === 'string' && v.startsWith('idb:')) o[k] = this.blobVal.get(v.slice(4)) || ''; else if (v && typeof v === 'object') fix(v); } };
+      fix(this.data);
+    }
+    this.normalize();
+    if (this.idb) { this.save(); this.gc(); }
+    return this.data;
+  },
+  hash(s) { let a = 2166136261, b = 5381; for (let i = 0; i < s.length; i += 3) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 16777619); b = (Math.imul(b, 33) + c) | 0; } return (a >>> 0).toString(36) + (b >>> 0).toString(36) + s.length.toString(36); },
   save() {
-    try { localStorage.setItem(this.key, JSON.stringify(this.data)); }
+    const big = this.idb ? (k, v) => {
+      if (typeof v !== 'string' || v.length < 6000 || !v.startsWith('data:')) return v;
+      let key = this.blobKey.get(v);
+      if (!key) { key = this.hash(v); this.blobKey.set(v, key); this.blobVal.set(key, v); IDB.put(key, v).catch(() => {}); }
+      return 'idb:' + key;
+    } : undefined;
+    try { localStorage.setItem(this.key, JSON.stringify(this.data, big)); }
     catch (e) { if (/quota/i.test(e.name + e.message)) toast('Memoria llena: borra imágenes o el buzón'); }
   },
+  async gc() { // borra de IndexedDB las imágenes que ya no se usan
+    try {
+      const used = new Set(); JSON.stringify(this.data, (k, v) => { if (typeof v === 'string' && this.blobKey.has(v)) used.add(this.blobKey.get(v)); return v; });
+      for (const k of await IDB.keys()) if (!used.has(k)) { IDB.del(k); const v = this.blobVal.get(k); this.blobVal.delete(k); if (v) this.blobKey.delete(v); }
+    } catch (_) {}
+  },
+  async usage() { try { const e = await navigator.storage.estimate(); return e; } catch (_) { return null; } },
   cfg(id, defaults) { return (this.data.cfg[id] = { ...defaults, ...(this.data.cfg[id] || {}) }); },
 };
 
@@ -245,6 +364,7 @@ const Buzon = {
 /* Valor de "fuente": buzón o texto fijo */
 function sourceValue(cfg, fbKey = 'fijo') {
   if (cfg.fuente === 'fijo') return cfg[fbKey] || '';
+  if (cfg.fuente === 'motor') return Engine.value() || cfg[fbKey] || '';
   return Buzon.last() || cfg[fbKey] || '';
 }
 function fillTpl(tpl, x) { return String(tpl || '{X}').replaceAll('{X}', x); }
@@ -294,6 +414,7 @@ const Sfx = {
   ctx: null,
   ac() { return (this.ctx ??= new (window.AudioContext || window.webkitAudioContext)()); },
   tone(freq, dur = .15, type = 'sine', vol = .15, when = 0) {
+    if (Store.data && Store.data.settings.sonido === false) return;
     try {
       const c = this.ac(), o = c.createOscillator(), g = c.createGain(), t = c.currentTime + when;
       o.type = type; o.frequency.value = freq;
@@ -393,30 +514,16 @@ const Gest = {
     if (y > H - s && x < s) return 'bl'; if (y > H - s && x > W - s) return 'br';
     return null;
   },
-  init() {
-    const st = $('#stage');
-    st.addEventListener('pointerdown', e => {
-      if (Stage.needFs) Stage.fullscreen();
-      const c = this.corner(e.clientX, e.clientY); if (!c) return;
-      if (c === 'tl') { clearTimeout(this.lp); this.lp = setTimeout(() => { vibrate([30, 60, 30]); Stage.close(); }, 1200); }
-      const now = Date.now();
-      const a = (this.taps[c] || []).filter(t => now - t < 650); a.push(now); this.taps[c] = a;
-      const fire = () => { this.taps[c] = []; this.swallow = Date.now(); e.preventDefault(); e.stopPropagation(); };
-      if (c === 'tr' && a.length >= 3) { fire(); const p = Stage.api && Stage.api.peek && Stage.api.peek(); Peek.show(p == null ? undefined : p); }
-      if (c === 'br' && a.length >= 2) { fire(); vibrate(20); Stage.api && Stage.api.trigger && Stage.api.trigger(); }
-    }, true);
-    const cancel = () => clearTimeout(this.lp);
-    ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => st.addEventListener(t, cancel, true));
-    st.addEventListener('contextmenu', e => e.preventDefault());
-    // evita que el toque del gesto "pulse" el botón que haya debajo
-    st.addEventListener('click', e => { if (Date.now() - (this.swallow || 0) < 450) { e.preventDefault(); e.stopPropagation(); } }, true);
-  },
+  init() { Act.init(); }, // los gestos configurables viven en engine.js (Act)
 };
 
 /* ---------------- Escenario (modo actuación) ---------------- */
 const Stage = {
   cur: null, api: null, wake: null, needFs: false,
-  async open(t) {
+  ensayo: false,
+  async open(t, opts = {}) {
+    Act.permit(); // dentro del toque: iOS solo concede los sensores así
+    this.ensayo = !!opts.ensayo;
     const st = $('#stage');
     st.innerHTML = ''; st.className = ''; st.style.cssText = '';
     st.classList.remove('hidden'); document.body.classList.add('performing');
@@ -427,6 +534,8 @@ const Stage = {
     history.pushState({ stage: 1 }, '');
     Android.mount(st);
     this.api = t.perform(st, Store.cfg(t.id, t.defaults || {})) || {};
+    Act.start();
+    Store.data.ultimo = t.id; Store.save();
   },
   async fullscreen() {
     try { if (!document.fullscreenElement) await document.documentElement.requestFullscreen({ navigationUI: 'hide' }); this.needFs = false; } catch (_) {}
@@ -435,6 +544,7 @@ const Stage = {
   bar(lightIcons) { Android.barColor(lightIcons); },
   back() { try { return !!(this.api && this.api.back && this.api.back()); } catch (_) { return false; } },
   close() {
+    Act.stop();
     try { this.api && this.api.destroy && this.api.destroy(); } catch (_) {}
     Sfx.ring(false); try { speechSynthesis.cancel(); } catch (_) {}
     Android.unmount();
@@ -443,7 +553,7 @@ const Stage = {
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     if (this.wake) { this.wake.release().catch(() => {}); this.wake = null; }
     const t = this.cur; this.cur = null; this.api = null;
-    UI.render(t ? { view: 'trick', id: t.id } : { view: 'hub' });
+    UI.afterPerform(t);
   },
 };
 /* Botón / gesto «atrás» de Android: navega dentro de la app falsa y nunca sale del efecto */
@@ -479,8 +589,8 @@ const F = {
   },
   fuente(cfg, label = 'Qué se revela') {
     return [
-      this.select(cfg, 'fuente', label, [['buzon', 'Lo último capturado en el buzón'], ['fijo', 'Un texto fijo (predicción clásica)']],
-        'El <b>buzón</b> guarda lo que el espectador escribe, busca, toca o dibuja en cualquier efecto.'),
+      this.select(cfg, 'fuente', label, [['buzon', 'Lo último capturado en el buzón'], ['fijo', 'Un texto fijo (predicción clásica)'], ['motor', 'La predicción activa del panel del mago (con salidas múltiples)']],
+        'El <b>buzón</b> guarda lo que el espectador escribe, busca, toca o dibuja en cualquier efecto. La <b>predicción del panel</b> se cambia en el panel del mago, y en plena actuación con el gesto «siguiente salida».'),
       this.text(cfg, 'fijo', 'Texto fijo / de reserva', 'Se usa si eliges «texto fijo» o si el buzón está vacío.'),
     ];
   },
@@ -782,6 +892,323 @@ async function warpOnPhoto(photo, quadN, entry, color = '#1d2a78') {
   g.putImageData(out, bx0, by0);
   return c.toDataURL('image/jpeg', .9);
 }
+
+/* =========================================================
+   MOTOR UNIVERSAL: predicciones con salidas múltiples,
+   activadores configurables, pantalla neutra, modo ensayo,
+   comprobación previa y bloqueo con PIN / huella
+   ========================================================= */
+
+/* ---------------- Acciones y activadores ---------------- */
+const ACTIONS = [
+  ['salir', 'Salir del efecto', 'Vuelve a Magic Infinity.'],
+  ['vistazo', 'Vistazo secreto', 'Lo último del buzón o lo que el efecto tenga que decirte, diminuto arriba.'],
+  ['revelar', 'Revelar / disparar', 'Lanza la revelación del efecto (llamada, mensaje, escritura fantasma…).'],
+  ['salida', 'Siguiente salida', 'Cambia a la siguiente salida de la predicción activa. Vibra tantas veces como el número de salida.'],
+  ['neutra', 'Pantalla neutra', 'Emergencia: tapa todo con una pantalla apagada o un reloj. Repite el gesto para volver.'],
+];
+const TRIGGERS = [
+  ['tl-hold', 'Mantener 1,2 s la esquina superior izquierda', 'Zonas táctiles'],
+  ['tr-3', '3 toques en la esquina superior derecha', 'Zonas táctiles'],
+  ['tr-hold', 'Mantener 1,2 s la esquina superior derecha', 'Zonas táctiles'],
+  ['br-2', '2 toques en la esquina inferior derecha', 'Zonas táctiles'],
+  ['bl-2', '2 toques en la esquina inferior izquierda', 'Zonas táctiles'],
+  ['bl-hold', 'Mantener 1,2 s la esquina inferior izquierda', 'Zonas táctiles'],
+  ['seq', 'Secuencia: sup. izquierda → sup. derecha → sup. izquierda (en 2 s)', 'Secuencias'],
+  ['sw2-l', 'Deslizar dos dedos hacia la izquierda', 'Gestos'],
+  ['sw2-r', 'Deslizar dos dedos hacia la derecha', 'Gestos'],
+  ['sw2-u', 'Deslizar dos dedos hacia arriba', 'Gestos'],
+  ['sw2-d', 'Deslizar dos dedos hacia abajo', 'Gestos'],
+  ['agitar', 'Agitar el móvil', 'Sensores'],
+  ['bocabajo', 'Poner el móvil boca abajo', 'Sensores'],
+  ['incl-i', 'Inclinar el móvil a la izquierda 1 s', 'Sensores'],
+  ['incl-d', 'Inclinar el móvil a la derecha 1 s', 'Sensores'],
+  ['tecla-ok', 'Mando Bluetooth o teclado: Intro / Espacio / Play', 'Mandos'],
+  ['tecla-sig', 'Mando Bluetooth: siguiente (→, Av Pág)', 'Mandos'],
+  ['tecla-ant', 'Mando Bluetooth: anterior (←, Re Pág)', 'Mandos'],
+  ['vol', 'Botones de volumen (solo si el navegador los entrega; Chrome para Android no lo hace)', 'Mandos'],
+  ['voz', 'Palabra clave dicha en voz alta', 'Voz'],
+  ['remoto', 'Orden enviada desde otro móvil', 'Remoto'],
+  ['tiempo', 'Temporizador: N segundos después de empezar', 'Tiempo'],
+  ['hora', 'A una hora exacta', 'Tiempo'],
+];
+const DEFAULT_BIND = { salir: ['tl-hold'], vistazo: ['tr-3'], revelar: ['br-2'], salida: ['bl-2'], neutra: [] };
+const trigName = id => (TRIGGERS.find(t => t[0] === id) || [, id])[1];
+const actName = id => (ACTIONS.find(a => a[0] === id) || [, id])[1];
+
+/* ---------------- Predicciones del motor ---------------- */
+const PRED_TIPOS = [['texto', 'Palabra o frase'], ['numero', 'Número'], ['carta', 'Carta'], ['color', 'Color'], ['simbolo', 'Símbolo ESP'], ['fecha', 'Fecha u hora']];
+const Engine = {
+  cfg() {
+    const e = Store.data.engine;
+    e.bind = { ...DEFAULT_BIND, ...(e.bind || {}) };
+    e.preds ??= [{ id: 'p1', nombre: 'Carta de la noche', tipo: 'carta', salidas: ['7 de corazones', 'as de picas', 'reina de tréboles'] },
+      { id: 'p2', nombre: 'Número', tipo: 'numero', salidas: ['37', '1089', '7'] }];
+    e.pred ??= 'p1'; e.salida ??= 0;
+    e.neutra ??= 'negra'; e.tiempoSeg ??= 60; e.hora ??= ''; e.voz ??= 'abracadabra'; e.canal ??= ''; e.pin ??= ''; e.bio ??= ''; e.bloquear ??= false;
+    return e;
+  },
+  pred() { const e = this.cfg(); return e.preds.find(p => p.id === e.pred) || e.preds[0] || null; },
+  value() { const p = this.pred(); if (!p || !p.salidas.length) return ''; return String(p.salidas[clamp(this.cfg().salida, 0, p.salidas.length - 1)] || ''); },
+  outs() { const p = this.pred(); return p ? p.salidas.length : 0; },
+  setOut(i) { const e = this.cfg(); e.salida = clamp(i, 0, Math.max(0, this.outs() - 1)); Store.save(); },
+  nextOut() {
+    const n = this.outs(); if (!n) return;
+    this.setOut((this.cfg().salida + 1) % n);
+    const k = this.cfg().salida + 1, p = []; for (let i = 0; i < k; i++) p.push(90, 160); vibrate(p);
+    return k;
+  },
+};
+
+/* ---------------- Activadores ---------------- */
+const Act = {
+  ready: false, taps: {}, holds: {}, seq: [], swallow: 0, pts: new Map(), sw: null, offs: [], fired: {},
+  bound(trig) { const b = Engine.cfg().bind, out = []; for (const a in b) if ((b[a] || []).includes(trig)) out.push(a); return out; },
+  usesAny(list) { const b = Engine.cfg().bind; return Object.values(b).some(v => (v || []).some(t => list.includes(t))); },
+  fire(trig, ev) {
+    const acts = this.bound(trig); if (!acts.length || !Stage.cur) return false;
+    this.swallow = Date.now();
+    if (ev) { ev.preventDefault && ev.preventDefault(); ev.stopPropagation && ev.stopPropagation(); }
+    acts.forEach(a => this.run(a, trig));
+    return true;
+  },
+  run(a, trig) {
+    if (Stage.ensayo) Hud.show(`${actName(a)} · ${trig ? trigName(trig) : ''}`);
+    if (a === 'salir') { vibrate([30, 60, 30]); Neutral.hide(); Stage.close(); }
+    else if (a === 'vistazo') { const p = Stage.api && Stage.api.peek && Stage.api.peek(); Peek.show(p == null ? undefined : p); }
+    else if (a === 'revelar') { vibrate(20); Stage.api && Stage.api.trigger && Stage.api.trigger(); }
+    else if (a === 'salida') { const k = Engine.nextOut(); if (Stage.ensayo && k) Hud.show(`Salida ${k}: ${Engine.value()}`); }
+    else if (a === 'neutra') Neutral.toggle();
+  },
+  /* iOS pide permiso para los sensores dentro del toque del usuario */
+  permit() {
+    try { if (typeof DeviceMotionEvent !== 'undefined' && DeviceMotionEvent.requestPermission && this.usesAny(['agitar', 'bocabajo', 'incl-i', 'incl-d'])) DeviceMotionEvent.requestPermission().catch(() => {}); } catch (_) {}
+    try { if (typeof DeviceOrientationEvent !== 'undefined' && DeviceOrientationEvent.requestPermission && this.usesAny(['incl-i', 'incl-d'])) DeviceOrientationEvent.requestPermission().catch(() => {}); } catch (_) {}
+  },
+  init() {
+    if (this.ready) return; this.ready = true;
+    const st = $('#stage'), HOLD = 1200;
+    st.addEventListener('pointerdown', e => {
+      if (Stage.needFs) Stage.fullscreen();
+      this.pts.set(e.pointerId, [e.clientX, e.clientY]);
+      if (this.pts.size === 2) { const p = [...this.pts.values()]; this.sw = { x: (p[0][0] + p[1][0]) / 2, y: (p[0][1] + p[1][1]) / 2, done: false }; }
+      const c = Gest.corner(e.clientX, e.clientY); if (!c) return;
+      const now = Date.now();
+      // secuencia de esquinas
+      this.seq = this.seq.filter(s => now - s.t < 2000); this.seq.push({ c, t: now });
+      const q = this.seq.map(s => s.c).join(',');
+      if (q.endsWith('tl,tr,tl') && this.fire('seq', e)) { this.seq = []; return; }
+      // mantener
+      clearTimeout(this.holds[c]);
+      if (this.bound(c + '-hold').length) this.holds[c] = setTimeout(() => { this.taps[c] = []; this.fire(c + '-hold'); }, HOLD);
+      // toques
+      const a = (this.taps[c] || []).filter(t => now - t < 650); a.push(now); this.taps[c] = a;
+      if (this.fire(`${c}-${a.length}`, e)) this.taps[c] = [];
+    }, true);
+    st.addEventListener('pointermove', e => {
+      if (!this.pts.has(e.pointerId)) return;
+      this.pts.set(e.pointerId, [e.clientX, e.clientY]);
+      if (this.sw && !this.sw.done && this.pts.size === 2) {
+        const p = [...this.pts.values()], x = (p[0][0] + p[1][0]) / 2, y = (p[0][1] + p[1][1]) / 2, dx = x - this.sw.x, dy = y - this.sw.y;
+        if (Math.max(Math.abs(dx), Math.abs(dy)) > 70) {
+          this.sw.done = true;
+          this.fire(Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'sw2-l' : 'sw2-r') : (dy < 0 ? 'sw2-u' : 'sw2-d'), e);
+        }
+      }
+    }, true);
+    const up = e => { this.pts.delete(e.pointerId); if (this.pts.size < 2) this.sw = null; for (const c in this.holds) clearTimeout(this.holds[c]); };
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => st.addEventListener(t, up, true));
+    st.addEventListener('contextmenu', e => e.preventDefault());
+    st.addEventListener('click', e => { if (Date.now() - this.swallow < 450) { e.preventDefault(); e.stopPropagation(); } }, true);
+    addEventListener('keydown', e => {
+      if (!Stage.cur) return;
+      const k = e.key, inField = /^(INPUT|TEXTAREA)$/.test(e.target.tagName) || e.target.isContentEditable;
+      let t = null;
+      if (/^(AudioVolumeUp|AudioVolumeDown|VolumeUp|VolumeDown)$/.test(k)) t = 'vol';
+      else if (/^(MediaTrackNext|MediaFastForward)$/.test(k) || (!inField && /^(ArrowRight|PageDown)$/.test(k))) t = 'tecla-sig';
+      else if (/^(MediaTrackPrevious|MediaRewind)$/.test(k) || (!inField && /^(ArrowLeft|PageUp)$/.test(k))) t = 'tecla-ant';
+      else if (/^(MediaPlayPause|MediaPlay)$/.test(k) || (!inField && (k === 'Enter' || k === ' '))) t = 'tecla-ok';
+      if (t && this.bound(t).length) { e.preventDefault(); this.fire(t); }
+    }, true);
+  },
+  on(target, type, fn) { target.addEventListener(type, fn); this.offs.push(() => target.removeEventListener(type, fn)); },
+  start() {
+    this.stop();
+    const E = Engine.cfg();
+    this.fired = {};
+    if (Stage.ensayo) Hud.zones(true);
+    // sensores
+    if (this.usesAny(['agitar', 'bocabajo'])) {
+      let lastShake = 0, downT = 0;
+      this.on(window, 'devicemotion', e => {
+        const g = e.accelerationIncludingGravity; if (!g) return;
+        const lin = e.acceleration, m = lin && lin.x != null ? Math.hypot(lin.x, lin.y, lin.z) : Math.abs(Math.hypot(g.x, g.y, g.z) - 9.8);
+        if (m > 15 && Date.now() - lastShake > 1500) { lastShake = Date.now(); this.fire('agitar'); }
+        if (g.z != null) {
+          if (g.z < -8.3) { if (!downT) downT = Date.now(); else if (!this.fired.boca && Date.now() - downT > 500) { this.fired.boca = 1; this.fire('bocabajo'); } }
+          else if (g.z > 2) { downT = 0; this.fired.boca = 0; }
+        }
+      });
+    }
+    if (this.usesAny(['incl-i', 'incl-d'])) {
+      let since = 0, side = '';
+      this.on(window, 'deviceorientation', e => {
+        if (e.gamma == null) return;
+        const s = e.gamma < -40 ? 'incl-i' : e.gamma > 40 ? 'incl-d' : '';
+        if (Math.abs(e.gamma) < 15) { this.fired.incl = 0; side = ''; return; }
+        if (!s || this.fired.incl) return;
+        if (s !== side) { side = s; since = Date.now(); } else if (Date.now() - since > 1000) { this.fired.incl = 1; this.fire(s); }
+      });
+    }
+    // tiempo
+    if (this.usesAny(['tiempo'])) { const t = setTimeout(() => this.fire('tiempo'), Math.max(1, +E.tiempoSeg || 60) * 1000); this.offs.push(() => clearTimeout(t)); }
+    if (this.usesAny(['hora']) && /^\d{1,2}:\d{2}$/.test(E.hora)) {
+      const t = setInterval(() => { const d = new Date(); if (!this.fired.hora && `${d.getHours()}:${pad2(d.getMinutes())}` === E.hora.replace(/^0(\d)/, '$1')) { this.fired.hora = 1; this.fire('hora'); } }, 1000);
+      this.offs.push(() => clearInterval(t));
+    }
+    // voz
+    if (this.usesAny(['voz']) && E.voz) {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (SR) {
+        let alive = true, r = null; const nrm = x => String(x).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim(), word = nrm(E.voz);
+        const go = () => {
+          if (!alive) return;
+          r = new SR(); r.lang = 'es-ES'; r.continuous = true; r.interimResults = true;
+          r.onresult = ev => { for (let i = ev.resultIndex; i < ev.results.length; i++) if (nrm(ev.results[i][0].transcript).includes(word)) { try { r.abort(); } catch (_) {} this.fire('voz'); return; } };
+          r.onend = () => alive && setTimeout(go, 400);
+          r.onerror = ev => { if (ev.error === 'not-allowed') alive = false; };
+          try { r.start(); } catch (_) {}
+        };
+        go(); this.offs.push(() => { alive = false; try { r && r.abort(); } catch (_) {} });
+      }
+    }
+    // mando remoto (canal propio, independiente del de capturas)
+    if (this.usesAny(['remoto']) && E.canal) {
+      const es = new EventSource(Remote.url(E.canal) + '/sse');
+      es.onmessage = ev => { try { const m = JSON.parse(ev.data); const p = JSON.parse(m.message); if (p.src === 'mando' && p.accion) { if (Stage.ensayo) Hud.show('Mando: ' + actName(p.accion)); if (p.accion === 'salidaN') { Engine.setOut(+p.n || 0); vibrate(40); } else if (Engine.cfg().bind[p.accion]?.includes('remoto')) this.run(p.accion, 'remoto'); } } catch (_) {} };
+      this.offs.push(() => es.close());
+    }
+  },
+  stop() { this.offs.forEach(f => { try { f(); } catch (_) {} }); this.offs = []; Hud.zones(false); Neutral.hide(); },
+};
+
+/* ---------------- Pantalla neutra de emergencia ---------------- */
+const Neutral = {
+  el: null, t: null,
+  toggle() { this.el ? this.hide() : this.show(); },
+  show() {
+    const mode = Engine.cfg().neutra;
+    this.el = h('div', { style: 'position:fixed;inset:0;z-index:4500;background:#000;color:#bbb;display:grid;place-items:center;font-family:Roboto,system-ui,sans-serif;touch-action:none' });
+    if (mode === 'reloj') {
+      const clk = h('div', { style: 'text-align:center;font-weight:300' });
+      const tick = () => { const d = new Date(); clk.innerHTML = `<div style="font-size:84px;line-height:1">${pad2(d.getHours())}<br>${pad2(d.getMinutes())}</div><div style="font-size:15px;margin-top:14px;opacity:.7">${DIAS[d.getDay()].slice(0, 3)}, ${d.getDate()} ${MESES[d.getMonth()].slice(0, 3)}</div>`; };
+      tick(); this.t = setInterval(tick, 10000); this.el.append(clk);
+    }
+    document.body.append(this.el); vibrate(15);
+  },
+  hide() { if (this.el) { this.el.remove(); this.el = null; clearInterval(this.t); } },
+};
+
+/* ---------------- Modo ensayo: avisos visibles solo al practicar ---------------- */
+const Hud = {
+  el: null, z: [],
+  show(txt) {
+    if (!this.el) { this.el = h('div', { style: 'position:fixed;left:50%;bottom:70px;transform:translateX(-50%);z-index:6000;background:#e9c57dee;color:#1b1226;padding:8px 14px;border-radius:12px;font:600 13px system-ui;pointer-events:none;max-width:90vw;text-align:center;box-shadow:0 4px 16px #0006' }); document.body.append(this.el); }
+    this.el.textContent = '🎓 ' + txt; this.el.style.opacity = 1;
+    clearTimeout(this.t); this.t = setTimeout(() => { if (this.el) this.el.style.opacity = 0; }, 1800);
+  },
+  zones(on) {
+    this.z.forEach(z => z.remove()); this.z = [];
+    if (this.el) { this.el.remove(); this.el = null; }
+    if (!on) return;
+    const s = Gest.S, b = Engine.cfg().bind, lbl = c => Object.keys(b).filter(a => b[a].some(t => t.startsWith(c + '-'))).map(actName).join(' · ');
+    [['tl', 'top:0;left:0'], ['tr', 'top:0;right:0'], ['bl', 'bottom:0;left:0'], ['br', 'bottom:0;right:0']].forEach(([c, pos]) => {
+      const l = lbl(c); if (!l) return;
+      const z = h('div', { style: `position:fixed;${pos};width:${s}px;height:${s}px;z-index:5900;border:2px dashed #e9c57d;background:#e9c57d22;pointer-events:none;font:600 8px system-ui;color:#e9c57d;display:grid;place-items:center;text-align:center;line-height:1.1` }, l);
+      document.body.append(z); this.z.push(z);
+    });
+    const tag = h('div', { style: 'position:fixed;top:6px;left:50%;transform:translateX(-50%);z-index:5900;background:#e9c57d;color:#1b1226;font:700 10px system-ui;padding:2px 8px;border-radius:8px;pointer-events:none;letter-spacing:.1em' }, 'ENSAYO');
+    document.body.append(tag); this.z.push(tag);
+  },
+};
+
+/* ---------------- Comprobación previa ---------------- */
+const Check = {
+  async run() {
+    const R = [], add = (n, ok, d) => R.push({ n, ok, d });
+    add('Conexión a Internet', navigator.onLine, navigator.onLine ? 'En línea' : 'Sin conexión: funcionan todos los efectos salvo búsqueda real, enciclopedia, dos móviles y mando');
+    const sw = 'serviceWorker' in navigator && !!navigator.serviceWorker.controller;
+    add('Funcionamiento sin conexión', sw, sw ? 'La app está guardada en el móvil' : 'Abre la app una vez con conexión (y desde https) para guardarla');
+    let fonts = false; try { await document.fonts.load('40px Caveat'); fonts = document.fonts.check('40px Caveat'); } catch (_) {}
+    add('Letra manuscrita', fonts, fonts ? 'Fuentes cargadas' : 'Sin cargar: se usará una letra de reserva');
+    const u = await Store.usage();
+    add('Almacenamiento', Store.idb, (Store.idb ? 'IndexedDB activo' : 'Solo almacenamiento básico') + (u ? ` · usado ${(u.usage / 1048576).toFixed(1)} MB de ${(u.quota / 1048576).toFixed(0)} MB` : ''));
+    add('Vibración', 'vibrate' in navigator, 'vibrate' in navigator ? 'Disponible' : 'No disponible (iPhone o escritorio): los avisos secretos no vibrarán');
+    add('Pantalla completa', !!document.fullscreenEnabled, document.fullscreenEnabled ? 'Disponible' : 'No disponible: instala la app en la pantalla de inicio');
+    add('Mantener pantalla encendida', 'wakeLock' in navigator, 'wakeLock' in navigator ? 'Disponible' : 'No disponible: sube el tiempo de apagado de pantalla');
+    add('Sensores de movimiento', 'DeviceMotionEvent' in window, 'DeviceMotionEvent' in window ? 'Disponibles (en iPhone se pide permiso al actuar)' : 'No disponibles');
+    const voices = 'speechSynthesis' in window ? speechSynthesis.getVoices().filter(v => /^es/i.test(v.lang)).length : 0;
+    add('Voz sintética en español', voices > 0, voices ? `${voices} voces` : 'Sin voces en español (las llamadas serán mudas)');
+    const sr = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+    add('Reconocimiento de voz', sr, sr ? 'Disponible (en Android necesita Internet)' : 'No disponible en este navegador');
+    let bio = false; try { bio = !!(window.PublicKeyCredential && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()); } catch (_) {}
+    add('Huella / desbloqueo del móvil', bio, bio ? 'Se puede usar para abrir el panel' : 'No disponible');
+    const E = Engine.cfg();
+    if (navigator.onLine) {
+      const t0 = performance.now(); let ok = false;
+      try { await Promise.race([fetch(Remote.url('mi-ping-' + Date.now()), { method: 'POST', body: 'ping' }).then(r => { ok = r.ok; }), sleep(5000)]); } catch (_) {}
+      add('Servicio de tiempo real (ntfy.sh)', ok, ok ? `Responde en ${Math.round(performance.now() - t0)} ms` : 'No responde: dos móviles y mando no funcionarán');
+    }
+    if (Act.usesAny(['remoto'])) add('Mando a distancia', !!E.canal, E.canal ? 'Canal configurado' : 'Falta el código del canal');
+    return R;
+  },
+};
+
+/* ---------------- Bloqueo: PIN y huella ---------------- */
+const Lock = {
+  has() { return !!Engine.cfg().pin; },
+  ok() { return !this.has() || sessionStorage.getItem('mi.unlock') === '1'; },
+  set(v) { v ? sessionStorage.setItem('mi.unlock', '1') : sessionStorage.removeItem('mi.unlock'); },
+  async hash(pin) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('magic-infinity:' + pin)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); },
+  b64(buf) { return btoa(String.fromCharCode(...new Uint8Array(buf))); },
+  unb64(s) { return Uint8Array.from(atob(s), c => c.charCodeAt(0)); },
+  async bioRegister() {
+    const cred = await navigator.credentials.create({ publicKey: {
+      challenge: crypto.getRandomValues(new Uint8Array(32)), rp: { name: 'Magic Infinity' },
+      user: { id: crypto.getRandomValues(new Uint8Array(16)), name: 'mago', displayName: 'Mago' },
+      pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+      authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'discouraged' }, timeout: 60000 } });
+    Engine.cfg().bio = this.b64(cred.rawId); Store.save();
+  },
+  async bioCheck() {
+    const id = Engine.cfg().bio; if (!id) return false;
+    try {
+      await navigator.credentials.get({ publicKey: { challenge: crypto.getRandomValues(new Uint8Array(32)), allowCredentials: [{ type: 'public-key', id: this.unb64(id) }], userVerification: 'required', timeout: 60000 } });
+      return true;
+    } catch (_) { return false; }
+  },
+  /* Pantalla de PIN; cb se llama al acertar */
+  gate(cb, title = 'Panel del mago') {
+    if (this.ok()) return cb();
+    const app = $('#app'); app.innerHTML = '';
+    let pin = '';
+    const dots = h('div', { class: 'pin-dots' });
+    const draw = () => { dots.innerHTML = ''; for (let i = 0; i < Math.max(4, pin.length); i++) dots.append(h('i', { class: i < pin.length ? 'on' : '' })); };
+    const tryPin = async () => {
+      if (await this.hash(pin) === Engine.cfg().pin) { this.set(true); cb(); }
+      else { vibrate([40, 60, 40]); dots.classList.add('bad'); setTimeout(() => dots.classList.remove('bad'), 400); pin = ''; draw(); }
+    };
+    const key = k => h('button', { class: 'pin-k', onclick: () => {
+      if (k === '⌫') pin = pin.slice(0, -1); else if (k === 'OK') return tryPin(); else if (pin.length < 8) pin += k;
+      draw(); if (pin.length >= 4 && pin.length === (Engine.cfg().pinLen || 0)) tryPin();
+    } }, k);
+    const bioBtn = Engine.cfg().bio ? h('button', { class: 'btn ghost', style: 'margin-top:18px', onclick: async () => { if (await this.bioCheck()) { this.set(true); cb(); } else toast('No se ha podido comprobar'); } }, '🔒 Usar huella o desbloqueo del móvil') : null;
+    app.append(h('div', { class: 'pin' }, h('div', { class: 'logo-inf' }, '∞'), h('h2', {}, title), h('p', {}, 'Introduce tu PIN'), dots,
+      h('div', { class: 'pin-pad' }, ['1', '2', '3', '4', '5', '6', '7', '8', '9', '⌫', '0', 'OK'].map(key)), bioBtn));
+    draw();
+    if (Engine.cfg().bio) setTimeout(() => bioBtn && bioBtn.click(), 300);
+  },
+};
 
 /* =========================================================
    LECTURA SECRETA
@@ -1308,7 +1735,7 @@ trick({
     <li>Al pulsar <b>=</b> aparece el objetivo. Con «fecha y hora», por ejemplo <b>8121535</b>: hoy 8/12 a las 15:35 (un minuto en el futuro: que miren su reloj).</li>
     <li>En modo manual, arma con <span class="kbd">2 toques abajo a la derecha</span> justo después de un «+». <span class="kbd">3 toques arriba a la derecha</span> te dice si está armada (con vibración codificada, vibra el objetivo).</li></ol>`,
   settings: cfg => [
-    F.select(cfg, 'objetivo', 'Resultado final', [['fecha', 'Fecha y hora (DíaMesHoraMinuto)'], ['hora', 'Solo la hora (HoraMinuto)'], ['fijo', 'Número fijo'], ['buzon', 'Cifras de lo último del buzón']]),
+    F.select(cfg, 'objetivo', 'Resultado final', [['fecha', 'Fecha y hora (DíaMesHoraMinuto)'], ['hora', 'Solo la hora (HoraMinuto)'], ['fijo', 'Número fijo'], ['buzon', 'Cifras de lo último del buzón'], ['motor', 'Cifras de la predicción activa del panel']]),
     F.text(cfg, 'fijo', 'Número fijo / de reserva', 'Un teléfono, un año, un precio, el número de una página…'),
     F.num(cfg, 'minutos', 'Fecha y hora: minutos en el futuro'),
     F.select(cfg, 'armar', 'Cómo se arma', [['auto', 'Automática tras N números'], ['manual', 'Con el gesto secreto']]),
@@ -1349,6 +1776,7 @@ trick({
       if (cfg.objetivo === 'fecha') return +`${t.getDate()}${pad2(t.getMonth() + 1)}${pad2(t.getHours())}${pad2(t.getMinutes())}`;
       if (cfg.objetivo === 'hora') return +`${t.getHours()}${pad2(t.getMinutes())}`;
       if (cfg.objetivo === 'buzon') return +(digits(Buzon.last()) || digits(cfg.fijo) || 0);
+      if (cfg.objetivo === 'motor') return +(digits(Engine.value()) || digits(cfg.fijo) || 0);
       return +(digits(cfg.fijo) || 0);
     }
     function show() {
@@ -1708,9 +2136,10 @@ trick({
       F.num(cfg, 'libres', 'Tiradas libres (azar real) antes de la forzada', 'Para que primero comprueben que «es aleatoria».'),
       F.toggle(cfg, 'unaVez', 'Forzar solo una vez; después, azar real'),
       F.toggle(cfg, 'buzon', 'Usar lo último del buzón cuando encaje', 'Número, carta, bola del bombo, color o la inicial de una palabra capturados con otro efecto.'),
+      F.toggle(cfg, 'motor', 'Usar la predicción activa del panel del mago cuando encaje', 'Con salidas múltiples: cámbiala en plena actuación con el gesto «siguiente salida».'),
       F.toggle(cfg, 'libre', 'Azar real siempre (desactiva lo preparado; el teclado invisible y el mando siguen funcionando)'),
       H3('Mando a distancia desde otro móvil'),
-      h('div', { class: 'note' }, 'En el móvil del efecto activa «Recibir forzajes» y copia el código. En tu otro móvil (también con Arcana) abre esta misma página, pega el código y envía lo que tiene que salir: la siguiente tirada lo obedece y el móvil del efecto vibra levemente. Funciona con ntfy.sh y necesita Internet en los dos.'),
+      h('div', { class: 'note' }, 'En el móvil del efecto activa «Recibir forzajes» y copia el código. En tu otro móvil (también con Magic Infinity) abre esta misma página, pega el código y envía lo que tiene que salir: la siguiente tirada lo obedece y el móvil del efecto vibra levemente. Funciona con ntfy.sh y necesita Internet en los dos.'),
       F.toggle(cfg, 'remoto', 'Recibir forzajes en este móvil durante el efecto'),
       F.wrap('Código', h('div', { class: 'row', style: 'flex-wrap:nowrap' }, canal,
         h('button', { class: 'btn ghost small', onclick: () => { cfg.canal = canal.value = Remote.newTopic(); Store.save(); } }, 'Nuevo'),
@@ -1740,7 +2169,8 @@ trick({
       }
       if (cfg.libre || !S.on || S.spins < (+cfg.libres || 0) || (cfg.unaVez && S.used)) return null;
       let v = null;
-      if (cfg.buzon && DX_BUZON.has(tool)) { const b = Buzon.last(); v = dxParse(tool, tool === 'letra' ? String(b).trim().charAt(0) : b, ctx); }
+      if (cfg.motor) v = dxParse(tool, Engine.value(), ctx);
+      if (v == null && cfg.buzon && DX_BUZON.has(tool)) { const b = Buzon.last(); v = dxParse(tool, tool === 'letra' ? String(b).trim().charAt(0) : b, ctx); }
       if (v == null) v = dxParse(tool, cfg.f[tool], ctx);
       if (tool === 'numero' && v != null && (v < +cfg.numMin || v > +cfg.numMax)) v = null;
       if (v != null && !dry) S.used = true;
@@ -2204,7 +2634,7 @@ trick({
     <li><b>Llamada:</b> deja el móvil en la mesa. <span class="kbd">2 toques abajo a la derecha</span> (o pasados unos segundos) entra una llamada a pantalla completa como la de Android. El espectador desliza hacia arriba para contestar y una voz dice su carta por el altavoz.</li></ol>`,
   settings: cfg => [
     F.select(cfg, 'revelacion', 'Revelación', [['baraja', 'Baraja invisible (única carta boca arriba)'], ['llamada', 'Llamada entrante (voz)'], ['grande', 'Carta que se gira']]),
-    F.select(cfg, 'entrada', 'Cómo marcas la carta', [['toques', 'Dos toques secretos en la pantalla'], ['buzon', 'Desde el buzón (texto tipo «7 de corazones»)']]),
+    F.select(cfg, 'entrada', 'Cómo marcas la carta', [['toques', 'Dos toques secretos en la pantalla'], ['buzon', 'Desde el buzón (texto tipo «7 de corazones»)'], ['motor', 'La predicción activa del panel del mago']]),
     F.text(cfg, 'llamante', 'Llamada: nombre de quien llama (o vacío = número desconocido)'),
     F.text(cfg, 'numero', 'Llamada: número que se ve', null, '+34 600 000 000'),
     F.area(cfg, 'frase', 'Llamada: lo que dice la voz', '<b>{X}</b> = nombre de la carta.'),
@@ -2230,14 +2660,14 @@ trick({
       Array.from({ length: 6 }, (_, i) => h('div', { class: 'pback blue', style: `--w:${W}px;transform:translate(${i * 1.2}px,${-i * 1.2}px)` })));
     const hint = h('div', { class: 'cd-cap', style: 'bottom:calc(env(safe-area-inset-bottom) + 70px)' }, 'Toca para mezclar');
     root.append(cap, deck, hint);
-    const getCard = () => cfg.entrada === 'buzon' ? parseCard(Buzon.last()) : card;
+    const getCard = () => cfg.entrada === 'buzon' ? parseCard(Buzon.last()) : cfg.entrada === 'motor' ? parseCard(Engine.value()) : card;
     const wiggle = () => $$('.pback', deck).forEach((c, i) => { c.style.transform = `translate(${i * 1.2 + rnd(30) - 15}px,${-i * 1.2 + rnd(10) - 5}px) rotate(${rnd(16) - 8}deg)`; setTimeout(() => { c.style.transform = `translate(${i * 1.2}px,${-i * 1.2}px)`; }, 260); });
     let stage = 'input';
     root.addEventListener('click', e => {
       if (stage === 'input') {
         const x = e.clientX / innerWidth, y = e.clientY / innerHeight;
         wiggle(); Sfx.tick();
-        if (cfg.entrada === 'buzon') { if (getCard()) ready(); return; }
+        if (cfg.entrada === 'buzon' || cfg.entrada === 'motor') { if (getCard()) ready(); return; }
         if (val === null) { const i = Math.floor(y * 4) * 4 + Math.floor(x * 4); if (i <= 12) { val = i; vibrate(30); } }
         else {
           card = { r: val, s: (y < .5 ? 0 : 2) + (x < .5 ? 0 : 1) }; val = null; vibrate([30, 70, 30]);
@@ -2289,7 +2719,7 @@ trick({
         onEnd: () => { call = null; stage = 'ready'; Stage.bar(true); },
       });
     }
-    if (cfg.entrada === 'buzon' && getCard()) ready();
+    if ((cfg.entrada === 'buzon' || cfg.entrada === 'motor') && getCard()) ready();
     return {
       trigger() { if (cfg.revelacion === 'llamada') ring(); else if (cfg.revelacion === 'baraja' && stage === 'ready') spread(); },
       peek() { const c = getCard(); return c ? cardShort(c) + ' ' + cardName(c) : val !== null ? `Valor ${RANKS[val]} · falta palo` : 'Sin carta'; },
@@ -2844,7 +3274,7 @@ trick({
   defaults: { topic: '', aspecto: 'reloj', guardar: true },
   howto: `<ol>
     <li>En el móvil que usará el espectador: activa <b>«Enviar lo capturado»</b> abajo y apunta el código.</li>
-    <li>En tu móvil: abre Arcana → Dos móviles, escribe el mismo código en «Recibir» y pulsa <b>Actuar</b>.</li>
+    <li>En tu móvil: abre Magic Infinity → Dos móviles, escribe el mismo código en «Recibir» y pulsa <b>Actuar</b>.</li>
     <li>Cada captura vibra en tu móvil y aparece pequeña bajo el reloj. Si activas «guardar en mi buzón», tu móvil puede hacer la revelación (Notas, Foto‑predicción, Pantalla de bloqueo…) sin tocar el del espectador.</li>
     <li>Necesita Internet en ambos. Los mensajes pasan por <b>ntfy.sh</b>, un servicio público: el código aleatorio hace que nadie más los vea, pero no envíes datos sensibles.</li></ol>`,
   settings(cfg) {
@@ -3058,21 +3488,21 @@ const SETTINGS_PAGE = {
     const handSel = F.select(S, 'letra', 'Letra de las predicciones manuscritas', [['caveat', 'Bolígrafo suelto'], ['kalam', 'Letra redonda'], ['indie', 'Letra juvenil'], ['shadows', 'Rotulador fino'], ['nanum', 'Trazo rápido'], ['mia', 'Mi letra (Herramientas → Tu letra)']]);
     handSel.addEventListener('cfgchange', drawHand);
     const modo = F.toggle(S, 'oscuro', 'Tema oscuro (como tu móvil)'); modo.addEventListener('cfgchange', drawSw);
-    const inst = h('button', { class: 'btn', style: 'display:none', onclick: async () => { if (window._bip) { window._bip.prompt(); window._bip = null; inst.style.display = 'none'; } } }, 'Instalar Arcana en este móvil');
+    const inst = h('button', { class: 'btn', style: 'display:none', onclick: async () => { if (window._bip) { window._bip.prompt(); window._bip = null; inst.style.display = 'none'; } } }, 'Instalar Magic Infinity en este móvil');
     if (window._bip) inst.style.display = '';
-    const startOpts = [['', 'El menú de Arcana'], ...TRICKS.filter(t => t.perform).map(t => [t.id, `${t.icon} ${t.name}`])];
+    const startOpts = [['', 'El menú de Magic Infinity'], ...TRICKS.filter(t => t.perform).map(t => [t.id, `${t.icon} ${t.name}`])];
     el.append(
       h('h3', {}, 'Tu móvil Android'),
       h('div', { class: 'note' }, 'Haz que las apps falsas sean idénticas a las de tu teléfono: mismo tema claro u oscuro y mismo color del sistema (mira el color de tus ajustes rápidos o del fondo de las apps de Google).'),
       modo,
       F.wrap('Color del sistema (Material You)', h('div', {}, hue, sw)),
-      F.select(S, 'barra', 'Barra de estado simulada', [['auto', 'Automática (solo en pantalla completa)'], ['siempre', 'Siempre'], ['nunca', 'Nunca']], 'En pantalla completa Android oculta su barra real; Arcana dibuja una idéntica con la hora y tu nivel de batería real.'),
+      F.select(S, 'barra', 'Barra de estado simulada', [['auto', 'Automática (solo en pantalla completa)'], ['siempre', 'Siempre'], ['nunca', 'Nunca']], 'En pantalla completa Android oculta su barra real; Magic Infinity dibuja una idéntica con la hora y tu nivel de batería real.'),
       F.text(S, 'operador', 'Operador en la barra (opcional)', null, 'Movistar'),
       F.toggle(S, 'bateriaPct', 'Mostrar porcentaje de batería'),
       h('h3', { style: 'margin-top:26px' }, 'Letra manuscrita'), handSel, handCv,
       h('h3', { style: 'margin-top:26px' }, 'Actuación'),
       F.toggle(S, 'vibraCode', 'Vibración codificada al hacer el vistazo', 'Lee sin mirar la pantalla. <b>Carta:</b> pulsos cortos = valor (A=1 … K=13), pausa, pulsos largos = palo (♠1 ♥2 ♣3 ♦4). <b>Números:</b> cada cifra en pulsos cortos (el 0 es un pulso largo). Empieza siempre con una vibración de aviso.'),
-      F.select(S, 'inicio', 'Al abrir la app, ir directamente a', startOpts, 'Así, al abrir Arcana delante de alguien aparece directamente la app falsa (por ejemplo, Notas). Sal manteniendo la esquina superior izquierda.'),
+      F.select(S, 'inicio', 'Al abrir la app, ir directamente a', startOpts, 'Así, al abrir Magic Infinity delante de alguien aparece directamente la app falsa (por ejemplo, Notas). Sal manteniendo la esquina superior izquierda.'),
       F.toggle(S, 'fullscreen', 'Pantalla completa al actuar'),
       F.toggle(S, 'wake', 'Mantener la pantalla encendida al actuar'),
       F.num(S, 'peekMs', 'Duración del vistazo secreto (milisegundos)'),
@@ -3084,38 +3514,138 @@ const SETTINGS_PAGE = {
       h('h3', { style: 'margin-top:26px' }, 'Copia de seguridad'),
       h('div', { class: 'row' },
         h('button', { class: 'btn ghost small', onclick: () => {
-          const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify({ cfg: Store.data.cfg, settings: Store.data.settings, glyphs: Store.data.glyphs })], { type: 'application/json' })), download: 'arcana-config.json' });
+          const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify({ cfg: Store.data.cfg, settings: Store.data.settings, glyphs: Store.data.glyphs, engine: { ...Store.data.engine, pin: '', bio: '' }, favs: Store.data.favs })], { type: 'application/json' })), download: 'magic-infinity-config.json' });
           a.click();
         } }, 'Exportar configuración'),
         (() => { const i = h('input', { type: 'file', accept: '.json', style: 'display:none', onchange: async () => {
-          try { const j = JSON.parse(await i.files[0].text()); Object.assign(Store.data.cfg, j.cfg || {}); Object.assign(Store.data.settings, j.settings || {}); Object.assign(Store.data.glyphs, j.glyphs || {}); Store.save(); toast('Configuración importada'); } catch (_) { toast('Archivo no válido'); }
+          try { const j = JSON.parse(await i.files[0].text()); Object.assign(Store.data.cfg, j.cfg || {}); Object.assign(Store.data.settings, j.settings || {}); Object.assign(Store.data.glyphs, j.glyphs || {}); if (j.engine) { const { pin, bio, ...rest } = j.engine; Object.assign(Store.data.engine, rest); } if (Array.isArray(j.favs)) Store.data.favs = j.favs; Store.save(); toast('Configuración importada'); } catch (_) { toast('Archivo no válido'); }
         } }); return h('span', {}, i, h('button', { class: 'btn ghost small', onclick: () => i.click() }, 'Importar')); })()),
       h('h3', { style: 'margin-top:26px' }, 'Borrar todo'),
-      h('button', { class: 'btn ghost', onclick: () => { if (confirm('Se borrarán el buzón, tu letra y toda la configuración. ¿Seguro?')) { localStorage.removeItem(Store.key); Store.load(); UI.render({ view: 'hub' }); toast('Borrado'); } } }, 'Restablecer Arcana'));
+      h('button', { class: 'btn ghost', onclick: () => { if (confirm('Se borrarán el buzón, tu letra y toda la configuración. ¿Seguro?')) { localStorage.removeItem(Store.key); try { indexedDB.deleteDatabase('magic-infinity'); } catch (_) {} sessionStorage.clear(); location.reload(); } } }, 'Restablecer Magic Infinity'));
     drawSw(); drawHand();
   },
 };
+
+const ESTADO = {"version":"Fase 1","fases":[["1","Arquitectura, navegación, almacenamiento y motor universal","hecho"],["2","Bloc de notas, dibujos, listas de forzaje, calculadora, baraja invisible y símbolos ESP","parcial"],["3","Radar mágico, sensores, relojes, galerías y efectos visuales","parcial"],["4","Sesiones multijugador, QR, búsquedas, cuadrículas interactivas y control remoto","parcial"],["5","Editor visual de rutinas, magia educativa, biblioteca de recursos y tutoriales","pendiente"],["6","IA opcional, efectos avanzados, optimización, pruebas y empaquetado Android/iOS","pendiente"]],"plataforma":[["Motor universal de predicciones (salidas múltiples)","hecho","Panel del mago → Predicciones. Lo usan Notas, Pantalla de bloqueo, Foto‑predicción, Calculadora, Carta pensada y Decisor X."],["Activadores configurables","hecho","Zonas táctiles, toques, mantener, secuencias, gestos con dos dedos, agitar, boca abajo, inclinar, mandos Bluetooth, voz, temporizador, hora exacta y mando remoto."],["Panel secreto del mago con PIN / huella","hecho","PIN guardado como huella SHA‑256; huella mediante WebAuthn del propio móvil (comprobación local, sin servidor)."],["Modo ensayo","hecho","Marca las zonas secretas y avisa de cada gesto reconocido."],["Pantalla neutra de emergencia","hecho","Pantalla apagada o reloj de reposo; se asigna a cualquier activador."],["Comprobación previa de recursos y conexión","hecho","Panel → Comprobar."],["Almacenamiento local (IndexedDB)","hecho","Las imágenes van a IndexedDB; ajustes y rutinas en localStorage. Migración automática."],["Funcionamiento sin conexión","hecho","Service worker; todo salvo búsqueda real, enciclopedia, dos móviles y mando funciona sin Internet."],["Catálogo, búsqueda, favoritos y filtros","hecho",""],["Tiempo real entre móviles","parcial","Funciona con ntfy.sh (servicio público, sin cuenta). Pendiente: servidor propio (Supabase u otro) y sesiones con QR."],["Modo espectador por QR / enlace / código","pendiente","Fase 4."],["Editor visual de rutinas por bloques","pendiente","Fase 5."],["Biblioteca de recursos","pendiente","Fase 5."],["Tutoriales completos (ficha de 17 apartados)","parcial","Cada efecto tiene «Cómo se hace», nivel, duración, espectadores y conexión. Faltan guion, errores, variantes y práctica guiada."],["Magia educativa","pendiente","Fase 5."],["IA opcional","pendiente","Fase 6. Nunca será imprescindible para actuar."],["App nativa Android / iOS (Capacitor)","limite","Pendiente de empaquetar: necesita Android Studio / Xcode. Mientras, se instala como PWA."],["Botones de volumen","limite","El navegador de Android no los entrega a las páginas web. Requiere la app nativa (Capacitor)."],["Interfaz en React + TypeScript","limite","Decisión: se mantiene JavaScript sin dependencias (ver ESTADO.md). Se puede migrar más adelante."]],"modulos":[[1,"NOT.ESP · predicción de dibujos","parcial","Dibujo secreto, Test ESP, Foto‑predicción","Hay dibujo con presión, captura y revelación manuscrita. Falta biblioteca de dibujos y conversión de imagen a trazo."],[2,"Finder · radar mágico","pendiente","","Fase 3."],[3,"iFLIX · magia cinematográfica","parcial","Buscador (tema cine)","Falta la cuadrícula de películas con eliminación y el modo multipantalla."],[4,"The Grid · cuadrículas","parcial","Cuadrícula y listas","Cuadrícula 4×4 con lectura de la casilla. Falta editor, tamaños, recorridos y verificador."],[5,"Inject 2.0 · búsquedas","parcial","Buscador","Buscador propio con captura, sugerencias, voz y resultados reales opcionales. Falta encadenar revelaciones."],[6,"Enigma · lectura mental","parcial","Escuela (número pensado)","Falta el motor de árboles de decisión y categorías."],[7,"DFB · listas de forzaje","parcial","Decisor X","Ruleta y listas con forzaje por posición, texto, toque o mando. Falta listas de hasta 1.000 y CSV/JSON."],[8,"DFB X · forzajes avanzados","parcial","Decisor X","12 herramientas, teclado invisible, tiradas libres, mando remoto y salidas del motor. Falta editor de secuencias."],[9,"ReaList · listas en el móvil del espectador","pendiente","","Fase 4 (modo espectador)."],[10,"AnyWeb · páginas propias","pendiente","","Fase 4."],[11,"AnyWeb 2 · buscador de imágenes","parcial","Buscador + Foto‑predicción","Falta galería de resultados de imágenes con inserción."],[12,"iForce · predicciones múltiples","parcial","Motor universal + Decisor X + Carta pensada","Salidas múltiples elegidas con gestos, inclinación o mando. Falta el bloc de dibujo con predicciones dibujadas."],[13,"Steno · mentalismo con palabras","parcial","Notas, Dos móviles","Escritura fantasma y recepción. Falta diccionarios y revelación letra a letra."],[14,"Magic Tricks · magia visual","pendiente","","Fase 3."],[15,"Telepathic Wizard · telepatía","parcial","Carta pensada, Test ESP, Dos móviles","Falta telepatía entre dos espectadores."],[16,"WikiTest · prueba de palabras","parcial","Enciclopedia","Artículos reales (CC BY‑SA) con palabras tocables. Falta importar textos y modo educativo."],[17,"Magic Notes · notas","hecho","Notas","Notas funcionales, predicción oculta, escritura fantasma, fecha simulada. Falta notas con imágenes."],[18,"The Stranger · llamada misteriosa","parcial","Carta pensada, Pantalla de bloqueo","Llamada entrante con voz sintética. Falta llamada saliente, audios grabados y programación."],[19,"Avaton · símbolos ESP","parcial","Test ESP","Falta coincidencias entre espectadores y estadísticas."],[20,"Magician Calculator","hecho","Calculadora","Calculadora real con forzaje de número, fecha, hora, buzón o predicción del motor."],[21,"PhotoPrediction · galería","hecho","Foto‑predicción","Galería con predicción manuscrita, incluso en perspectiva sobre tu foto real."],[22,"InvisibleDeck · baraja invisible","parcial","Carta pensada, Decisor X","Falta transformación de cartas y diseños de dorso."],[23,"Picasso Pro · dibujos","parcial","Dibujo secreto","Falta dibujos que se completan y biblioteca de personajes."],[24,"GEEmmicK · caja de herramientas","parcial","Motor universal","Activadores, sonidos, vibraciones, pantalla neutra. Falta acciones encadenadas (editor, fase 5)."],[25,"MAGIC KIT Pro · kit de trucos","parcial","Escuela y rutinas","Falta biblioteca de trucos con tutoriales paso a paso."],[26,"Predict N' Grab · publicaciones","pendiente","","Fase 4."],[27,"MagicTime · tiempo","parcial","Calculadora (fecha y hora), Pantalla de bloqueo (congelar hora)","Falta relojes, cronómetro y cuenta atrás."],[28,"Black Mirror Project","parcial","Foto‑predicción, Pantalla de bloqueo","Hay Photo Prediction y Word Peek. Falta Book Test, Lotto, Birthday Gift, Maps y Vacation."]],"compat":{"cols":["Android (Chrome)","iPhone / iPad (Safari)","Ordenador"],"filas":[["Instalar como app","Sí","Sí («Añadir a inicio»)","Sí (Chrome/Edge)"],["Pantalla completa","Sí","Solo instalada","Sí"],["Vibración","Sí","No","No"],["Mantener pantalla encendida","Sí","Sí (iOS 16.4+)","Sí"],["Agitar / boca abajo / inclinar","Sí","Sí, con permiso","Normalmente no"],["Voz sintética","Sí","Sí","Sí"],["Reconocimiento de voz","Sí (con Internet)","Parcial","Chrome"],["Mandos Bluetooth tipo teclado","Sí","Sí","Sí"],["Botones de volumen","No (solo app nativa)","No","No"],["Huella para el panel","Sí","Sí (Face ID / Touch ID)","Según equipo"],["Nivel de batería real","Sí","No","Chrome"],["Sin conexión","Sí","Sí","Sí"],["Tiempo real entre móviles","Sí (Internet)","Sí (Internet)","Sí (Internet)"]]},"decision":"La especificación prefiere React + TypeScript. Se ha mantenido JavaScript sin dependencias porque los 15 efectos ya funcionan y están probados, la app pesa ~250 KB, carga al instante sin conexión y se puede empaquetar igual con Capacitor. Cada efecto es un módulo independiente (perform/settings) que comparte el motor universal, así que una migración posterior a TypeScript se puede hacer módulo a módulo."};
+/* =========================================================
+   INTERFAZ DEL MAGO: inicio, catálogo, favoritos, panel
+   secreto, ajustes y estado del proyecto
+   ========================================================= */
 function gestureNote() {
-  return h('div', { class: 'note', html: `
-    <b>Salir:</b> mantén pulsada la esquina <b>superior izquierda</b> 1,2 s.<br>
-    <b>Vistazo:</b> <b>3 toques</b> en la esquina <b>superior derecha</b> → lo último del buzón aparece arriba, diminuto y tenue (y vibra en código si lo activas).<br>
-    <b>Disparar:</b> <b>2 toques</b> en la esquina <b>inferior derecha</b> → lanza la revelación del efecto.<br>
-    <b>Atrás de Android:</b> funciona dentro de la app falsa (cierra la nota, la foto, el chat…) pero nunca saca del efecto.` });
+  const b = Engine.cfg().bind;
+  return h('div', { class: 'note' },
+    ACTIONS.map(([a, n]) => h('div', { style: 'margin:3px 0' }, h('b', {}, n + ': '), (b[a] || []).length ? b[a].map(trigName).join(' · ') : 'sin asignar')),
+    h('div', { style: 'margin-top:8px' }, 'Se cambian en Panel del mago → Activadores. El botón «atrás» de Android funciona dentro de la app falsa (cierra la nota, la foto, el chat…) pero nunca saca del efecto.'));
 }
 
-/* ---------------- Interfaz principal ---------------- */
+/* nivel (1 fácil · 2 media · 3 avanzada), minutos, espectadores, conexión */
+const META = {
+  buscador: [2, 3, '1', 'Opcional'], enciclopedia: [2, 4, '1–3', 'Sí'], cuadricula: [1, 3, '1', 'No'], dibujo: [1, 3, '1', 'No'],
+  calculadora: [1, 3, '2–5', 'No'], sorteo: [1, 2, '1–10', 'Opcional'], carta: [2, 4, '1', 'No'], esp: [1, 4, '1', 'No'],
+  notas: [1, 3, '1', 'No'], bloqueo: [2, 4, '1', 'No'], foto: [2, 4, '1', 'No'], receptor: [3, 5, '1', 'Sí'],
+};
+const NIVEL = ['', 'Fácil', 'Media', 'Avanzada'];
+const badges = t => { const m = META[t.id]; if (!m) return null; return h('div', { class: 'badges' }, h('span', { class: 'lv' + m[0] }, NIVEL[m[0]]), h('span', {}, `${m[1]} min`), h('span', {}, `👥 ${m[2]}`), m[3] !== 'No' ? h('span', {}, m[3] === 'Sí' ? '📶 Internet' : '📶 Opcional') : h('span', {}, 'Sin conexión')); };
+const isFav = id => Store.data.favs.includes(id);
+const toggleFav = id => { const f = Store.data.favs, i = f.indexOf(id); i >= 0 ? f.splice(i, 1) : f.push(id); Store.save(); };
+const performable = () => TRICKS.filter(t => t.perform);
+
 const UI = {
-  cleanup: null,
-  render(r = { view: 'hub' }) {
+  cleanup: null, from: null, q: '', cat: '',
+  render(r = { view: 'inicio' }) {
     if (this.cleanup) { this.cleanup(); this.cleanup = null; }
+    const view = r.view === 'hub' ? 'inicio' : r.view;
+    if (Engine.cfg().bloquear && !Lock.ok()) return Lock.gate(() => this.render(r), 'Magic Infinity');
+    if (view === 'panel' && !Lock.ok()) return Lock.gate(() => this.render(r));
     const app = $('#app'); app.innerHTML = ''; window.scrollTo(0, 0);
-    if (r.view === 'hub') return this.hub(app);
-    const t = r.id === 'ajustes' ? SETTINGS_PAGE : byId(r.id);
-    if (!t) return this.hub(app);
+    if (view === 'trick') return this.trick(app, r.id);
+    if (view === 'estado') return this.sub(app, 'Estado del proyecto', el => this.estado(el));
+    const body = h('div', { class: 'view' });
+    app.append(body, this.nav(view));
+    ({ inicio: () => this.inicio(body), catalogo: () => this.catalogo(body), favoritos: () => this.favoritos(body), panel: () => this.panel(body), ajustes: () => this.ajustes(body) }[view] || (() => this.inicio(body)))();
+  },
+  nav(cur) {
+    const it = (v, ico, l) => h('button', { class: v === cur ? 'on' : '', onclick: () => this.render({ view: v }) }, h('span', { class: 'ni' }, ico), l);
+    return h('nav', { class: 'bnav' }, it('inicio', '✦', 'Inicio'), it('catalogo', '▦', 'Catálogo'), it('favoritos', '★', 'Favoritos'), it('panel', '🎩', 'Panel'), it('ajustes', '⚙', 'Ajustes'));
+  },
+  head(title, sub, extra) { return h('div', { class: 'top' }, h('div', { class: 'brand' }, title, sub && h('small', {}, sub)), extra || null); },
+  sub(app, title, fill) {
     const page = h('div', { class: 'page' });
-    app.append(h('div', { class: 'top' }, h('button', { class: 'iconbtn', onclick: () => this.render() }, '‹'),
-      h('div', { class: 'brand', style: 'font-size:20px' }, t.icon + ' ' + t.name)), page);
+    app.append(h('div', { class: 'top' }, h('button', { class: 'iconbtn', onclick: () => this.render({ view: this.back || 'inicio' }) }, '‹'), h('div', { class: 'brand', style: 'font-size:20px' }, title)), page);
+    fill(page);
+  },
+  tile(t) {
+    return h('div', { class: 'tile', onclick: () => this.render({ view: 'trick', id: t.id }) },
+      h('button', { class: 'fav' + (isFav(t.id) ? ' on' : ''), title: 'Favorito', onclick: e => { e.stopPropagation(); toggleFav(t.id); e.currentTarget.classList.toggle('on'); } }, isFav(t.id) ? '★' : '☆'),
+      h('div', { class: 'ic' }, t.icon), h('h3', {}, t.name), h('p', {}, t.desc.split('. ')[0].replace(/\.$/, '') + '.'), badges(t));
+  },
+
+  /* ---------- Inicio ---------- */
+  inicio(el) {
+    this.back = 'inicio';
+    const n = Store.data.buzon.length, last = Buzon.lastEntry(), ult = byId(Store.data.ultimo);
+    el.append(this.head(h('span', {}, 'Magic ', h('b', {}, '∞'), ' Infinity'), 'Magia y mentalismo digital',
+      h('button', { class: 'iconbtn', title: 'Buzón', style: 'position:relative', onclick: () => this.render({ view: 'trick', id: 'buzon' }) }, '📥',
+        n ? h('span', { class: 'count' }, n > 99 ? '99+' : n) : null)));
+    el.append(h('div', { class: 'hero' },
+      h('div', { class: 'hero-k' }, 'Modo espectáculo'),
+      h('div', { class: 'hero-t' }, ult ? `${ult.icon} ${ult.name}` : 'Elige una rutina'),
+      h('div', { class: 'hero-p' }, `Predicción activa: ${Engine.pred() ? Engine.pred().nombre + ' → ' + (Engine.value() || '—') : '—'}`),
+      h('div', { class: 'row' },
+        ult ? h('button', { class: 'btn', onclick: () => { this.from = 'inicio'; Stage.open(ult); } }, '▶ Actuar') : null,
+        h('button', { class: 'btn ghost', onclick: () => this.render({ view: 'panel' }) }, '🎩 Panel del mago'))));
+    if (last) el.append(h('div', { style: 'padding:0 18px' }, h('div', { class: 'note', style: 'display:flex;gap:10px;align-items:center;margin-top:14px' }, h('span', {}, '📥'),
+      h('span', { style: 'flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap' }, 'Último capturado: ', h('b', {}, last.type === 'image' ? 'un dibujo' : last.v)), h('span', { class: 'pill' }, last.src))));
+    const favs = Store.data.favs.map(byId).filter(Boolean);
+    el.append(h('div', { class: 'sec' }, 'Tus favoritos'));
+    el.append(favs.length ? h('div', { class: 'grid' }, favs.map(t => this.tile(t))) : h('div', { style: 'padding:6px 18px', class: 'mut' }, 'Toca ☆ en cualquier efecto para tenerlo aquí a mano.'));
+    el.append(h('div', { class: 'sec' }, 'Categorías'));
+    el.append(h('div', { class: 'cats' }, CATS.map(([id, title, sub]) => h('button', { class: 'cat', onclick: () => { this.cat = id; this.render({ view: 'catalogo' }); } },
+      h('b', {}, title), h('span', {}, `${TRICKS.filter(t => t.cat === id).length} efectos`)))));
+    const E = ESTADO, done = E.modulos.filter(m => m[2] === 'hecho').length, part = E.modulos.filter(m => m[2] === 'parcial').length;
+    el.append(h('button', { class: 'estado-card', onclick: () => { this.back = 'inicio'; this.render({ view: 'estado' }); } },
+      h('div', {}, h('b', {}, `Proyecto · ${E.version}`), h('span', {}, `${done} módulos completos, ${part} parciales y ${E.modulos.length - done - part} pendientes de 28`)), h('span', { class: 'chev' }, '›')));
+    el.append(h('div', { class: 'foot' }, 'Todo se guarda solo en este dispositivo.'));
+  },
+
+  /* ---------- Catálogo ---------- */
+  catalogo(el) {
+    this.back = 'catalogo';
+    el.append(this.head('Catálogo', `${TRICKS.length} efectos y herramientas`));
+    const list = h('div', { class: 'grid' });
+    const q = h('input', { class: 'search', placeholder: 'Buscar efectos (carta, número, dibujo…)', value: this.q, oninput: () => { this.q = q.value; draw(); } });
+    const chips = h('div', { class: 'chips' });
+    const drawChips = () => { chips.innerHTML = ''; [['', 'Todos'], ...CATS.map(c => [c[0], c[1]])].forEach(([id, l]) => chips.append(h('button', { class: this.cat === id ? 'on' : '', onclick: () => { this.cat = id; drawChips(); draw(); } }, l))); };
+    const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const draw = () => {
+      list.innerHTML = '';
+      const k = norm(this.q.trim());
+      const ts = TRICKS.filter(t => (!this.cat || t.cat === this.cat) && (!k || norm(t.name + ' ' + t.desc + ' ' + (t.insp || '')).includes(k)));
+      if (!ts.length) list.append(h('div', { class: 'mut', style: 'padding:10px 0' }, 'Nada coincide con la búsqueda.'));
+      ts.forEach(t => list.append(this.tile(t)));
+    };
+    el.append(h('div', { style: 'padding:0 18px' }, q), chips, list);
+    drawChips(); draw();
+  },
+
+  /* ---------- Favoritos ---------- */
+  favoritos(el) {
+    this.back = 'favoritos';
+    el.append(this.head('Favoritos', 'Tu repertorio'));
+    const favs = Store.data.favs.map(byId).filter(Boolean);
+    el.append(favs.length ? h('div', { class: 'grid' }, favs.map(t => this.tile(t))) : h('div', { class: 'note', style: 'margin:10px 18px' }, 'Aún no tienes favoritos. En el catálogo, toca ☆ en los efectos que más uses.'));
+  },
+
+  /* ---------- Ficha de un efecto ---------- */
+  trick(app, id) {
+    const t = id === 'ajustes' ? null : byId(id);
+    if (!t) return this.render({ view: 'inicio' });
+    const page = h('div', { class: 'page' });
+    const star = h('button', { class: 'iconbtn', title: 'Favorito', onclick: () => { toggleFav(t.id); star.textContent = isFav(t.id) ? '★' : '☆'; } }, isFav(t.id) ? '★' : '☆');
+    app.append(h('div', { class: 'top' }, h('button', { class: 'iconbtn', onclick: () => this.render({ view: this.back || 'inicio' }) }, '‹'),
+      h('div', { class: 'brand', style: 'font-size:20px' }, t.icon + ' ' + t.name), t.cat !== 'tool' ? star : null), page);
     if (t.insp) page.append(h('div', { class: 'insp-line' }, t.insp.startsWith('Mejora') || t.cat === 'tool' ? t.insp : 'Inspirado en: ' + t.insp));
+    page.append(badges(t) || '');
     if (t.desc) page.append(h('p', { class: 'lead' }, t.desc));
     if (t.page) { this.cleanup = t.page(page) || null; return; }
     const cfg = Store.cfg(t.id, t.defaults || {});
@@ -3124,42 +3654,173 @@ const UI = {
     seen[t.id] = 1; Store.save();
     page.append(h('h3', { style: 'margin:22px 0 0' }, 'Configuración'), ...[].concat(t.settings ? t.settings(cfg) : []));
     page.append(h('details', { class: 'note', style: 'margin-top:20px' }, h('summary', {}, 'Gestos secretos'), gestureNote()));
-    app.append(h('div', { class: 'go' }, h('button', { class: 'btn', onclick: () => Stage.open(t) }, '▶  Actuar')));
+    app.append(h('div', { class: 'go' },
+      h('button', { class: 'btn ghost', style: 'flex:0 0 auto', onclick: () => { this.from = 'trick'; Stage.open(t, { ensayo: true }); } }, '🎓 Ensayar'),
+      h('button', { class: 'btn', onclick: () => { this.from = 'trick'; Stage.open(t); } }, '▶  Actuar')));
   },
-  hub(app) {
-    const n = Store.data.buzon.length;
-    app.append(h('div', { class: 'top' },
-      h('div', { class: 'brand' }, h('span', {}, 'Arca', h('b', {}, 'na')), h('small', {}, 'Magia digital de bolsillo')),
-      h('button', { class: 'iconbtn', title: 'Buzón', onclick: () => this.render({ view: 'trick', id: 'buzon' }), style: 'position:relative' }, '📥',
-        n ? h('span', { style: 'position:absolute;top:-5px;right:-5px;background:var(--acc);color:#1b1226;font-size:10px;font-weight:700;border-radius:9px;padding:1px 5px' }, n > 99 ? '99+' : n) : null),
-      h('button', { class: 'iconbtn', title: 'Ajustes', onclick: () => this.render({ view: 'trick', id: 'ajustes' }) }, '⚙️')));
-    const last = Buzon.lastEntry();
-    if (last) app.append(h('div', { style: 'padding:0 18px' }, h('div', { class: 'note', style: 'display:flex;gap:10px;align-items:center' }, h('span', {}, '📥'),
-      h('span', { style: 'flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap' }, 'Último: ', h('b', {}, last.type === 'image' ? 'un dibujo' : last.v)), h('span', { class: 'pill' }, last.src))));
-    for (const [id, title, sub] of CATS) {
-      const ts = TRICKS.filter(t => t.cat === id); if (!ts.length) continue;
-      app.append(h('div', { class: 'sec' }, title));
-      if (sub) app.append(h('div', { style: 'padding:2px 18px 0;color:#7b7392;font-size:13px' }, sub));
-      app.append(h('div', { class: 'grid' }, ts.map(t => h('button', { class: 'tile', onclick: () => this.render({ view: 'trick', id: t.id }) },
-        h('div', { class: 'ic' }, t.icon), h('h3', {}, t.name), h('p', {}, t.desc.split('. ')[0].replace(/\.$/, '') + '.'),
-        t.insp && t.cat !== 'tool' ? h('div', { class: 'insp' }, t.insp) : null))));
-    }
-    app.append(h('div', { style: 'padding:26px 18px 40px;color:#5f5875;font-size:12px;text-align:center' }, 'Todo se guarda solo en este dispositivo.'));
+  afterPerform(t) {
+    if (Engine.cfg().bloquear) Lock.set(false);
+    if (this.from === 'panel') this.render({ view: 'panel' });
+    else if (this.from === 'inicio') this.render({ view: 'inicio' });
+    else this.render(t ? { view: 'trick', id: t.id } : { view: 'inicio' });
+  },
+
+  /* ---------- Panel secreto del mago ---------- */
+  panel(el) {
+    this.back = 'panel';
+    const E = Engine.cfg(), S = Store.data.settings;
+    el.append(this.head('Panel del mago', Lock.has() ? 'Protegido con PIN' : 'Sin PIN: ponlo en «Seguridad»',
+      Lock.has() ? h('button', { class: 'iconbtn', title: 'Bloquear', onclick: () => { Lock.set(false); this.render({ view: 'inicio' }); } }, '🔒') : null));
+    const page = h('div', { class: 'page', style: 'padding-bottom:110px' }); el.append(page);
+    const sec = (title, open, ...kids) => h('details', { class: 'psec', open }, h('summary', {}, title), h('div', { class: 'psec-b' }, ...kids));
+
+    // 1 · Rutina
+    const tSel = h('select', {}, performable().map(t => h('option', { value: t.id, selected: t.id === Store.data.ultimo }, `${t.icon} ${t.name}`)));
+    const pick = () => byId(tSel.value);
+    page.append(sec('🎬 Rutina', true,
+      F.wrap('Efecto que vas a hacer', tSel),
+      h('div', { class: 'row' },
+        h('button', { class: 'btn', onclick: () => { this.from = 'panel'; Stage.open(pick()); } }, '▶ Actuar'),
+        h('button', { class: 'btn ghost', onclick: () => { this.from = 'panel'; Stage.open(pick(), { ensayo: true }); } }, '🎓 Ensayar'),
+        h('button', { class: 'btn ghost', onclick: () => this.render({ view: 'trick', id: tSel.value }) }, 'Configurar'))));
+
+    // 2 · Predicción activa
+    const predBox = h('div');
+    const drawPred = () => {
+      predBox.innerHTML = '';
+      const pSel = h('select', { onchange: () => { E.pred = pSel.value; E.salida = 0; Store.save(); drawPred(); } }, E.preds.map(p => h('option', { value: p.id, selected: p.id === E.pred }, p.nombre)));
+      const p = Engine.pred();
+      predBox.append(F.wrap('Predicción activa', pSel));
+      if (p) {
+        predBox.append(h('div', { class: 'outs' }, p.salidas.map((v, i) => h('button', { class: i === E.salida ? 'on' : '', onclick: () => { Engine.setOut(i); drawPred(); } }, h('i', {}, i + 1), v))));
+        predBox.append(h('div', { class: 'hint' }, 'Los efectos que usan «la predicción activa del panel» mostrarán la salida marcada. En plena actuación, el gesto «siguiente salida» la cambia y vibra tantas veces como su número.'));
+      }
+      // editor
+      const ed = h('div', { class: 'list' });
+      E.preds.forEach((q, k) => {
+        const nm = h('input', { value: q.nombre, oninput: () => { q.nombre = nm.value; Store.save(); } });
+        const tp = h('select', { onchange: () => { q.tipo = tp.value; Store.save(); } }, PRED_TIPOS.map(([v, l]) => h('option', { value: v, selected: v === q.tipo }, l)));
+        const ta = h('textarea', { placeholder: 'Una salida por línea' }); ta.value = q.salidas.join('\n');
+        ta.addEventListener('input', () => { q.salidas = ta.value.split('\n').map(x => x.trim()).filter(Boolean); if (E.salida >= q.salidas.length) E.salida = 0; Store.save(); });
+        ta.addEventListener('change', drawPred);
+        ed.append(h('div', { class: 'item', style: 'flex-direction:column;align-items:stretch' },
+          h('div', { class: 'row', style: 'flex-wrap:nowrap' }, nm, tp), ta,
+          h('div', { class: 'row' }, h('button', { class: 'btn ghost small', onclick: () => { if (E.preds.length < 2) return toast('Deja al menos una'); E.preds.splice(k, 1); if (E.pred === q.id) { E.pred = E.preds[0].id; E.salida = 0; } Store.save(); drawPred(); } }, 'Eliminar'))));
+      });
+      predBox.append(h('details', { class: 'note', style: 'margin-top:12px' }, h('summary', {}, 'Editar predicciones'), ed,
+        h('button', { class: 'btn ghost small', onclick: () => { const id = 'p' + Date.now().toString(36); E.preds.push({ id, nombre: 'Nueva predicción', tipo: 'texto', salidas: ['Salida 1', 'Salida 2'] }); E.pred = id; E.salida = 0; Store.save(); drawPred(); } }, '+ Añadir predicción')));
+    };
+    drawPred();
+    page.append(sec('🔮 Predicción y salidas múltiples', true, predBox));
+
+    // 3 · Activadores
+    const actBox = h('div');
+    ACTIONS.forEach(([a, name, help]) => {
+      const groups = {}; TRIGGERS.forEach(t => (groups[t[2]] ??= []).push(t));
+      const chips = h('div', { class: 'tchips' });
+      const drawC = () => {
+        chips.innerHTML = '';
+        TRIGGERS.forEach(([id, l]) => chips.append(h('button', { class: (E.bind[a] || []).includes(id) ? 'on' : '', onclick: () => {
+          const b = (E.bind[a] ||= []), i = b.indexOf(id); i >= 0 ? b.splice(i, 1) : b.push(id); Store.save(); drawC();
+        } }, l)));
+      };
+      drawC();
+      actBox.append(h('div', { class: 'act' }, h('b', {}, name), h('div', { class: 'hint' }, help), chips));
+    });
+    const canal = h('input', { value: E.canal, placeholder: 'arcana-…', oninput: () => { E.canal = canal.value.trim(); Store.save(); } });
+    actBox.append(h('h4', {}, 'Ajustes de los activadores'),
+      F.num(E, 'tiempoSeg', 'Temporizador: segundos desde que empieza el efecto'),
+      F.text(E, 'hora', 'Hora exacta (HH:MM)', null, '21:30'),
+      F.text(E, 'voz', 'Palabra clave para la voz', 'El móvil pedirá permiso de micrófono y, en Android, necesita Internet. Elige una palabra que digas con naturalidad en tu guion.'),
+      F.wrap('Canal del mando a distancia', h('div', { class: 'row', style: 'flex-wrap:nowrap' }, canal,
+        h('button', { class: 'btn ghost small', onclick: () => { E.canal = canal.value = Remote.newTopic(); Store.save(); } }, 'Nuevo'),
+        h('button', { class: 'btn ghost small', onclick: () => navigator.clipboard && navigator.clipboard.writeText(canal.value).then(() => toast('Copiado')) }, 'Copiar'))),
+      h('button', { class: 'btn ghost small', onclick: () => { E.bind = { ...DEFAULT_BIND }; Store.save(); this.render({ view: 'panel' }); } }, 'Volver a los gestos de fábrica'));
+    page.append(sec('👆 Activadores', false, actBox));
+
+    // 4 · Mando a distancia
+    const send = (accion, extra = {}) => {
+      if (!E.canal) return toast('Pon el mismo código de canal en los dos móviles');
+      fetch(Remote.url(E.canal), { method: 'POST', body: JSON.stringify({ src: 'mando', accion, ...extra }) }).then(() => { vibrate(15); toast('Enviado'); }, () => toast('Sin conexión'));
+    };
+    const p = Engine.pred();
+    page.append(sec('📡 Mando a distancia', false,
+      h('div', { class: 'note' }, 'Úsalo desde otro móvil con Magic Infinity y el mismo código de canal. En el móvil que actúa, asigna «Orden enviada desde otro móvil» a las acciones que quieras controlar.'),
+      h('div', { class: 'row', style: 'margin-top:12px' }, ACTIONS.map(([a, n]) => h('button', { class: 'btn ghost small', onclick: () => send(a) }, n))),
+      p ? h('div', { style: 'margin-top:12px' }, h('div', { class: 'hint' }, `Elegir salida de «${p.nombre}» en el otro móvil:`), h('div', { class: 'row', style: 'margin-top:6px' }, p.salidas.map((v, i) => h('button', { class: 'btn ghost small', onclick: () => send('salidaN', { n: i }) }, `${i + 1} · ${v}`)))) : null));
+
+    // 5 · Sonido, vibración y pantalla neutra
+    page.append(sec('🔊 Sonido, vibración y emergencia', false,
+      F.toggle(S, 'sonido', 'Sonidos de los efectos'), F.toggle(S, 'vibra', 'Vibraciones (avisos secretos incluidos)'),
+      F.select(E, 'neutra', 'Pantalla neutra de emergencia', [['negra', 'Pantalla apagada (negra)'], ['reloj', 'Reloj en reposo']], 'Asígnala a un activador en «Activadores». Repite el gesto para volver al efecto.')));
+
+    // 6 · Comprobación previa
+    const res = h('div', { class: 'list' });
+    page.append(sec('✅ Comprobación previa', false,
+      h('div', { class: 'note' }, 'Hazla antes de cada actuación: revisa conexión, modo sin conexión, letra manuscrita, almacenamiento y sensores.'),
+      h('button', { class: 'btn', style: 'margin-top:12px', onclick: async () => {
+        res.innerHTML = '<div class="mut">Comprobando…</div>';
+        const R = await Check.run(); res.innerHTML = '';
+        R.forEach(r => res.append(h('div', { class: 'item' }, h('span', { style: 'font-size:18px' }, r.ok ? '✅' : '⚠️'), h('div', {}, h('div', { class: 'v' }, r.n), h('div', { class: 'm' }, r.d)))));
+      } }, 'Comprobar ahora'), res));
+
+    // 7 · Seguridad
+    const pin1 = h('input', { type: 'password', inputmode: 'numeric', placeholder: 'Nuevo PIN (4 a 8 cifras)', autocomplete: 'new-password' });
+    const bioRow = h('div', { class: 'row' });
+    const drawBio = async () => {
+      bioRow.innerHTML = '';
+      let ok = false; try { ok = !!(window.PublicKeyCredential && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()); } catch (_) {}
+      if (!ok) return bioRow.append(h('div', { class: 'hint' }, 'Este dispositivo o navegador no ofrece huella para páginas web.'));
+      if (E.bio) bioRow.append(h('span', { class: 'pill' }, 'Huella activada'), h('button', { class: 'btn ghost small', onclick: () => { E.bio = ''; Store.save(); drawBio(); } }, 'Quitar'));
+      else bioRow.append(h('button', { class: 'btn ghost small', onclick: async () => { if (!Lock.has()) return toast('Pon antes un PIN'); try { await Lock.bioRegister(); toast('Huella activada'); } catch (_) { toast('No se ha activado'); } drawBio(); } }, 'Activar huella o desbloqueo del móvil'));
+    };
+    drawBio();
+    page.append(sec('🔐 Seguridad', false,
+      h('div', { class: 'note' }, 'El PIN protege este panel (y, si quieres, toda la app) para que nadie vea tus métodos. Se guarda cifrado en este móvil; si lo olvidas, solo se puede quitar restableciendo la app.'),
+      F.wrap(Lock.has() ? 'Cambiar PIN' : 'Poner PIN', h('div', { class: 'row', style: 'flex-wrap:nowrap' }, pin1,
+        h('button', { class: 'btn small', onclick: async () => { const v = pin1.value.trim(); if (!/^\d{4,8}$/.test(v)) return toast('Usa de 4 a 8 cifras'); E.pin = await Lock.hash(v); E.pinLen = v.length; Lock.set(true); Store.save(); toast('PIN guardado'); this.render({ view: 'panel' }); } }, 'Guardar'))),
+      Lock.has() ? h('button', { class: 'btn ghost small', onclick: () => { E.pin = ''; E.bio = ''; E.bloquear = false; Store.save(); toast('PIN quitado'); this.render({ view: 'panel' }); } }, 'Quitar PIN') : null,
+      F.toggle(E, 'bloquear', 'Bloquear también el resto de la app al abrirla y al terminar de actuar'),
+      F.wrap('Huella', bioRow)));
+  },
+
+  /* ---------- Ajustes ---------- */
+  ajustes(el) {
+    this.back = 'ajustes';
+    el.append(this.head('Ajustes', 'Aspecto, actuación y copias'));
+    const page = h('div', { class: 'page', style: 'padding-bottom:110px' }); el.append(page);
+    SETTINGS_PAGE.page(page);
+    page.append(h('h3', { style: 'margin-top:26px' }, 'Proyecto'), h('button', { class: 'btn ghost', onclick: () => this.render({ view: 'estado' }) }, 'Estado del proyecto y compatibilidad'));
+  },
+
+  /* ---------- Estado del proyecto ---------- */
+  estado(el) {
+    const E = ESTADO, lab = { hecho: '✅ Hecho', parcial: '🟡 Parcial', pendiente: '⏳ Pendiente', limite: '⚠️ Límite técnico' };
+    const tag = s => h('span', { class: 'st st-' + s }, lab[s]);
+    el.append(h('p', { class: 'lead' }, `Versión: ${E.version}. Este registro dice con franqueza qué funciona ya, qué está a medias y qué depende de límites técnicos.`));
+    el.append(h('h3', {}, 'Fases'), h('div', { class: 'list' }, E.fases.map(([n, t, s]) => h('div', { class: 'item' }, h('b', { style: 'font-size:18px;color:var(--gold)' }, n), h('div', { style: 'flex:1' }, t), tag(s)))));
+    el.append(h('h3', {}, 'Plataforma'), h('div', { class: 'list' }, E.plataforma.map(([t, s, d]) => h('div', { class: 'item', style: 'align-items:flex-start' }, h('div', { style: 'flex:1' }, h('div', { class: 'v' }, t), d && h('div', { class: 'm' }, d)), tag(s)))));
+    el.append(h('h3', {}, 'Los 28 módulos'), h('div', { class: 'list' }, E.modulos.map(([n, t, s, donde, d]) => h('div', { class: 'item', style: 'align-items:flex-start' },
+      h('b', { style: 'color:var(--gold);min-width:22px' }, n), h('div', { style: 'flex:1;min-width:0' }, h('div', { class: 'v' }, t), donde && h('div', { class: 'm' }, 'En la app: ' + donde), h('div', { class: 'm' }, d)), tag(s)))));
+    el.append(h('h3', {}, 'Compatibilidad'), h('div', { class: 'tablewrap' }, h('table', { class: 'tbl' }, h('tr', {}, h('th', {}, 'Función'), E.compat.cols.map(c => h('th', {}, c))),
+      E.compat.filas.map(f => h('tr', {}, f.map((c, i) => h(i ? 'td' : 'th', {}, c)))))),
+      h('div', { class: 'hint', style: 'margin-top:6px' }, 'Según la documentación de cada plataforma; pendiente de probar en dispositivos reales.'));
+    el.append(h('h3', {}, 'Decisión de arquitectura'), h('div', { class: 'note' }, E.decision));
   },
 };
 
 /* ---------------- Arranque ---------------- */
-Store.load();
-Gest.init();
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); window._bip = e; });
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
-(() => {
+(async () => {
+  await Store.init();
+  Gest.init();
   const q = new URLSearchParams(location.search), go = q.get('go') || (q.has('hub') ? '' : Store.data.settings.inicio);
   const t = go && byId(go);
-  UI.render(t ? { view: 'trick', id: t.id } : { view: 'hub' });
-  if (t && t.perform) Stage.open(t);
+  if (t && t.perform) { UI.render({ view: 'trick', id: t.id }); UI.from = 'trick'; Stage.open(t); }
+  else UI.render({ view: q.get('v') || 'inicio' });
+  if ('speechSynthesis' in window) speechSynthesis.getVoices();
 })();
-if ('speechSynthesis' in window) speechSynthesis.getVoices();
 
 </script>
 </body>
