@@ -691,7 +691,7 @@ function fingerprintSvg(size = 56, color = '#fff') {
 
 /* ---------------- Tema Material You (color dinámico) ---------------- */
 const Android = {
-  palette(dark, hue = Store.data.settings.hue) {
+  palette(dark, hue = Android.hueOverride ?? Store.data.settings.hue) {
     const H = +hue || 265, c = (s, l) => `hsl(${H} ${s}% ${l}%)`, t = (s, l) => `hsl(${(H + 60) % 360} ${s}% ${l}%)`;
     return dark ? {
       '--s0': c(10, 6), '--s1': c(9, 10), '--s2': c(9, 13), '--s3': c(8, 17), '--s4': c(8, 21),
@@ -11622,6 +11622,7 @@ Object.assign(ICONS, {
   key: 'M12.65 10A5.99 5.99 0 0 0 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6a5.99 5.99 0 0 0 5.65-4H17v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z',
   fp: 'M17.81 4.47c-.08 0-.16-.02-.23-.06C15.66 3.42 14 3 12.01 3c-1.98 0-3.86.47-5.57 1.41-.24.13-.54.04-.68-.2a.506.506 0 0 1 .2-.68C7.82 2.52 9.86 2 12.01 2c2.13 0 3.99.47 6.03 1.52.25.13.34.43.21.67a.49.49 0 0 1-.44.28zM3.5 9.72a.499.499 0 0 1-.41-.79c.99-1.4 2.25-2.5 3.75-3.27C9.98 4.04 14 4.03 17.15 5.65c1.5.77 2.76 1.86 3.75 3.25a.5.5 0 0 1-.12.7c-.23.16-.54.11-.7-.12a9.388 9.388 0 0 0-3.39-2.94c-2.87-1.47-6.54-1.47-9.4.01-1.36.7-2.5 1.7-3.4 2.96-.08.14-.23.21-.39.21zm6.25 12.07a.47.47 0 0 1-.35-.15c-.87-.87-1.34-1.43-2.01-2.64-.69-1.23-1.05-2.73-1.05-4.34 0-2.97 2.54-5.39 5.66-5.39s5.66 2.42 5.66 5.39c0 .28-.22.5-.5.5s-.5-.22-.5-.5c0-2.42-2.09-4.39-4.66-4.39-2.57 0-4.66 1.97-4.66 4.39 0 1.44.32 2.77.93 3.85.64 1.15 1.08 1.64 1.85 2.42.19.2.19.51 0 .71-.11.1-.24.15-.37.15zm7.17-1.85c-1.19 0-2.24-.3-3.1-.89-1.49-1.01-2.38-2.65-2.38-4.39 0-.28.22-.5.5-.5s.5.22.5.5c0 1.41.72 2.74 1.94 3.56.71.48 1.54.71 2.54.71.24 0 .64-.03 1.04-.1.27-.05.53.13.58.41.05.27-.13.53-.41.58-.57.11-1.07.12-1.21.12zM14.91 22c-.04 0-.09-.01-.13-.02-1.59-.44-2.63-1.03-3.72-2.1a7.297 7.297 0 0 1-2.17-5.22c0-1.62 1.38-2.94 3.08-2.94 1.7 0 3.08 1.32 3.08 2.94 0 1.07.93 1.94 2.08 1.94s2.08-.87 2.08-1.94c0-3.77-3.25-6.83-7.25-6.83-2.84 0-5.44 1.58-6.61 4.03-.39.81-.59 1.76-.59 2.8 0 .78.07 2.01.67 3.61.1.26-.03.55-.29.64-.26.1-.55-.04-.64-.29a11.14 11.14 0 0 1-.73-3.96c0-1.2.23-2.29.68-3.24 1.33-2.79 4.28-4.6 7.51-4.6 4.55 0 8.25 3.51 8.25 7.83 0 1.62-1.38 2.94-3.08 2.94s-3.08-1.32-3.08-2.94c0-1.07-.93-1.94-2.08-1.94s-2.08.87-2.08 1.94c0 1.71.66 3.31 1.87 4.51.95.94 1.86 1.46 3.27 1.85.27.07.42.35.35.61-.05.23-.26.38-.47.38z',
   chev: 'M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z',
+  sun: 'M20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69zM12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6zm0-10c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4z',
   flip: 'M16 7h-1l-1-1h-4L9 7H8c-1.1 0-2 .9-2 2v6c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zm-4 7c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM8.57.51l4.48 4.48V2.04c4.72.47 8.48 4.23 8.95 8.95h2C23.34 4.95 18.42.05 12.38.05c-1.31 0-2.57.24-3.81.46zM11 21.96c-4.72-.47-8.48-4.23-8.95-8.95H.05c.66 6.04 5.58 10.94 11.62 10.94 1.31 0 2.57-.24 3.81-.46l-4.48-4.48v2.95z',
 });
 function phIc(name, size, color) { const s = ic(name, size, color); s.firstChild.setAttribute('fill-rule', 'evenodd'); return s; }
@@ -11636,10 +11637,10 @@ const PH_DEFAULTS = {
   social: ['Brisa', 'bubble', '#d6487e', 'home'], cine: ['Butaca', 'movie', '#c0392b', 'home'], enciclopedia: ['Enciclopedia', 'library', '#4b5563', 'home'], loteria: ['Lotería', 'ticket', '#1f8f6a', 'home'],
   regalo: ['Regalos', 'gift', '#c2410c', 'drawer'], wordpeek: ['Contraseñas', 'key', '#0f766e', 'drawer'], steno: ['Palabras', 'textf', '#6d28d9', 'drawer'], dibujo: ['Dibujar', 'brush', '#db2777', 'drawer'],
   iforce: ['Bocetos', 'edit', '#b45309', 'drawer'], notas: ['Bloc de notas', 'list', '#f59e0b', 'drawer'], sorteo: ['Sorteos', 'dice', '#9333ea', 'drawer'], carta: ['Cartas', 'cards', '#b91c1c', 'drawer'],
-  baraja: ['Baraja', 'cards', '#1e3a8a', 'drawer'], esp: ['Símbolos', 'eye', '#0e7490', 'drawer'], enigma: ['Adivina', 'eye', '#7c3aed', 'drawer'], radar: ['Radar', 'radar', '#15803d', 'drawer'],
-  rejilla: ['Rejilla', 'grid', '#0369a1', 'drawer'], cuadricula: ['Cuadrícula', 'grid', '#475569', 'drawer'], visual: ['Magia', 'sparkle', '#a21caf', 'drawer'],
+  baraja: ['Baraja', 'cards', '#1e3a8a', 'drawer'], esp: ['Símbolos', 'eye', '#0e7490', 'hidden'], enigma: ['Adivina', 'eye', '#7c3aed', 'hidden'], radar: ['Radar', 'radar', '#15803d', 'hidden'],
+  rejilla: ['Rejilla', 'grid', '#0369a1', 'hidden'], cuadricula: ['Cuadrícula', 'grid', '#475569', 'hidden'], visual: ['Magia', 'sparkle', '#a21caf', 'hidden'],
 };
-const PH_PLACES = [['home', 'Escritorio'], ['dock', 'Barra inferior (máx. 4)'], ['drawer', 'Solo en el cajón de apps'], ['hidden', 'Oculta']];
+const PH_PLACES = [['home', 'Escritorio'], ['dock', 'Barra inferior (máx. 4)'], ['drawer', 'Solo en el cajón de apps'], ['hidden', 'Oculta (solo se abre con «Actuar»)']];
 const PH_WALL = {
   aurora: 'radial-gradient(120% 80% at 15% 5%,#8e7cc3 0,transparent 60%),radial-gradient(100% 70% at 95% 95%,#3d5a99 0,transparent 62%),linear-gradient(160deg,#2b2350,#1b2a4a 60%,#0f1830)',
   duna: 'radial-gradient(90% 50% at 80% 10%,#ffe3c2 0,transparent 60%),linear-gradient(172deg,#f0c49b,#d98b6a 42%,#8a5064 76%,#3a2a40)',
@@ -11647,6 +11648,42 @@ const PH_WALL = {
   noche: 'radial-gradient(70% 50% at 30% 18%,#2c3e7a,transparent 70%),radial-gradient(50% 40% at 85% 80%,#4a2c6e,transparent 70%),linear-gradient(180deg,#0b1026,#05070f)',
   mar: 'radial-gradient(100% 60% at 50% 0%,#bfe3f2,transparent 65%),linear-gradient(180deg,#5aa6c8,#1f6f99 55%,#0b2f4a)',
 };
+/* Capas de sistema: cada marca dibuja su bloqueo, escritorio, cortina e iconos */
+const PH_SKINS = {
+  oneplus: { n: 'OnePlus (OxygenOS)', hue: 355, shape: '30%', art: 'grad', lock: 'oneplus', shade: 'cards', widget: 'oneplus', search: false, font: '"OnePlus Sans","OnePlusSans",system-ui,Roboto,sans-serif', names: { foto: 'Fotos' } },
+  samsung: { n: 'Samsung (One UI)', hue: 215, shape: '36%', art: 'flat', lock: 'samsung', shade: 'round', widget: 'samsung', search: false, font: '"SamsungOne","Samsung Sans",system-ui,Roboto,sans-serif', names: { buscador: 'Internet' } },
+  xiaomi: { n: 'Xiaomi (HyperOS)', hue: 210, shape: '27%', art: 'soft', lock: 'xiaomi', shade: 'cards', widget: 'xiaomi', search: false, font: '"MiSans",system-ui,Roboto,sans-serif', names: {} },
+  pixel: { n: 'Google Pixel', hue: undefined, shape: '50%', art: 'white', lock: 'pixel', shade: 'pill', widget: 'glance', search: true, font: '"Google Sans",Roboto,system-ui,sans-serif', names: { foto: 'Fotos' } },
+};
+const phSkin = cfg => PH_SKINS[cfg && cfg.capa] ? cfg.capa : 'oneplus';
+function phHue(cfg, sk) { const a = cfg.acento || 'auto'; if (a === 'sistema') return undefined; if (a === 'auto') return sk.hue; return +a; }
+function phSetHands(el) {
+  const d = new Date(), H = (d.getHours() % 12) * 30 + d.getMinutes() / 2, M = d.getMinutes() * 6;
+  const hh = el.querySelector('.hh'), mm = el.querySelector('.mm');
+  if (hh) hh.setAttribute('transform', `rotate(${H} 50 50)`); if (mm) mm.setAttribute('transform', `rotate(${M} 50 50)`);
+}
+/* Icono de app con el estilo de la marca (forma, degradado o fondo blanco). Calendario y Reloj muestran la fecha y la hora reales */
+function phArt(a, size = 56, skin = 'oneplus', mode = 'color') {
+  const sk = PH_SKINS[skin] || PH_SKINS.oneplus, C = a.c, el = h('div', { class: 'ph-bub ph-art', 'data-a': sk.art });
+  el.style.cssText = `width:${size}px;height:${size}px;border-radius:${sk.shape};font-size:${size}px`;
+  if (mode === 'tema') { el.style.background = 'var(--pc)'; el.append(phIc(a.g, size * .48, 'var(--onpc)')); return el; }
+  const white = sk.art === 'white';
+  const bg = white ? '#fff' : sk.art === 'grad' ? `linear-gradient(150deg,color-mix(in oklab,${C},#fff 30%),${C} 55%,color-mix(in oklab,${C},#000 22%))`
+    : sk.art === 'soft' ? `linear-gradient(180deg,color-mix(in oklab,${C},#fff 16%),${C})` : C;
+  if (a.id === 'x-cal') {
+    const d = new Date(); el.style.background = '#fff';
+    el.append(h('div', { class: 'ph-artcal' }, h('small', { style: `color:${C}` }, DIAS[d.getDay()].slice(0, 3)), h('b', {}, d.getDate())));
+    return el;
+  }
+  if (a.id === 'tiempo') {
+    el.style.background = white ? '#fff' : 'linear-gradient(160deg,#3a3f4b,#16181d)'; el.classList.add('ph-artclk');
+    const ticks = [0, 90, 180, 270].map(r => `<line x1="50" y1="12" x2="50" y2="18" stroke="#9aa0a6" stroke-width="3" stroke-linecap="round" transform="rotate(${r} 50 50)"/>`).join('');
+    el.insertAdjacentHTML('beforeend', `<svg viewBox="0 0 100 100" width="${size * .8}" height="${size * .8}"><circle cx="50" cy="50" r="44" fill="${white ? '#e8f0fe' : '#fff'}"/>${ticks}<line class="hh" x1="50" y1="50" x2="50" y2="29" stroke="#202124" stroke-width="6" stroke-linecap="round"/><line class="mm" x1="50" y1="50" x2="50" y2="17" stroke="#202124" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="50" r="5" fill="${white ? C : '#e5484d'}"/></svg>`);
+    phSetHands(el); return el;
+  }
+  el.style.background = bg; el.append(phIc(a.g, size * .5, white ? C : '#fff'));
+  return el;
+}
 function phApps(cfg) {
   const ov = cfg.apps || {};
   const ids = [...Object.keys(PH_DEFAULTS), ...TRICKS.filter(t => t.perform && t.cat !== 'tool' && t.id !== 'bloqueo' && !PH_DEFAULTS[t.id]).map(t => t.id)];
@@ -11654,7 +11691,7 @@ function phApps(cfg) {
     const t = id.startsWith('x-') ? null : byId(id);
     if (!id.startsWith('x-') && !(t && t.perform)) return null;
     const d = PH_DEFAULTS[id] || [t.name, 'grid', '#5b6475', 'drawer'], o = ov[id] || {};
-    return { id, t, n: o.n || d[0], g: d[1], c: d[2], p: o.p || d[3] };
+    return { id, t, n: o.n || (PH_SKINS[phSkin(cfg)].names[id]) || d[0], g: d[1], c: d[2], p: o.p || d[3] };
   }).filter(Boolean);
 }
 function phParseLines(txt, n) { return String(txt || '').split('\n').map(l => l.split('|').map(s => s.trim())).filter(a => a[0]).map(a => { while (a.length < n) a.push(''); return a; }); }
@@ -11667,11 +11704,11 @@ const Phone = {
   barHook(l) { if (!this.on) return false; const r = this.ctx || this.fg; if (r) r.light = l; if (this.ctx && this.ctx !== this.fg) return true; if (!this.fg && !this.ctx) return true; return false; },
 
   start(st, cfg) {
-    this.on = true; this.cfg = cfg; this.apps = []; this.fg = null; this.state = 'home'; this.flags = { wifi: true, datos: true, bt: false, linterna: false, dnd: false, avion: false, rotar: true, ahorro: false };
+    this.on = true; this.cfg = cfg; this.skin = phSkin(cfg); this.sk = PH_SKINS[this.skin]; Android.hueOverride = phHue(cfg, this.sk); this.apps = []; this.fg = null; this.state = 'home'; this.flags = { wifi: true, datos: true, bt: false, linterna: false, dnd: false, avion: false, rotar: true, ahorro: false };
     this.posted = []; this.threads = {}; this.timers = [];
     phParseLines(cfg.contactos, 2).forEach(([n, m]) => { this.threads[n] = (m ? m.split(' / ') : []).map(x => ({ in: true, t: x })); });
     st.append(h('style', {}, PH_CSS));
-    const ph = this.ph = h('div', { class: 'ph' }); st.append(ph);
+    const ph = this.ph = h('div', { class: 'ph sk-' + this.skin }); ph.style.fontFamily = this.sk.font; st.append(ph);
     this.dark = Android.theme(ph);
     const wall = cfg.foto ? `center/cover no-repeat url("${cfg.foto}")` : (cfg.fondo === 'material' ? `linear-gradient(160deg,hsl(${Store.data.settings.hue || 265} 45% 72%),hsl(${Store.data.settings.hue || 265} 40% 44%) 50%,hsl(${Store.data.settings.hue || 265} 35% 20%))` : PH_WALL[cfg.fondo] || PH_WALL.aurora);
     this.wallEl = h('div', { class: 'ph-wall', style: `background:${wall}` });
@@ -11693,15 +11730,14 @@ const Phone = {
     [...this.apps].forEach(r => this.kill(r, true));
     this.torch(false);
     this.closePopup(); clearTimeout(this.secT); this.secret = '';
-    this.on = false; this.fg = null; this.ctx = null; Android.flags = null;
+    this.on = false; this.fg = null; this.ctx = null; Android.flags = null; Android.hueOverride = undefined;
   },
-  clock() { const d = new Date(); $$('.ph-time', this.ph).forEach(e => e.textContent = phHora(d)); $$('.ph-date', this.ph).forEach(e => e.textContent = phFecha(d)); if (this.lockClock) this.lockClock(); },
+  clock() { const d = new Date(); $$('.ph-time', this.ph).forEach(e => e.textContent = phHora(d)); $$('.ph-date', this.ph).forEach(e => e.textContent = phFecha(d)); $$('.ph-time2', this.ph).forEach(e => e.textContent = `${pad2(d.getHours())}:${pad2(d.getMinutes())}`); $$('.ph-artclk', this.ph).forEach(phSetHands); if (this.lockClock) this.lockClock(); },
 
   /* ---------- escritorio ---------- */
   icon(a, label = true) {
-    const themed = this.cfg.iconos === 'tema';
     const b = h('button', { class: 'ph-ic', 'data-id': a.id, onclick: e => { if (Date.now() - (this.swallow || 0) < 400 || Date.now() - (b._lp || 0) < 700) return; this.open(a, b.querySelector('.ph-bub')); } },
-      h('div', { class: 'ph-bub', style: themed ? 'background:var(--pc)' : `background:${a.c}` }, phIc(a.g, 28, themed ? 'var(--onpc)' : '#fff')),
+      phArt(a, 56, this.skin, this.cfg.iconos),
       label ? h('span', {}, a.n) : null);
     /* Entrada secreta (como DFB): mantener pulsado, o empezar a deslizar sobre el icono, marca su cifra oculta */
     let t = null, s = null;
@@ -11739,12 +11775,17 @@ const Phone = {
     const apps = phApps(this.cfg), home = apps.filter(a => a.p === 'home').slice(0, 20), dock = apps.filter(a => a.p === 'dock').slice(0, 4);
     const d = new Date();
     this.home.innerHTML = '';
-    this.home.append(
-      h('div', { class: 'ph-glance' }, h('b', { class: 'ph-date' }, phFecha(d)), this.cfg.tiempo ? h('span', {}, this.cfg.tiempo) : null),
+    const W = this.sk.widget, t2 = `${pad2(d.getHours())}:${pad2(d.getMinutes())}`, tmp = this.cfg.tiempo;
+    const widget = W === 'glance' ? h('div', { class: 'ph-glance' }, h('b', { class: 'ph-date' }, phFecha(d)), tmp ? h('span', {}, tmp) : null)
+      : W === 'samsung' ? h('div', { class: 'ph-w ph-wss' }, h('b', { class: 'ph-time2' }, t2), h('div', {}, h('span', { class: 'ph-date' }, phFecha(d)), tmp ? h('span', {}, tmp) : null))
+      : h('div', { class: 'ph-w ph-w' + (W === 'xiaomi' ? 'xm' : 'op') }, h('b', { class: 'ph-time2' }, t2), h('div', {}, h('span', { class: 'ph-date' }, phFecha(d)), tmp ? h('span', {}, '  ' + tmp) : null));
+    this.home.classList.toggle('nosearch', !this.sk.search);
+    this.home.append(...[widget,
       h('div', { class: 'ph-grid' }, home.map(a => this.icon(a))),
+      this.sk.search ? null : h('div', { class: 'ph-dots' }, h('i', { class: 'on' }), h('i')),
       h('div', { class: 'ph-dock' }, dock.map(a => this.icon(a, false))),
-      h('div', { class: 'ph-search', onclick: () => { const b = apps.find(a => a.id === 'buscador' && a.p !== 'hidden'); if (b) this.open(b); } },
-        ic('search', 22, '#3c4043'), h('span', { style: 'flex:1' }), ic('mic', 22, '#3c4043')));
+      this.sk.search ? h('div', { class: 'ph-search', onclick: () => { const b = apps.find(a => a.id === 'buscador' && a.p !== 'hidden'); if (b) this.open(b); } },
+        ic('search', 22, '#3c4043'), h('span', { style: 'flex:1' }), ic('mic', 22, '#3c4043')) : null].filter(Boolean));
     let s = null;
     let wl = null;
     this.home.addEventListener('pointerdown', e => {
@@ -11902,7 +11943,7 @@ const Phone = {
     this.recL.innerHTML = '';
     if (!this.apps.length) this.recL.append(h('div', { class: 'ph-recnone' }, 'No hay elementos recientes'));
     const clear = h('button', { class: 'ph-recclear', onclick: () => { [...this.apps].forEach(r => this.kill(r, true)); this.exitRecents(null); } }, 'Borrar todo');
-    this.recLabels = this.apps.map(r => { const l = h('div', { class: 'ph-reclab' }, h('div', { class: 'ph-bub', style: `background:${this.cfg.iconos === 'tema' ? 'var(--pc)' : r.a.c};width:26px;height:26px` }, phIc(r.a.g, 15, this.cfg.iconos === 'tema' ? 'var(--onpc)' : '#fff')), h('span', {}, r.a.n)); this.recL.append(l); return l; });
+    this.recLabels = this.apps.map(r => { const l = h('div', { class: 'ph-reclab' }, phArt(r.a, 26, this.skin, this.cfg.iconos), h('span', {}, r.a.n)); this.recL.append(l); return l; });
     if (this.apps.length) this.recL.append(clear);
     this.recLayout();
     let s = null;
@@ -11951,7 +11992,8 @@ const Phone = {
   tiles: [['wifi', 'wifi', 'Internet'], ['bt', 'bt', 'Bluetooth'], ['linterna', 'flash', 'Linterna'], ['dnd', 'dnd', 'No molestar'], ['avion', 'plane', 'Modo avión'], ['rotar', 'rotate', 'Girar automát.'], ['ahorro', 'saver', 'Ahorro batería'], ['oscuro', 'moon', 'Tema oscuro']],
   buildShade() {
     const f = this.flags, sh = this.shade;
-    sh.innerHTML = '';
+    sh.innerHTML = ''; sh.className = 'ph-shade';
+    if (this.sk.shade !== 'pill') return this.buildShade2();
     const sub = k => k === 'wifi' ? (f.avion ? 'Desactivado' : f.wifi ? (this.cfg.wifi || 'Casa') : 'Datos móviles') : k === 'oscuro' ? (this.dark ? 'Activado' : 'Desactivado') : (f[k] ? 'Activado' : 'Desactivado');
     const isOn = k => k === 'oscuro' ? this.dark : k === 'wifi' ? (f.wifi && !f.avion) : !!f[k];
     const tiles = h('div', { class: 'ph-tiles' }, this.tiles.map(([k, icn, name]) => h('button', { class: 'ph-tile' + (isOn(k) ? ' on' : ''), onclick: () => this.toggle(k) },
@@ -11961,14 +12003,42 @@ const Phone = {
     const list = h('div', { class: 'ph-nlist' });
     const notifs = this.allNotifs();
     list.append(...notifs.map(n => this.notifCard(n, true)));
-    sh.append(
+    sh.append(...[
       h('div', { class: 'ph-shhead' }, h('div', {}, h('div', { class: 'ph-time ph-shtime' }, phHora(new Date())), h('div', { class: 'ph-date ph-shdate' }, phFecha(new Date()))),
         h('button', { class: 'ph-shgear', onclick: () => { this.closeShade(); const a = phApps(this.cfg).find(x => x.id === 'x-ajustes'); if (a) this.open(a); } }, ic('gear', 22))),
       tiles, h('div', { class: 'ph-brirow' }, ic('flash', 18, 'var(--onv)'), bri),
       notifs.length ? h('div', { class: 'ph-nhead' }, h('span', {}, 'Notificaciones'), h('button', { onclick: () => { this.posted = []; this.cfg._limpias = true; this.buildShade(); } }, 'Borrar todo')) : h('div', { class: 'ph-nnone' }, 'No hay notificaciones'),
-      list, h('div', { class: 'ph-handle' }));
+      list, h('div', { class: 'ph-handle' })].filter(Boolean));
     let s = null;
     sh.onpointerdown = e => { if (e.target.closest('button,input')) return; s = { y: e.clientY }; };
+    sh.onpointermove = e => { if (s && s.y - e.clientY > 60 && list.scrollTop <= 0) { s = null; this.closeShade(); } };
+    sh.onpointerup = sh.onpointercancel = () => s = null;
+  },
+  /* Cortina de OnePlus / Xiaomi (tarjetas grandes + rejilla) y de Samsung (botones redondos), sobre el fondo desenfocado */
+  buildShade2() {
+    const f = this.flags, sh = this.shade, mode = this.sk.shade;
+    sh.className = 'ph-shade glass sh-' + mode;
+    const T = { wifi: ['wifi', 'Wi‑Fi'], datos: ['signal', 'Datos móviles'], bt: ['bt', 'Bluetooth'], linterna: ['flash', 'Linterna'], dnd: ['dnd', 'No molestar'], avion: ['plane', 'Modo avión'], rotar: ['rotate', 'Rotación'], ahorro: ['saver', 'Ahorro energía'], oscuro: ['moon', 'Modo oscuro'], ubica: ['place', 'Ubicación'] };
+    const isOn = k => k === 'oscuro' ? this.dark : k === 'wifi' ? (f.wifi && !f.avion) : k === 'datos' ? (f.datos && !f.avion) : !!f[k];
+    const sub = k => k === 'wifi' ? (isOn(k) ? (this.cfg.wifi || 'Casa') : 'Desactivado') : (isOn(k) ? 'Activados' : 'Desactivados');
+    const st = k => h('button', { class: 'ph-st' + (isOn(k) ? ' on' : ''), onclick: () => this.toggle(k) }, h('i', {}, ic(T[k][0], 22, 'currentColor')), h('span', {}, T[k][1]));
+    const big = mode === 'cards' ? h('div', { class: 'ph-big' }, ['wifi', 'datos'].map(k => h('button', { class: 'ph-bigt' + (isOn(k) ? ' on' : ''), onclick: () => this.toggle(k) },
+      h('i', {}, ic(T[k][0], 20, 'currentColor')), h('span', { style: 'min-width:0' }, h('b', {}, T[k][1]), h('small', {}, sub(k)))))) : null;
+    const keys = mode === 'cards' ? ['bt', 'linterna', 'dnd', 'avion', 'rotar', 'ahorro', 'oscuro', 'ubica'] : ['wifi', 'datos', 'bt', 'linterna', 'dnd', 'avion', 'rotar', 'ahorro', 'oscuro', 'ubica'];
+    const bs = h('div', { class: 'ph-bsl' }, h('i'), ic('sun', 20, 'currentColor'));
+    const setB = v => { this.bright = clamp(v, 15, 100); bs.firstChild.style.width = this.bright + '%'; this.dim.style.opacity = (1 - this.bright / 100) * .75; };
+    setB(this.bright || 100);
+    bs.onpointerdown = e => { e.stopPropagation(); try { bs.setPointerCapture(e.pointerId); } catch (_) {} const mv = ev => { const r = bs.getBoundingClientRect(); setB((ev.clientX - r.left) / r.width * 100); }; mv(e); bs.onpointermove = mv; bs.onpointerup = bs.onpointercancel = () => { bs.onpointermove = null; }; };
+    const list = h('div', { class: 'ph-nlist' }), notifs = this.allNotifs(), d = new Date();
+    list.append(...notifs.map(n => this.notifCard(n, true)));
+    sh.append(...[
+      h('div', { class: 'ph-shhead' }, h('div', {}, h('div', { class: 'ph-time2 ph-shtime' }, `${pad2(d.getHours())}:${pad2(d.getMinutes())}`), h('div', { class: 'ph-date ph-shdate' }, phFecha(d))),
+        h('button', { class: 'ph-shgear', onclick: () => { this.closeShade(); const a = phApps(this.cfg).find(x => x.id === 'x-ajustes'); if (a) this.open(a); } }, ic('gear', 22, 'currentColor'))),
+      mode === 'round' ? bs : null, big, h('div', { class: 'ph-sg' }, keys.map(st)), mode === 'cards' ? bs : null,
+      notifs.length ? h('div', { class: 'ph-nhead' }, h('span', {}, 'Notificaciones'), h('button', { onclick: () => { this.posted = []; this.cfg._limpias = true; this.buildShade(); } }, 'Borrar todo')) : h('div', { class: 'ph-nnone' }, 'No hay notificaciones'),
+      list, h('div', { class: 'ph-handle' })].filter(Boolean));
+    let s = null;
+    sh.onpointerdown = e => { if (e.target.closest('button,input,.ph-bsl')) return; s = { y: e.clientY }; };
     sh.onpointermove = e => { if (s && s.y - e.clientY > 60 && list.scrollTop <= 0) { s = null; this.closeShade(); } };
     sh.onpointerup = sh.onpointercancel = () => s = null;
   },
@@ -12030,24 +12100,35 @@ const Phone = {
   },
   lockShowMain() {
     const L = this.lockEl; if (!L) return; this.state = 'lock'; L.innerHTML = '';
-    const d = new Date(), hh = h('div', { class: 'ph-lclock' });
-    this.lockClock = () => { const n = new Date(); hh.innerHTML = ''; hh.append(h('div', {}, pad2(n.getHours())), h('div', {}, pad2(n.getMinutes()))); };
+    const v = this.sk.lock, d = new Date(), hh = h('div', { class: 'ph-lclock lk-' + v });
+    this.lockClock = () => { const n = new Date(); hh.innerHTML = ''; if (v === 'pixel') hh.append(h('div', {}, pad2(n.getHours())), h('div', {}, pad2(n.getMinutes()))); else hh.textContent = `${pad2(n.getHours())}:${pad2(n.getMinutes())}`; };
     this.lockClock();
     const fp = this.cfg.desbloqueo === 'huella';
-    const main = h('div', { class: 'ph-lmain' },
-      h('div', { class: 'ph-ltop' }, h('span', { class: 'ph-date' }, phFecha(d)), this.cfg.tiempo ? h('span', {}, ' · ' + this.cfg.tiempo) : null),
-      hh, h('div', { class: 'ph-lnotes' }, this.allNotifs().slice(0, 3).map(n => this.notifCard(n, false))),
-      h('div', { class: 'ph-lbot' }, fp ? h('div', { class: 'ph-fp' }, ic('fp', 46, '#fff')) : ic('lock', 22, '#fff'), h('div', { class: 'ph-lhint' }, fp ? 'Toca el sensor de huella' : 'Desliza hacia arriba para desbloquear')));
+    const dl = h('div', { class: 'ph-ltop lt-' + v }, h('span', { class: 'ph-date' }, phFecha(d)), this.cfg.tiempo ? h('span', {}, ' · ' + this.cfg.tiempo) : null);
+    const hint = h('div', { class: 'ph-lhint' }, fp ? 'Toca el sensor de huella' : v === 'samsung' ? 'Desliza para desbloquear' : 'Desliza hacia arriba para desbloquear');
+    const mid = fp ? h('div', { class: 'ph-fp' }, ic('fp', 46, '#fff')) : ic('lock', 22, '#fff');
+    let bot;
+    if (v === 'pixel') bot = h('div', { class: 'ph-lbot' }, mid, hint);
+    else {
+      const sc = (icn, fn) => { const b = h('button', { class: 'ph-lsc' }, ic(icn, 22, 'currentColor')); b.onpointerdown = e => e.stopPropagation(); b.onpointerup = e => e.stopPropagation(); b.onclick = e => { e.stopPropagation(); fn(b); }; return b; };
+      const left = v === 'samsung' ? sc('call', () => this.lockOpen('x-tel')) : sc('flash', b => { const f = this.flags; f.linterna = !f.linterna; this.torch(f.linterna); b.classList.toggle('on', f.linterna); vibrate(10); });
+      if (v !== 'samsung' && this.flags.linterna) left.classList.add('on');
+      bot = h('div', { class: 'ph-lbot2' }, left, h('div', { class: 'ph-lmid' }, mid, hint), sc('camera', () => this.lockOpen('x-cam')));
+    }
+    const main = h('div', { class: 'ph-lmain' }, ...(v === 'pixel' || v === 'oneplus' ? [dl, hh] : [hh, dl]),
+      h('div', { class: 'ph-lnotes' }, this.allNotifs().slice(0, 3).map(n => this.notifCard(n, false))), bot);
     L.append(main);
     let s = null;
     L.onpointerdown = e => { s = { y: e.clientY, x: e.clientX }; };
     L.onpointermove = e => { if (!s) return; const dy = Math.min(0, e.clientY - s.y); main.style.transition = 'none'; main.style.transform = `translateY(${dy * .5}px)`; main.style.opacity = 1 + dy / 500; };
     L.onpointerup = L.onpointercancel = e => {
-      if (!s) return; const dy = e.clientY - s.y; s = null; main.style.transition = 'transform .25s,opacity .25s'; main.style.transform = ''; main.style.opacity = '';
-      if (dy < -110) { if (this.cfg.desbloqueo === 'pin') this.pinPad(); else this.unlock(); }
+      if (!s) return; const dx = e.clientX - s.x, dy = e.clientY - s.y; s = null; main.style.transition = 'transform .25s,opacity .25s'; main.style.transform = ''; main.style.opacity = '';
+      if (v === 'samsung' ? Math.hypot(dx, dy) > 130 : dy < -110) { if (this.cfg.desbloqueo === 'pin') this.pinPad(); else this.unlock(); }
     };
     if (fp) { const f = main.querySelector('.ph-fp'); let t = null; f.onpointerdown = e => { e.stopPropagation(); f.classList.add('on'); t = setTimeout(() => { vibrate(25); this.unlock(); }, 450); }; f.onpointerup = f.onpointerleave = () => { clearTimeout(t); f.classList.remove('on'); }; }
   },
+  /* Accesos directos de la pantalla de bloqueo (cámara, teléfono) */
+  lockOpen(id) { const a = phApps(this.cfg).find(x => x.id === id); this.unlock(); if (a) setTimeout(() => this.open(a), 140); },
   pinPad() {
     const L = this.lockEl; this.state = 'pin'; L.innerHTML = '';
     let code = '';
@@ -12288,6 +12369,36 @@ const PH_CSS = `
 .ph-pop{position:absolute;z-index:3450;width:230px;background:var(--s2);color:var(--on);border-radius:20px;padding:6px 0;box-shadow:0 6px 24px #0006;animation:fadein .15s}
 .ph-pop button{display:flex;align-items:center;gap:14px;width:100%;border:0;background:none;color:var(--on);font:inherit;font-size:15px;padding:12px 18px;text-align:left}
 .ph-popcover{position:absolute;inset:0;z-index:3440}
+.ph-art[data-a=grad]{box-shadow:inset 0 1px 0 #ffffff40,0 2px 5px #0003}.ph-art[data-a=white]{box-shadow:0 1px 3px #0003}.ph-art[data-a=flat],.ph-art[data-a=soft]{box-shadow:0 1px 3px #0002}
+.ph-artcal{display:flex;flex-direction:column;align-items:center;line-height:1;gap:.02em}.ph-artcal small{font-size:.17em;font-weight:700;text-transform:uppercase;letter-spacing:.03em}.ph-artcal b{font-size:.44em;font-weight:500;color:#202124}
+.ph-w{padding:18px 26px 0;text-shadow:0 1px 4px #0006}
+.ph-wop{text-align:center;padding-top:34px}.ph-wop b{display:block;font-size:66px;font-weight:200;line-height:1;letter-spacing:1px}.ph-wop div{font-size:14px;margin-top:6px;opacity:.95}
+.ph-wss{display:flex;align-items:center;gap:16px;padding-top:26px}.ph-wss b{font-size:58px;font-weight:300;line-height:1}.ph-wss div{display:flex;flex-direction:column;font-size:14px;gap:2px}
+.ph-wxm{padding-top:26px}.ph-wxm b{display:block;font-size:62px;font-weight:600;line-height:1;letter-spacing:-1px}.ph-wxm div{font-size:14px;margin-top:6px}
+.ph-dots{display:flex;justify-content:center;gap:7px;padding:0 0 16px}.ph-dots i{width:6px;height:6px;border-radius:50%;background:#ffffff70}.ph-dots i.on{background:#fff}
+.nosearch .ph-dock{padding-bottom:calc(34px + env(safe-area-inset-bottom))}
+.sk-samsung .ph-ic span{font-size:12px}.sk-xiaomi .ph-ic span{font-size:12px}
+.ph-shade.glass{background:color-mix(in srgb,var(--s1) 66%,transparent);backdrop-filter:blur(28px) saturate(1.3);-webkit-backdrop-filter:blur(28px) saturate(1.3)}
+.ph-shade.glass .ph-ncard{background:color-mix(in srgb,var(--s0) 80%,transparent)}
+.ph-big{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.ph-bigt{display:flex;align-items:center;gap:10px;height:68px;border:0;border-radius:22px;padding:0 12px;background:color-mix(in srgb,var(--s4) 80%,transparent);color:var(--on);font:inherit;text-align:left;min-width:0}
+.ph-bigt i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#0000001a;flex:none}.ph-bigt.on{background:var(--p);color:var(--onp)}.ph-bigt.on i{background:#ffffff33}
+.ph-bigt b{font-size:14px;font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ph-bigt small{font-size:12px;opacity:.85;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph-sg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 4px;padding:4px 0 6px}.sh-round .ph-sg{grid-template-columns:repeat(5,1fr)}
+.ph-st{display:flex;flex-direction:column;align-items:center;gap:7px;border:0;background:none;color:var(--on);font:inherit;font-size:11.5px;min-width:0;padding:0}
+.ph-st i{width:60px;height:60px;border-radius:20px;display:grid;place-items:center;background:color-mix(in srgb,var(--s4) 80%,transparent)}.sh-round .ph-st i{width:52px;height:52px;border-radius:50%}
+.ph-st.on i{background:var(--p);color:var(--onp)}.ph-st span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ph-bsl{position:relative;height:50px;border-radius:25px;background:color-mix(in srgb,var(--s4) 80%,transparent);overflow:hidden;margin:12px 0 8px;touch-action:none;flex:none}
+.ph-bsl i{position:absolute;left:0;top:0;bottom:0;background:var(--p)}.ph-bsl svg{position:absolute;left:16px;top:15px;color:var(--onp)}
+.ph-lclock.lk-oneplus{font-size:84px;font-weight:200;letter-spacing:1px;margin:6px 0 34px}
+.ph-ltop.lt-oneplus{text-align:center;margin-top:46px}
+.ph-lclock.lk-samsung{font-size:90px;font-weight:300;letter-spacing:0;margin:56px 0 4px}
+.ph-ltop.lt-samsung{text-align:center;margin-bottom:34px}
+.ph-lclock.lk-xiaomi{text-align:left;padding-left:26px;font-size:84px;font-weight:600;letter-spacing:-1px;margin:56px 0 6px}
+.ph-ltop.lt-xiaomi{margin-bottom:34px}
+.ph-lbot2{display:flex;align-items:flex-end;justify-content:space-between;padding:0 30px 54px}
+.ph-lmid{display:flex;flex-direction:column;align-items:center;gap:12px}
+.ph-lsc{width:50px;height:50px;border-radius:50%;border:0;background:#ffffff2b;color:#fff;backdrop-filter:blur(8px);display:grid;place-items:center}.ph-lsc.on{background:#fff;color:#000}
 .ph-dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:3990}
 .ph-lock{position:absolute;inset:0;z-index:3300;color:#fff;touch-action:none}
 .ph-lock:before{content:'';position:absolute;inset:0;background:#0005}
@@ -12353,14 +12464,14 @@ trick({
   desc: 'Un Android completo: bloqueo, escritorio, apps, notificaciones y gestos. Cada efecto aparece como una app normal del teléfono, así que nadie ve que es una app de magia.',
   meta: [1, 1, '1+', 'No'],
   defaults: {
-    bloqueo: true, desbloqueo: 'deslizar', pin: '', fondo: 'aurora', foto: '', tiempo: '☁️ 12 °C', iconos: 'color', modelo: 'Mi teléfono', wifi: 'Casa', apps: {},
+    capa: 'oneplus', acento: 'auto', bloqueo: true, desbloqueo: 'deslizar', pin: '', fondo: 'aurora', foto: '', tiempo: '☁️ 12 °C', iconos: 'color', modelo: 'Mi teléfono', wifi: 'Casa', apps: {},
     contactos: 'Mamá | ¿Vienes a comer el domingo?\nLaura | Jajaja vale / Luego te cuento\nCarlos | Te paso las fotos del viaje\nPablo | ¿A qué hora quedamos?',
     notifs: 'Mensajes | Laura | Luego te cuento | 12\nReloj | Alarma | Mañana, 7:30 | 45',
     notifApp: 'Mensajes', notifTit: 'Desconocido', notifTxt: '{X}', fuente: 'motor', fijo: '',
   },
   howto: `<ol>
 <li><b>Qué ve el público:</b> tu móvil normal. Pantalla de bloqueo con la hora, escritorio con tu fondo, iconos de apps, cajón de aplicaciones, cortina de notificaciones con ajustes rápidos y apps recientes. Nada recuerda a una app de magia.</li>
-<li><b>Preparación:</b> en estos ajustes elige el fondo (mejor una foto del fondo real de tu móvil), el tipo de desbloqueo, el tiempo que muestra el escritorio y qué efectos aparecen en el escritorio, en la barra inferior o solo en el cajón, y con qué nombre. Pon «Al abrir la app» → <b>Móvil simulado</b> en Ajustes para que arranque directamente aquí, a pantalla completa.</li>
+<li><b>Preparación:</b> en estos ajustes elige primero <b>tu móvil</b> (OnePlus, Samsung, Xiaomi o Pixel: cambian los iconos, la pantalla de bloqueo, el escritorio y la cortina) y el color de acento de tu sistema (los efectos lo usan por dentro). Después elige el fondo (mejor una foto del fondo real de tu móvil), el tipo de desbloqueo, el tiempo que muestra el escritorio y qué efectos aparecen en el escritorio, en la barra inferior o solo en el cajón, y con qué nombre. Pon «Al abrir la app» → <b>Móvil simulado</b> en Ajustes para que arranque directamente aquí, a pantalla completa.</li>
 <li><b>Uso:</b> funciona como Android con navegación por gestos: desliza desde abajo para ir al inicio; desliza desde abajo y mantén para ver las recientes; desliza desde un borde lateral para volver atrás; desliza desde arriba para la cortina; en el escritorio, desliza hacia arriba para el cajón. Las apps abiertas siguen vivas en recientes, como en un móvil de verdad.</li>
 <li><b>Número secreto (como DFB):</b> los diez primeros iconos del escritorio esconden las cifras 1, 2, 3… 9, 0 por su posición (Reloj = 1, Calendario = 2…; las ves en estos ajustes). Mientras «buscas la app de Notas», <b>mantén pulsado</b> un icono (sale el menú normal de Android, lo cierras tocando fuera) o <b>empieza a deslizar sobre él</b> (para subir al cajón o desplazarlo): se marca su cifra. Así marcas, por ejemplo, 2 y 7. Al abrir <b>Notas</b> (la lista de forzaje) o <b>Sorteos</b>, el número se aplica solo: la lista queda forzada a la posición 27. Si te equivocas, mantén pulsado el fondo vacío del escritorio (sale el menú del fondo) y el número se borra. Con el vistazo secreto en el escritorio ves el número marcado.</li>
 <li><b>Apps propias del sistema:</b> Teléfono (marcador; no llama de verdad), Mensajes (lo que se escribe va al buzón), Cámara (real), Ajustes y Calendario.</li>
@@ -12376,9 +12487,11 @@ trick({
       const n = h('input', { value: a.n, style: 'flex:1;min-width:0' }); n.oninput = () => { o.n = n.value.trim(); Store.save(); };
       const p = h('select', { style: 'flex:0 0 46%' }, PH_PLACES.map(([v, l]) => h('option', { value: v, selected: a.p === v }, l))); p.onchange = () => { o.p = p.value; Store.save(); };
       const hi = apps.filter(x => x.p === 'home').findIndex(x => x.id === a.id), dg = hi >= 0 && hi < 10 ? (hi + 1) % 10 : '';
-      return h('div', { class: 'row', style: 'align-items:center;gap:8px;margin:6px 0' }, h('b', { style: 'width:14px;color:var(--gold,#e9c57d)' }, dg), h('div', { style: `width:34px;height:34px;border-radius:50%;background:${a.c};display:grid;place-items:center;flex:none` }, phIc(a.g, 18, '#fff')), n, p);
+      return h('div', { class: 'row', style: 'align-items:center;gap:8px;margin:6px 0' }, h('b', { style: 'width:14px;color:var(--gold,#e9c57d)' }, dg), phArt(a, 34, phSkin(cfg), cfg.iconos), n, p);
     });
     return [
+      F.select(cfg, 'capa', 'Tu móvil (aspecto del sistema)', Object.entries(PH_SKINS).map(([k, v]) => [k, v.n])),
+      F.select(cfg, 'acento', 'Color de acento', [['auto', 'El de la marca'], ['sistema', 'El de Magic Infinity (Ajustes)'], ['355', 'Rojo'], ['215', 'Azul'], ['150', 'Verde'], ['270', 'Morado'], ['25', 'Naranja'], ['190', 'Turquesa']]),
       F.toggle(cfg, 'bloqueo', 'Empezar en la pantalla de bloqueo'),
       F.select(cfg, 'desbloqueo', 'Desbloqueo', [['deslizar', 'Deslizar hacia arriba'], ['huella', 'Huella (toca el sensor)'], ['pin', 'PIN']]),
       F.text(cfg, 'pin', 'PIN (si eliges PIN)', 'Vacío = vale cualquier PIN de 4 cifras o más, para que lo marque el espectador.', '1234'),
