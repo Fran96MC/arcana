@@ -692,15 +692,15 @@ function fingerprintSvg(size = 56, color = '#fff') {
 /* ---------------- Tema Material You (color dinámico) ---------------- */
 const Android = {
   palette(dark, hue = Android.hueOverride ?? Store.data.settings.hue) {
-    const H = +hue || 265, c = (s, l) => `hsl(${H} ${s}% ${l}%)`, t = (s, l) => `hsl(${(H + 60) % 360} ${s}% ${l}%)`;
+    const H = +hue || 265, c0 = (s, l) => `hsl(${H} ${s}% ${l}%)`, c = (s, l) => `hsl(${H} ${s}% ${l}%)`, n = (s, l) => Android.neutral ? `hsl(${H} 0% ${l}%)` : c0(s, l), t = (s, l) => `hsl(${(H + 60) % 360} ${s}% ${l}%)`;
     return dark ? {
-      '--s0': c(10, 6), '--s1': c(9, 10), '--s2': c(9, 13), '--s3': c(8, 17), '--s4': c(8, 21),
-      '--on': c(12, 90), '--onv': c(9, 76), '--ol': c(6, 55), '--olv': c(8, 28),
+      '--s0': n(10, 6), '--s1': n(9, 10), '--s2': n(9, 13), '--s3': n(8, 17), '--s4': n(8, 21),
+      '--on': n(12, 90), '--onv': n(9, 76), '--ol': n(6, 55), '--olv': n(8, 28),
       '--p': c(100, 85), '--onp': c(60, 22), '--pc': c(35, 33), '--onpc': c(100, 92),
       '--sc': c(16, 27), '--onsc': c(30, 90), '--tc': t(30, 30), '--ontc': t(90, 90),
     } : {
-      '--s0': c(70, 99), '--s1': c(40, 97), '--s2': c(30, 95), '--s3': c(22, 92), '--s4': c(18, 89),
-      '--on': c(14, 11), '--onv': c(8, 30), '--ol': c(5, 47), '--olv': c(12, 80),
+      '--s0': n(70, 99), '--s1': n(40, 97), '--s2': n(30, 95), '--s3': n(22, 92), '--s4': n(18, 89),
+      '--on': n(14, 11), '--onv': n(8, 30), '--ol': n(5, 47), '--olv': n(12, 80),
       '--p': c(36, 47), '--onp': '#fff', '--pc': c(100, 92), '--onpc': c(70, 18),
       '--sc': c(45, 90), '--onsc': c(25, 20), '--tc': t(90, 90), '--ontc': t(50, 20),
     };
@@ -3194,7 +3194,7 @@ trick({
     Stage.bar(Android.theme(st));
     const root = h('div', { class: 'fill ph' }); st.append(root);
     const days = Math.max(1, +cfg.dias || 5), pd = agoDate(days, 22, 47);
-    const fmtD = d => { const days2 = Math.floor((Date.now() - d) / 864e5); return days2 < 1 ? 'Hoy' : days2 < 2 ? 'Ayer' : `${DIA3(d.getDay())}, ${d.getDate()} ${MES3(d.getMonth())}`; };
+    const fmtD = d => { const mid = x => new Date(x.getFullYear(), x.getMonth(), x.getDate()); const days2 = Math.round((mid(new Date()) - mid(d)) / 864e5); return days2 < 1 ? 'Hoy' : days2 < 2 ? 'Ayer' : `${DIA3(d.getDay())}, ${d.getDate()} ${MES3(d.getMonth())}`; };
     const user = cfg.fotos && cfg.fotos.length ? cfg.fotos : null;
     let pi = 0;
     const nextThumb = () => user ? user[pi++ % user.length] : landscape(1000 + pi++ * 7);
@@ -11704,7 +11704,7 @@ const Phone = {
   barHook(l) { if (!this.on) return false; const r = this.ctx || this.fg; if (r) r.light = l; if (this.ctx && this.ctx !== this.fg) return true; if (!this.fg && !this.ctx) return true; return false; },
 
   start(st, cfg) {
-    this.on = true; this.cfg = cfg; this.skin = phSkin(cfg); this.sk = PH_SKINS[this.skin]; Android.hueOverride = phHue(cfg, this.sk); this.apps = []; this.fg = null; this.state = 'home'; this.flags = { wifi: true, datos: true, bt: false, linterna: false, dnd: false, avion: false, rotar: true, ahorro: false };
+    this.on = true; this.cfg = cfg; this.skin = phSkin(cfg); this.sk = PH_SKINS[this.skin]; Android.hueOverride = phHue(cfg, this.sk); Android.neutral = this.skin !== 'pixel'; this.apps = []; this.fg = null; this.state = 'home'; this.flags = { wifi: true, datos: true, bt: false, linterna: false, dnd: false, avion: false, rotar: true, ahorro: false };
     this.posted = []; this.threads = {}; this.timers = [];
     phParseLines(cfg.contactos, 2).forEach(([n, m]) => { this.threads[n] = (m ? m.split(' / ') : []).map(x => ({ in: true, t: x })); });
     st.append(h('style', {}, PH_CSS));
@@ -11730,7 +11730,7 @@ const Phone = {
     [...this.apps].forEach(r => this.kill(r, true));
     this.torch(false);
     this.closePopup(); clearTimeout(this.secT); this.secret = '';
-    this.on = false; this.fg = null; this.ctx = null; Android.flags = null; Android.hueOverride = undefined;
+    this.on = false; this.fg = null; this.ctx = null; Android.flags = null; Android.hueOverride = undefined; Android.neutral = false;
   },
   clock() { const d = new Date(); $$('.ph-time', this.ph).forEach(e => e.textContent = phHora(d)); $$('.ph-date', this.ph).forEach(e => e.textContent = phFecha(d)); $$('.ph-time2', this.ph).forEach(e => e.textContent = `${pad2(d.getHours())}:${pad2(d.getMinutes())}`); $$('.ph-artclk', this.ph).forEach(phSetHands); if (this.lockClock) this.lockClock(); },
 
@@ -12295,10 +12295,10 @@ const PH_SYS = {
       const g = h('div', { class: 'pcal' }, ['L', 'M', 'X', 'J', 'V', 'S', 'D'].map(d => h('small', {}, d)));
       for (let i = 0; i < first; i++) g.append(h('span'));
       for (let d = 1; d <= days; d++) { const today = d === now.getDate() && m === now.getMonth() && y === now.getFullYear(); g.append(h('button', { class: (today ? 'td ' : '') + (d === sel ? 'sel' : ''), onclick: () => { sel = d; draw(); } }, d)); }
-      root.append(h('div', { class: 'ps-bar' }, h('b', { style: 'flex:1;font-size:22px;font-weight:400' }, `${MESES[m][0].toUpperCase() + MESES[m].slice(1)} ${y}`),
+      root.append(h('div', { class: 'ps-bar' }, h('b', { class: 'pcal-t', style: 'flex:1;font-size:22px;font-weight:400;padding-left:12px' }, `${MESES[m][0].toUpperCase() + MESES[m].slice(1)} ${y}`),
         h('button', { class: 'm-ib', onclick: () => { m--; if (m < 0) { m = 11; y--; } sel = 1; draw(); } }, ic('back', 20)),
         h('button', { class: 'm-ib', style: 'transform:scaleX(-1)', onclick: () => { m++; if (m > 11) { m = 0; y++; } sel = 1; draw(); } }, ic('back', 20))),
-        g, h('div', { class: 'ps-sec' }, `${DIAS[new Date(y, m, sel).getDay()]}, ${sel} de ${MESES[m]}`), h('div', { style: 'padding:6px 24px;color:var(--onv)' }, 'No hay eventos'));
+        g, h('div', { class: 'pcal-ev' }, h('div', { class: 'ps-sec' }, `${DIAS[new Date(y, m, sel).getDay()]}, ${sel} de ${MESES[m]}`), h('div', { style: 'padding:6px 24px 16px;color:var(--onv)' }, 'No hay eventos')));
     };
     draw();
     return {};
@@ -12399,6 +12399,67 @@ const PH_CSS = `
 .ph-lbot2{display:flex;align-items:flex-end;justify-content:space-between;padding:0 30px 54px}
 .ph-lmid{display:flex;flex-direction:column;align-items:center;gap:12px}
 .ph-lsc{width:50px;height:50px;border-radius:50%;border:0;background:#ffffff2b;color:#fff;backdrop-filter:blur(8px);display:grid;place-items:center}.ph-lsc.on{background:#fff;color:#000}
+/* ===== Aspecto OnePlus (OxygenOS) dentro de las apps ===== */
+.sk-oneplus,.sk-oneplus [data-dark=""]{--opbg:#f3f3f5;--opcard:#fff;--opkey:#f0f0f2;--opline:#00000014}
+.sk-oneplus[data-dark="1"],.sk-oneplus [data-dark="1"]{--opbg:#000;--opcard:#1c1c1e;--opkey:#2a2a2d;--opline:#ffffff17}
+.sk-oneplus .ps,.sk-oneplus .dfb,.sk-oneplus .tm,.sk-oneplus .ca{background:var(--opbg)}
+.sk-oneplus .ps-title,.sk-oneplus .dfb-big h1,.sk-oneplus .tm-tb h1{font-size:30px;font-weight:700;letter-spacing:-.3px}
+.sk-oneplus .ps-search{background:var(--opcard);height:44px;border-radius:22px}
+.sk-oneplus .ps-fab{border-radius:50%;background:var(--p);color:#fff;box-shadow:0 4px 12px #0003}
+.sk-oneplus .ps-sw i,.sk-oneplus .tm-sw{border:0!important;background:color-mix(in srgb,var(--on) 18%,transparent);border-radius:16px}
+.sk-oneplus .ps-sw i:after,.sk-oneplus .tm-sw:after{top:3px!important;left:3px!important;width:26px!important;height:26px!important;background:#fff!important;box-shadow:0 1px 3px #0004}
+.sk-oneplus .ps-sw input:checked+i,.sk-oneplus .tm-sw.on{background:var(--p)}
+.sk-oneplus .ps-sw input:checked+i:after,.sk-oneplus .tm-sw.on:after{left:23px!important}
+.sk-oneplus .tm-sw{width:52px;height:32px}
+.sk-oneplus .pcal button.td{background:var(--p);color:#fff;font-weight:600}.sk-oneplus .pcal button.sel{background:color-mix(in srgb,var(--p) 18%,transparent);color:var(--p)}
+/* Calculadora */
+.sk-oneplus .ca-d{padding:0 28px 22px}
+.sk-oneplus .ca-e{font-weight:300}.sk-oneplus .ca-pv{font-weight:300}
+.sk-oneplus .ca-k{background:none;border-radius:0;gap:16px 20px;padding:8px 24px calc(env(safe-area-inset-bottom) + 50px)}
+.sk-oneplus .ca-k button{height:auto;aspect-ratio:1;border-radius:50%!important;background:var(--opkey);color:var(--on);font-size:min(8vw,30px);font-weight:400;filter:none}
+.sk-oneplus .ca-k button:active{filter:brightness(.92)}
+.sk-oneplus .ca-k .op,.sk-oneplus .ca-k .ac{background:var(--opkey);color:var(--p);font-weight:500}
+.sk-oneplus .ca-k .eq{background:var(--p);color:#fff}
+/* Notas (lista de forzaje) */
+.sk-oneplus .dfb-card{background:var(--opcard);border-radius:16px;padding:14px 16px;margin-bottom:8px}
+.sk-oneplus .dfb-card:active{filter:brightness(.96)}
+.sk-oneplus .dfb-card .ic{border-radius:12px;background:color-mix(in srgb,var(--p) 13%,transparent);color:var(--p)}
+.sk-oneplus .dfb-card b{font-weight:600}
+.sk-oneplus .dfb-sc{background:var(--opcard);border-radius:16px 16px 0 0;left:12px;right:12px}
+.sk-oneplus .dfb-r{border-bottom:1px solid var(--opline)}
+.sk-oneplus .dfb-r b{color:var(--onv);font-weight:400}
+.sk-oneplus .dfb-r i{border-radius:10px;background:var(--opbg)}
+.sk-oneplus .dfb-fab{border-radius:28px;background:var(--p);color:#fff;box-shadow:0 4px 12px #0003}
+.sk-oneplus .dfb-dlg>div,.sk-oneplus .dfb-det>div{background:var(--opcard);border-radius:24px}
+.sk-oneplus .dfb-dlg h3{font-weight:600;font-size:20px;text-align:center}.sk-oneplus .dfb-dlg p{text-align:center}
+.sk-oneplus .dfb-dlg input{border:0;background:var(--opbg);border-radius:14px}.sk-oneplus .dfb-dlg input:focus{outline:2px solid var(--p)}
+.sk-oneplus .dfb-dlg .a{justify-content:stretch}.sk-oneplus .dfb-dlg .a button{flex:1;font-size:16px;font-weight:600}
+.sk-oneplus .dfb-menu{background:var(--opcard);border-radius:16px}
+.sk-oneplus .dfb-pin{background:color-mix(in srgb,#f5b400 22%,var(--opcard));color:var(--on);border-radius:16px}
+/* Reloj */
+.sk-oneplus .tm-nav{background:var(--opbg);height:calc(66px + env(safe-area-inset-bottom))}
+.sk-oneplus .tm-nav button{font-weight:400;gap:2px}
+.sk-oneplus .tm-nav .ind{background:none!important;height:28px;width:auto}
+.sk-oneplus .tm-nav button.on,.sk-oneplus .tm-nav button.on .ind{color:var(--p)}
+.sk-oneplus .tm-dig{font-weight:200}.sk-oneplus .tm-crd,.sk-oneplus .tm-trun,.sk-oneplus .tm-tset{font-weight:200}
+.sk-oneplus .tm-city,.sk-oneplus .tm-ai{background:var(--opcard);border-radius:18px}
+.sk-oneplus .tm-ai .t,.sk-oneplus .tm-city span{font-weight:300}
+.sk-oneplus .tm-big{border-radius:50%;background:var(--p);color:#fff;width:80px;height:80px}
+.sk-oneplus .tm-sm{background:var(--opcard)}
+.sk-oneplus .tm-kp button{background:var(--opcard);border-radius:50%;height:auto;aspect-ratio:1;max-height:76px;justify-self:center;width:76px}
+/* Fotos */
+.sk-oneplus .ph-tb b{font-size:30px;font-weight:700;letter-spacing:-.3px}
+.sk-oneplus .ph-av{display:none}
+.sk-oneplus .ph-s{font-size:15px;font-weight:600;padding:16px 14px 8px}
+.sk-oneplus .ph-g{gap:1.5px}
+.sk-oneplus .ph-nav{background:var(--opbg);height:calc(64px + env(safe-area-inset-bottom))}
+.sk-oneplus .ph-nav div{font-weight:400;gap:2px}.sk-oneplus .ph-nav i{background:none!important;height:26px}
+.sk-oneplus .ph-nav .on,.sk-oneplus .ph-nav .on i{color:var(--p)}
+.sk-oneplus .ph-info{background:var(--opcard);border-radius:24px 24px 0 0}
+.sk-oneplus .pcal-t{font-size:26px!important;font-weight:700!important}
+.sk-oneplus .pcal button.td.sel{background:var(--p);color:#fff}
+.sk-oneplus .pcal-ev{background:var(--opcard);border-radius:18px;margin:14px 12px 0}.sk-oneplus .pcal-ev .ps-sec{padding-top:14px;font-weight:600}
+.sk-oneplus .ps:has(.pcal){background:var(--opbg)!important}.sk-oneplus .pcal{background:var(--opcard);border-radius:18px;margin:0 12px;padding:10px 8px}
 .ph-dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:3990}
 .ph-lock{position:absolute;inset:0;z-index:3300;color:#fff;touch-action:none}
 .ph-lock:before{content:'';position:absolute;inset:0;background:#0005}
