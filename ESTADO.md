@@ -17,6 +17,7 @@ Se genera con `node src/build.js` a partir de `src/estado.js`.
 
 | Pieza | Estado | Notas |
 |---|---|---|
+| Móvil Android simulado completo | ✅ Hecho | Al actuar, todo ocurre dentro de un Android: pantalla de bloqueo (deslizar, huella o PIN), escritorio con fondo propio, cajón de apps, cortina con ajustes rápidos y notificaciones, recientes y gestos de inicio y atrás. Cada efecto es una app más; hay Teléfono, Mensajes, Cámara, Ajustes y Calendario funcionales. |
 | Motor universal de predicciones (salidas múltiples) | ✅ Hecho | Panel del mago → Predicciones. Lo usan Notas, Pantalla de bloqueo, Foto‑predicción, Calculadora, Carta pensada, Decisor X y varios efectos nuevos. |
 | Activadores configurables | ✅ Hecho | Zonas táctiles, toques, mantener, secuencias, gestos con dos dedos, agitar, boca abajo, inclinar, mandos Bluetooth, voz, temporizador, hora exacta y mando remoto. |
 | Panel secreto del mago con PIN / huella | ✅ Hecho | PIN guardado como huella SHA‑256; huella mediante WebAuthn del propio móvil (comprobación local, sin servidor). |
