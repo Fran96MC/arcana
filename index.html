@@ -2607,6 +2607,7 @@ trick({
     show(start);
     return {
       peek,
+      secret: buf => { S.armed['*'] = String(buf); },
       trigger() { S.on = !S.on; vibrate(S.on ? 90 : [25, 90, 25, 90, 25]); },
       back,
       destroy() { cleanups.forEach(f => { try { f(); } catch (_) {} }); if (cfg.remoto) Remote.stop(); },
@@ -5683,6 +5684,8 @@ function dfbMachine(o) {
     M.armed = true; M.done = false; M.alt = null; M.step = clamp(n - 1, 0, P().length - 1); sync();
     return 'step';
   };
+  /* Número secreto llegado desde fuera (iconos del móvil simulado): siempre como posición */
+  M.padAt = code => { const prev = o.modo; o.modo = 'pad'; try { return M.pad(code); } finally { o.modo = prev; } };
   M.arm = () => { M.armed = true; sync(); };
   M.disarm = () => { M.armed = false; M.alt = null; for (const id in M.st) { const s = M.st[id]; if (s.pend) { unplace(id, s.pend); s.pend = null; } } };
   M.toggle = () => { M.armed ? M.disarm() : M.arm(); return M.armed; };
@@ -6229,6 +6232,7 @@ trick({
 
     if (cfg.abrir === 'lista') openList(M.list); else home();
     return {
+      secret: buf => { const r = M.padAt(buf); bump(); if (r === 'bad') vibrate([30, 40, 30]); else fadeRender(); },
       peek() {
         const s = M.status(), lib = +cfg.libres || 0;
         const st0 = s.armed ? (s.results.length < lib ? `● libres ${s.results.length}/${lib}` : '● ARMADO') : '○ desarmado';
@@ -11627,11 +11631,11 @@ function phIc(name, size, color) { const s = ic(name, size, color); s.firstChild
    Las que empiezan por «x-» son apps del sistema propias del móvil simulado. */
 const PH_DEFAULTS = {
   'x-tel': ['Teléfono', 'call', '#2f6fd6', 'dock'], 'x-msj': ['Mensajes', 'msg', '#3a7bd5', 'dock'], buscador: ['Navegador', 'globe', '#e5534b', 'dock'], 'x-cam': ['Cámara', 'camera', '#5f6368', 'dock'],
-  tiempo: ['Reloj', 'alarm', '#3c6bc9', 'home'], 'x-cal': ['Calendario', 'calendar', '#2b8a6e', 'home'], foto: ['Galería', 'image', '#d9822b', 'home'], notas: ['Notas', 'note', '#e0a800', 'home'],
+  tiempo: ['Reloj', 'alarm', '#3c6bc9', 'home'], 'x-cal': ['Calendario', 'calendar', '#2b8a6e', 'home'], foto: ['Galería', 'image', '#d9822b', 'home'], dfb: ['Notas', 'note', '#e0a800', 'home'],
   calculadora: ['Calculadora', 'calc', '#4a5568', 'home'], mapa: ['Mapas', 'place', '#2e9e57', 'home'], libro: ['Libros', 'book', '#7b4fc9', 'home'], 'x-ajustes': ['Ajustes', 'gear', '#5f6368', 'home'],
   social: ['Brisa', 'bubble', '#d6487e', 'home'], cine: ['Butaca', 'movie', '#c0392b', 'home'], enciclopedia: ['Enciclopedia', 'library', '#4b5563', 'home'], loteria: ['Lotería', 'ticket', '#1f8f6a', 'home'],
   regalo: ['Regalos', 'gift', '#c2410c', 'drawer'], wordpeek: ['Contraseñas', 'key', '#0f766e', 'drawer'], steno: ['Palabras', 'textf', '#6d28d9', 'drawer'], dibujo: ['Dibujar', 'brush', '#db2777', 'drawer'],
-  iforce: ['Bloc', 'edit', '#b45309', 'drawer'], dfb: ['Listas', 'list', '#2563eb', 'drawer'], sorteo: ['Sorteos', 'dice', '#9333ea', 'drawer'], carta: ['Cartas', 'cards', '#b91c1c', 'drawer'],
+  iforce: ['Bocetos', 'edit', '#b45309', 'drawer'], notas: ['Bloc de notas', 'list', '#f59e0b', 'drawer'], sorteo: ['Sorteos', 'dice', '#9333ea', 'drawer'], carta: ['Cartas', 'cards', '#b91c1c', 'drawer'],
   baraja: ['Baraja', 'cards', '#1e3a8a', 'drawer'], esp: ['Símbolos', 'eye', '#0e7490', 'drawer'], enigma: ['Adivina', 'eye', '#7c3aed', 'drawer'], radar: ['Radar', 'radar', '#15803d', 'drawer'],
   rejilla: ['Rejilla', 'grid', '#0369a1', 'drawer'], cuadricula: ['Cuadrícula', 'grid', '#475569', 'drawer'], visual: ['Magia', 'sparkle', '#a21caf', 'drawer'],
 };
@@ -11688,6 +11692,7 @@ const Phone = {
     clearInterval(this.tick); this.timers.forEach(clearTimeout);
     [...this.apps].forEach(r => this.kill(r, true));
     this.torch(false);
+    this.closePopup(); clearTimeout(this.secT); this.secret = '';
     this.on = false; this.fg = null; this.ctx = null; Android.flags = null;
   },
   clock() { const d = new Date(); $$('.ph-time', this.ph).forEach(e => e.textContent = phHora(d)); $$('.ph-date', this.ph).forEach(e => e.textContent = phFecha(d)); if (this.lockClock) this.lockClock(); },
@@ -11695,10 +11700,40 @@ const Phone = {
   /* ---------- escritorio ---------- */
   icon(a, label = true) {
     const themed = this.cfg.iconos === 'tema';
-    const b = h('button', { class: 'ph-ic', 'data-id': a.id, onclick: e => { if (Date.now() - (this.swallow || 0) < 400) return; this.open(a, b.querySelector('.ph-bub')); } },
+    const b = h('button', { class: 'ph-ic', 'data-id': a.id, onclick: e => { if (Date.now() - (this.swallow || 0) < 400 || Date.now() - (b._lp || 0) < 700) return; this.open(a, b.querySelector('.ph-bub')); } },
       h('div', { class: 'ph-bub', style: themed ? 'background:var(--pc)' : `background:${a.c}` }, phIc(a.g, 28, themed ? 'var(--onpc)' : '#fff')),
       label ? h('span', {}, a.n) : null);
+    /* Entrada secreta (como DFB): mantener pulsado, o empezar a deslizar sobre el icono, marca su cifra oculta */
+    let t = null, s = null;
+    b.addEventListener('pointerdown', e => { s = { x: e.clientX, y: e.clientY, done: false }; clearTimeout(t); t = setTimeout(() => { if (!s || s.done) return; s.done = true; b._lp = Date.now(); this.digit(a); vibrate(18); this.popup(a, b); }, 480); });
+    b.addEventListener('pointermove', e => { if (s && !s.done && Math.hypot(e.clientX - s.x, e.clientY - s.y) > 16) { s.done = true; clearTimeout(t); this.digit(a, true); } });
+    b.addEventListener('pointercancel', () => { clearTimeout(t); if (s && !s.done) { s.done = true; this.digit(a, true); } s = null; });
+    b.addEventListener('pointerup', () => { clearTimeout(t); s = null; });
+    b.addEventListener('contextmenu', e => e.preventDefault());
     return b;
+  },
+  digitOf(id) { const i = phApps(this.cfg).filter(x => x.p === 'home').findIndex(x => x.id === id); return i < 0 || i > 9 ? null : String((i + 1) % 10); },
+  digit(a, quiet) {
+    const d = this.digitOf(a.id); if (d == null) return;
+    this.secret = (this.secret || '') + d; clearTimeout(this.secT); this.secT = setTimeout(() => this.secret = '', 120000);
+    if (quiet && this.cfg.secVibra) vibrate(6);
+    if (Stage.ensayo) Hud.show('Número oculto: ' + this.secret);
+  },
+  /* Menú de pulsación larga de Android (sobre un icono o sobre el fondo) */
+  popup(a, anchor) {
+    this.closePopup();
+    const ajustes = () => { this.closePopup(); const x = phApps(this.cfg).find(q => q.id === 'x-ajustes'); if (x) this.open(x); };
+    const items = a ? [['info', 'Información de la app', ajustes], ['grid', 'Abrir', () => { this.closePopup(); this.open(a, anchor.querySelector('.ph-bub')); }]]
+      : [['palette', 'Fondo de pantalla y estilo', ajustes], ['gear', 'Ajustes de inicio', ajustes]];
+    const m = h('div', { class: 'ph-pop' }, items.map(([i, n, f]) => h('button', { onclick: f }, ic(i, 20, 'var(--onv)'), h('span', {}, n))));
+    const cover = h('div', { class: 'ph-popcover', onpointerdown: e => { e.stopPropagation(); this.swallow = Date.now(); this.closePopup(); } });
+    this.ph.append(cover, m);
+    const r = anchor.getBoundingClientRect(), W = innerWidth, H = innerHeight, mw = 230;
+    m.style.left = clamp(r.left + r.width / 2 - mw / 2, 10, W - mw - 10) + 'px';
+    if (r.top > H * .45) m.style.bottom = (H - r.top + 8) + 'px'; else m.style.top = (r.bottom + 8) + 'px';
+    this.pop = [cover, m];
+  },
+  closePopup() { (this.pop || []).forEach(e => e.remove()); this.pop = null;
   },
   buildHome() {
     const apps = phApps(this.cfg), home = apps.filter(a => a.p === 'home').slice(0, 20), dock = apps.filter(a => a.p === 'dock').slice(0, 4);
@@ -11711,9 +11746,15 @@ const Phone = {
       h('div', { class: 'ph-search', onclick: () => { const b = apps.find(a => a.id === 'buscador' && a.p !== 'hidden'); if (b) this.open(b); } },
         ic('search', 22, '#3c4043'), h('span', { style: 'flex:1' }), ic('mic', 22, '#3c4043')));
     let s = null;
-    this.home.addEventListener('pointerdown', e => { if (this.state === 'home') s = { x: e.clientX, y: e.clientY }; });
+    let wl = null;
+    this.home.addEventListener('pointerdown', e => {
+      if (this.state === 'home') s = { x: e.clientX, y: e.clientY };
+      clearTimeout(wl); if (!e.target.closest('.ph-ic,.ph-search')) { const x = e.clientX, y = e.clientY; wl = setTimeout(() => { if (!s || Math.hypot(s.x - x, s.y - y) > 12) return; s = null; this.secret = ''; this.swallow = Date.now(); vibrate(18); if (Stage.ensayo) Hud.show('Número borrado'); this.popup(null, { getBoundingClientRect: () => ({ left: x - 20, top: y, width: 40, height: 0, bottom: y }) }); }, 520); }
+    });
+    ['pointerup', 'pointercancel'].forEach(t => this.home.addEventListener(t, () => clearTimeout(wl)));
     this.home.addEventListener('pointermove', e => {
       if (!s) return; const dx = e.clientX - s.x, dy = e.clientY - s.y;
+      if (Math.hypot(dx, dy) > 12) clearTimeout(wl);
       if (Math.abs(dy) > 45 && Math.abs(dy) > Math.abs(dx) * 1.3) { this.swallow = Date.now(); s = null; if (dy < 0) this.openDrawer(); else this.openShade(); }
     });
     ['pointerup', 'pointercancel'].forEach(t => this.home.addEventListener(t, () => s = null));
@@ -11771,6 +11812,7 @@ const Phone = {
     rec.el.classList.remove('bg'); rec.el.style.zIndex = ++this.z; rec.el.style.transform = ''; rec.el.style.borderRadius = '';
     this.fg = rec; this.state = 'app';
     if (rec.api.onShow) try { rec.api.onShow(); } catch (_) {}
+    if (this.secret && rec.api.secret) { try { rec.api.secret(this.secret); } catch (_) {} this.secret = ''; }
     Android.barColor(rec.light);
     const W = innerWidth, H = innerHeight, r = fromEl && fromEl.getBoundingClientRect();
     const from = r ? `translate(${r.left + r.width / 2 - W / 2}px,${r.top + r.height / 2 - H / 2}px) scale(${Math.max(.08, r.width / W)})` : 'translateY(40px) scale(.92)';
@@ -12030,7 +12072,7 @@ const Phone = {
 };
 /* El «revelar» del motor dentro del móvil: la app abierta revela; en el escritorio llega una notificación */
 const phApi = () => ({
-  peek: () => { const f = Phone.fg; return f && f.api.peek ? f.api.peek() : undefined; },
+  peek: () => { const f = Phone.fg; if (f && f.api.peek) return f.api.peek(); return Phone.secret ? 'Número oculto: ' + Phone.secret : undefined; },
   trigger: () => { const f = Phone.fg; if (f && f.api.trigger) return f.api.trigger(); Phone.reveal(); },
   back: () => Phone.back(),
   destroy: () => Phone.destroy(),
@@ -12199,6 +12241,7 @@ const PH_CSS = `
 .ph-search{margin:0 16px calc(26px + env(safe-area-inset-bottom));height:54px;border-radius:27px;background:#f1f3f4e8;display:flex;align-items:center;gap:12px;padding:0 18px;flex:none}
 .ph-drawer{position:absolute;inset:0;z-index:20;background:var(--s1);color:var(--on);transform:translateY(100%);transition:transform .34s cubic-bezier(.2,0,0,1);display:flex;flex-direction:column;padding-top:calc(var(--sbh) + 14px);border-radius:28px 28px 0 0}
 .ph-drawer.on{transform:none;border-radius:0}
+.ph-drawer:not(.on){pointer-events:none}
 .ph-drawer .ph-ic{color:var(--on)}.ph-drawer .ph-ic span{text-shadow:none}
 .ph-dsearch{margin:4px 16px 8px;height:52px;border-radius:26px;background:var(--s3);display:flex;align-items:center;gap:12px;padding:0 18px;flex:none}
 .ph-dsearch input{flex:1;min-width:0;border:0;background:none;color:var(--on);font:inherit;font-size:16px;outline:0}
@@ -12242,6 +12285,9 @@ const PH_CSS = `
 .ph-ncard.lk{background:#ffffff26;color:#fff;backdrop-filter:blur(10px)}
 .ph-nic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none}
 .ph-nbody{min-width:0;flex:1}.ph-nmeta{font-size:12px;opacity:.75;margin-bottom:2px}.ph-nbody b{font-size:14.5px;font-weight:500;display:block}.ph-ntxt{font-size:14px;opacity:.9;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.ph-pop{position:absolute;z-index:3450;width:230px;background:var(--s2);color:var(--on);border-radius:20px;padding:6px 0;box-shadow:0 6px 24px #0006;animation:fadein .15s}
+.ph-pop button{display:flex;align-items:center;gap:14px;width:100%;border:0;background:none;color:var(--on);font:inherit;font-size:15px;padding:12px 18px;text-align:left}
+.ph-popcover{position:absolute;inset:0;z-index:3440}
 .ph-dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:3990}
 .ph-lock{position:absolute;inset:0;z-index:3300;color:#fff;touch-action:none}
 .ph-lock:before{content:'';position:absolute;inset:0;background:#0005}
@@ -12316,6 +12362,7 @@ trick({
 <li><b>Qué ve el público:</b> tu móvil normal. Pantalla de bloqueo con la hora, escritorio con tu fondo, iconos de apps, cajón de aplicaciones, cortina de notificaciones con ajustes rápidos y apps recientes. Nada recuerda a una app de magia.</li>
 <li><b>Preparación:</b> en estos ajustes elige el fondo (mejor una foto del fondo real de tu móvil), el tipo de desbloqueo, el tiempo que muestra el escritorio y qué efectos aparecen en el escritorio, en la barra inferior o solo en el cajón, y con qué nombre. Pon «Al abrir la app» → <b>Móvil simulado</b> en Ajustes para que arranque directamente aquí, a pantalla completa.</li>
 <li><b>Uso:</b> funciona como Android con navegación por gestos: desliza desde abajo para ir al inicio; desliza desde abajo y mantén para ver las recientes; desliza desde un borde lateral para volver atrás; desliza desde arriba para la cortina; en el escritorio, desliza hacia arriba para el cajón. Las apps abiertas siguen vivas en recientes, como en un móvil de verdad.</li>
+<li><b>Número secreto (como DFB):</b> los diez primeros iconos del escritorio esconden las cifras 1, 2, 3… 9, 0 por su posición (Reloj = 1, Calendario = 2…; las ves en estos ajustes). Mientras «buscas la app de Notas», <b>mantén pulsado</b> un icono (sale el menú normal de Android, lo cierras tocando fuera) o <b>empieza a deslizar sobre él</b> (para subir al cajón o desplazarlo): se marca su cifra. Así marcas, por ejemplo, 2 y 7. Al abrir <b>Notas</b> (la lista de forzaje) o <b>Sorteos</b>, el número se aplica solo: la lista queda forzada a la posición 27. Si te equivocas, mantén pulsado el fondo vacío del escritorio (sale el menú del fondo) y el número se borra. Con el vistazo secreto en el escritorio ves el número marcado.</li>
 <li><b>Apps propias del sistema:</b> Teléfono (marcador; no llama de verdad), Mensajes (lo que se escribe va al buzón), Cámara (real), Ajustes y Calendario.</li>
 <li><b>Revelación:</b> con el gesto «revelar» dentro de una app, se revela esa app. En el escritorio o en la pantalla de bloqueo llega una notificación (por defecto un mensaje de «Desconocido») con la predicción; al tocarla se abre la conversación con el mensaje.</li>
 <li><b>Gestos secretos:</b> las cuatro esquinas siguen siendo tuyas (salir, vistazo, revelar, siguiente salida), igual que en cualquier efecto. Mantén la esquina superior izquierda para volver al menú del mago.</li>
@@ -12328,7 +12375,8 @@ trick({
       const o = cfg.apps[a.id] = cfg.apps[a.id] || {};
       const n = h('input', { value: a.n, style: 'flex:1;min-width:0' }); n.oninput = () => { o.n = n.value.trim(); Store.save(); };
       const p = h('select', { style: 'flex:0 0 46%' }, PH_PLACES.map(([v, l]) => h('option', { value: v, selected: a.p === v }, l))); p.onchange = () => { o.p = p.value; Store.save(); };
-      return h('div', { class: 'row', style: 'align-items:center;gap:8px;margin:6px 0' }, h('div', { style: `width:34px;height:34px;border-radius:50%;background:${a.c};display:grid;place-items:center;flex:none` }, phIc(a.g, 18, '#fff')), n, p);
+      const hi = apps.filter(x => x.p === 'home').findIndex(x => x.id === a.id), dg = hi >= 0 && hi < 10 ? (hi + 1) % 10 : '';
+      return h('div', { class: 'row', style: 'align-items:center;gap:8px;margin:6px 0' }, h('b', { style: 'width:14px;color:var(--gold,#e9c57d)' }, dg), h('div', { style: `width:34px;height:34px;border-radius:50%;background:${a.c};display:grid;place-items:center;flex:none` }, phIc(a.g, 18, '#fff')), n, p);
     });
     return [
       F.toggle(cfg, 'bloqueo', 'Empezar en la pantalla de bloqueo'),
@@ -12340,7 +12388,8 @@ trick({
       F.text(cfg, 'tiempo', 'Tiempo del escritorio', 'Se ve bajo la fecha. Vacío = no se muestra.', '☁️ 12 °C'),
       F.text(cfg, 'wifi', 'Nombre de tu Wi‑Fi (ajustes rápidos)'),
       F.text(cfg, 'modelo', 'Nombre del teléfono (Ajustes → Información)'),
-      F.wrap('Apps: nombre y sitio', h('div', {}, rows), 'Los efectos se ven como apps normales. Pon en el escritorio los que vayas a usar y deja el resto en el cajón.'),
+      F.wrap('Apps: cifra oculta, nombre y sitio', h('div', {}, rows), 'Los efectos se ven como apps normales. La cifra de la izquierda es la que esconde cada icono: es su posición en el escritorio (1.º = 1 … 9.º = 9, 10.º = 0). Cambia el sitio de las apps para reordenarlas.'),
+      F.toggle(cfg, 'secVibra', 'Vibración mínima al marcar una cifra deslizando', 'La pulsación larga ya vibra como en cualquier Android.'),
       F.area(cfg, 'contactos', 'Contactos y conversaciones', 'Una por línea: <b>Nombre | mensaje / otro mensaje</b>. Salen en Teléfono y Mensajes.'),
       F.area(cfg, 'notifs', 'Notificaciones que ya están al empezar', 'Una por línea: <b>App | Título | Texto | minutos</b>. La app debe llamarse igual que una del teléfono.'),
       h('h3', { style: 'margin-top:20px' }, 'Revelación por notificación'),
